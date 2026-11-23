@@ -1,0 +1,251 @@
+{
+ "timeline": [
+  {
+   "y": 2005,
+   "m": 4,
+   "t": "Linus Torvalds writes Git",
+   "d": "Started 3 April, self-hosting by 7 April, after the Linux kernel lost its BitKeeper licence. Junio Hamano has maintained it since July 2005.",
+   "k": "git",
+   "u": "https://en.wikipedia.org/wiki/Git"
+  },
+  {
+   "y": 2008,
+   "m": 4,
+   "t": "GitHub launches",
+   "d": "10 April. Gists and GitHub Pages arrive the same year; Bitbucket starts too.",
+   "k": "github",
+   "u": "https://en.wikipedia.org/wiki/GitHub"
+  },
+  {
+   "y": 2011,
+   "m": 1,
+   "t": "GitLab begins",
+   "d": "Started by Dmytro Zaporozhets; it goes public on Nasdaq in October 2021.",
+   "k": "eco",
+   "u": "https://en.wikipedia.org/wiki/GitLab"
+  },
+  {
+   "y": 2016,
+   "m": 11,
+   "t": "Gitea forks from Gogs",
+   "d": "A community-run, self-hosted forge. Forgejo later forks from Gitea (Dec 2022) under Codeberg.",
+   "k": "eco",
+   "u": "https://blog.gitea.io/welcome-to-gitea"
+  },
+  {
+   "y": 2018,
+   "m": 6,
+   "t": "Microsoft buys GitHub",
+   "d": "US$7.5B, announced 4 June, closed 26 October 2018.",
+   "k": "github",
+   "u": "https://en.wikipedia.org/wiki/GitHub"
+  },
+  {
+   "y": 2019,
+   "m": 1,
+   "t": "Free private repos",
+   "d": "Up to three collaborators at first, unlimited from April 2020. Actions goes GA in November; Sponsors opens in May.",
+   "k": "github",
+   "u": "https://en.wikipedia.org/wiki/GitHub"
+  },
+  {
+   "y": 2020,
+   "m": 3,
+   "t": "GitHub buys npm",
+   "d": "The JavaScript registry joins the platform (closed 15 April 2020).",
+   "k": "github",
+   "u": "https://en.wikipedia.org/wiki/GitHub"
+  },
+  {
+   "y": 2021,
+   "m": 6,
+   "t": "Copilot preview",
+   "d": "29 June, inside VS Code. General release at $10 a month on 21 June 2022.",
+   "k": "ai",
+   "u": "https://en.wikipedia.org/wiki/GitHub_Copilot"
+  },
+  {
+   "y": 2022,
+   "m": 11,
+   "t": "Meta open-sources Sapling",
+   "d": "A Git-compatible client; Google's Jujutsu (jj), started 2019, is the other serious challenger to Git's interface.",
+   "k": "git",
+   "u": "https://engineering.fb.com/2022/11/15/open-source/sapling-source-control-scalable/"
+  },
+  {
+   "y": 2025,
+   "m": 8,
+   "t": "GitHub folds into Microsoft CoreAI",
+   "d": "CEO Thomas Dohmke says he will step down at the end of 2025, with no direct successor.",
+   "k": "github",
+   "u": "https://www.axios.com/2025/08/11/github-ceo-dohmke-step-down"
+  },
+  {
+   "y": 2025,
+   "m": 9,
+   "t": "Copilot coding agent GA",
+   "d": "25 September. A month later, Agent HQ opens GitHub to agents from Anthropic, OpenAI, Google, Cognition and xAI.",
+   "k": "ai",
+   "u": "https://github.blog/changelog/2025-09-25-copilot-coding-agent-is-now-generally-available/"
+  },
+  {
+   "y": 2026,
+   "m": 2,
+   "t": "Maintainers can switch PRs off",
+   "d": "13 February: disable pull requests or limit them to collaborators. Caps on open PRs follow in June, organisation-wide limits in August.",
+   "k": "github",
+   "u": "https://github.blog/changelog/2026-02-13-new-repository-settings-for-configuring-pull-request-access/"
+  },
+  {
+   "y": 2026,
+   "m": 6,
+   "t": "Copilot moves to usage billing",
+   "d": "AI Credits replace premium requests from 1 June.",
+   "k": "ai",
+   "u": "https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/"
+  },
+  {
+   "y": 2026,
+   "m": 8,
+   "t": "Seven-hour outage",
+   "d": "17 August: 7 h 47 min down across github.com, Actions, PRs and Copilot, from a capacity failure in Central US.",
+   "k": "github",
+   "u": "https://github.blog/news-insights/company-news/the-august-17-outage-and-the-work-ahead/"
+  },
+  {
+   "y": 2026,
+   "m": 10,
+   "t": "Universe 2026",
+   "d": "Copilot app, Copilot projects across many repos, and Copilot bundled into GitHub Enterprise.",
+   "k": "ai",
+   "u": "https://github.blog/news-insights/company-news/github-universe-2026-evolving-every-layer-of-the-stack/"
+  }
+ ],
+ "facts": [
+  [
+   "225M+",
+   "developers on GitHub",
+   "Octoverse 2026"
+  ],
+  [
+   "17.9B",
+   "pushes in a year, more than 2024 and 2025 combined",
+   "Octoverse 2026"
+  ],
+  [
+   "81%",
+   "of developers use GitHub",
+   "Stack Overflow survey 2025"
+  ],
+  [
+   "93%",
+   "of developers use Git",
+   "Stack Overflow"
+  ]
+ ],
+ "forges": [
+  [
+   "github",
+   "GitHub",
+   81.1
+  ],
+  [
+   "jira",
+   "Jira",
+   46.4
+  ],
+  [
+   "gitlab",
+   "GitLab",
+   35.6
+  ],
+  [
+   "azdo",
+   "Azure DevOps",
+   16.6
+  ]
+ ],
+ "others": [
+  [
+   "codeberg",
+   "Codeberg",
+   "300k+ repos, 200k+ users, non-profit",
+   "https://codeberg.org"
+  ],
+  [
+   "forgejo",
+   "Forgejo",
+   "Codeberg's self-hosted forge",
+   "https://forgejo.org"
+  ],
+  [
+   "gitea",
+   "Gitea",
+   "self-hosted forge since 2016",
+   "https://about.gitea.com"
+  ],
+  [
+   "hf",
+   "Hugging Face",
+   "2M+ public models: the forge for weights",
+   "https://huggingface.co/blog/huggingface/state-of-os-hf-spring-2026"
+  ],
+  [
+   "jj",
+   "Jujutsu",
+   "Git-compatible, simpler model",
+   "https://github.com/jj-vcs/jj"
+  ],
+  [
+   "sapling",
+   "Sapling",
+   "Meta's Git-compatible client",
+   "https://sapling-scm.com"
+  ]
+ ],
+ "roadmap": [
+  [
+   "Maintainer controls: disable PRs, cap open PRs, collaborator-only issues, org limits",
+   "Shipped",
+   "Feb to Aug 2026",
+   "https://github.blog/changelog/2026-08-06-set-pull-request-limits-at-the-organization-level/"
+  ],
+  [
+   "Copilot projects: agents working across many repos at once",
+   "Shipped",
+   "Oct 2026",
+   "https://github.blog/news-insights/company-news/github-universe-2026-evolving-every-layer-of-the-stack/"
+  ],
+  [
+   "Copilot automations: agent workflows on a trigger or schedule",
+   "Announced",
+   "Oct 2026",
+   "https://github.blog/news-insights/company-news/github-universe-2026-evolving-every-layer-of-the-stack/"
+  ],
+  [
+   "Copilot inside GitHub Enterprise, paid in AI Credits",
+   "Rolling out",
+   "self-serve soon",
+   "https://github.blog/news-insights/company-news/github-universe-2026-evolving-every-layer-of-the-stack/"
+  ],
+  [
+   "Multi-region Azure migration, after the August outage",
+   "Underway",
+   "early 2027",
+   "https://github.blog/news-insights/company-news/github-universe-2026-evolving-every-layer-of-the-stack/"
+  ],
+  [
+   "New Git storage that separates storage from compute",
+   "Announced",
+   "no date",
+   "https://github.blog/news-insights/company-news/github-universe-2026-evolving-every-layer-of-the-stack/"
+  ],
+  [
+   "Git 3.0 makes main the default branch",
+   "Planned",
+   "end of 2026",
+   "https://en.wikipedia.org/wiki/Git"
+  ]
+ ],
+ "forge_src": "https://survey.stackoverflow.co/2025/technology/"
+}

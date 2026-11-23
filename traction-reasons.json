@@ -1,0 +1,92 @@
+{
+ "appflowy-io/appflowy": {
+  "k": "Built in private",
+  "t": "Release tags no longer hold the code they ship: v0.15.1 (15 Nov 2026) lists many fixes, but its tag points at a README-only commit. Since June the public main branch has had only README and translation commits, so the client is built from a private repo. No announcement.",
+  "u": "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.1"
+ },
+ "calcom/cal.diy": {
+  "k": "Edition split",
+  "t": "On 14 Apr 2026 Cal.com moved its production code to a private repo, citing security risk from AI. The public repo became Cal.diy: relicensed from AGPL to MIT, enterprise features removed, for personal self-hosting only.",
+  "u": "https://cal.com/blog/cal-com-goes-closed-source-why"
+ },
+ "teableio/teable": {
+  "k": "Built in private",
+  "t": "The public branch is fed by a sync bot ('Automated sync from EE repository'), dozens of commits squashed into one. The real work happens in a private enterprise repo, so the low count measures syncs, not effort.",
+  "u": "https://github.com/teableio/teable/pull/3702"
+ },
+ "continuedev/continue": {
+  "k": "Acquired",
+  "t": "Cursor bought Continue in June 2026. The hosted service closed, a final 2.0 release removed login and telemetry, and the README now says the repo is no longer maintained and is read-only.",
+  "u": "https://github.com/continuedev/continue"
+ },
+ "pocketbase/pocketbase": {
+  "k": "Moved off GitHub",
+  "t": "Not dead: its maintainer moved all his repos to a self-hosted forge in Sep 2026 and kept no mirror. The last GitHub release was in October, and the README now points to ganigeorgiev.com. Go import paths change with it.",
+  "u": "https://github.com/pocketbase/pocketbase/discussions/7841"
+ },
+ "flowiseai/flowise": {
+  "k": "Wound down",
+  "t": "The team ended Flowise in August 2026, saying coding agents had outgrown low-code workflow builders: code freeze 29 Jul, archived 13 Aug, end of life 31 Aug. They tell users to fork the Apache-2.0 code.",
+  "u": "https://github.com/FlowiseAI/Flowise/discussions/6727"
+ },
+ "maybe-finance/maybe": {
+  "k": "Company closed",
+  "t": "Archived in July 2025 after a final v0.6.0 release. Forks are allowed under AGPL, but not under the Maybe name.",
+  "u": "https://github.com/maybe-finance/maybe/releases/tag/v0.6.0"
+ },
+ "coqui-ai/tts": {
+  "k": "Company closed",
+  "t": "Coqui shut down around the new year of 2024. A maintained fork lives on at idiap/coqui-ai-TTS (on PyPI as coqui-tts), with about 2.4k stars and still active.",
+  "u": "https://github.com/coqui-ai/TTS/discussions/4145"
+ },
+ "aider-ai/aider": {
+  "k": "No public statement found",
+  "t": "The last merge was 22 May 2026 and the last feature release was August 2025. 97% of the work was one person; we found no public statement about it as of 22 Nov 2026. A community fork, aider-ce, is active.",
+  "u": "https://pypi.org/project/aider-chat/#history"
+ },
+ "jordanbaird/ice": {
+  "k": "No public statement found",
+  "t": "No code since September 2025, and users report it breaking on macOS 26 (issue 711). We found no statement from the maintainer as of 22 Nov 2026. The active fork is Thaw.",
+  "u": "https://github.com/jordanbaird/Ice/issues/711"
+ },
+ "automatic1111/stable-diffusion-webui": {
+  "k": "No public statement found",
+  "t": "The last change to master was July 2024, and requests for newer models are unanswered. Users moved to ComfyUI and to Forge's successors. No maintainer statement found as of 22 Nov 2026.",
+  "u": "https://github.com/AUTOMATIC1111/stable-diffusion-webui/commits/master"
+ },
+ "foundationagents/openmanus": {
+  "k": "No public statement found",
+  "t": "The last commit was a dependency fix on 16 Aug 2026. No statement from the team found as of 22 Nov 2026, and the README is unchanged.",
+  "u": "https://github.com/FoundationAgents/OpenManus"
+ },
+ "itzcrazykns/vane": {
+  "k": "Renamed, then idle",
+  "t": "This is Perplexica, renamed Vane around March 2026. The last real release was April; the only change since is a README edit.",
+  "u": "https://korben.info/en/vane-perplexica-new-name.html"
+ },
+ "resemble-ai/chatterbox": {
+  "k": "Model drops",
+  "t": "A company's model-release repo: commits arrive with each checkpoint (June, July), not as ongoing work. Day-to-day development is presumably internal.",
+  "u": "https://github.com/resemble-ai/chatterbox/commits/master"
+ },
+ "debpalash/voicestudio": {
+  "k": "No independent review yet",
+  "t": "Real and very active, with a new beta on 22 Nov 2026. We found one setup guide but no independent hands-on review, and no published comparison of how it sounds against ElevenLabs. The OSS Insight link shows its contributor and star history.",
+  "u": "https://ossinsight.io/analyze/debpalash/VoiceStudio"
+ },
+ "paperclipai/paperclip": {
+  "k": "Some independent coverage",
+  "t": "A 'company layer' for organising AI agents, launched in March 2026. There is real independent coverage (eWeek, an AI Engineer Europe talk citing 40k stars in April). The 100k+ figure has not been independently checked.",
+  "u": "https://www.eweek.com/news/meet-paperclip-openclaw-ai-company-tool/"
+ },
+ "stablyai/orca": {
+  "k": "No independent review yet",
+  "t": "A YC-backed tool that runs fleets of coding agents, each in its own git worktree. Its stars grew faster than any outside coverage: we found its YC page but no independent press or review as of 22 Nov 2026.",
+  "u": "https://www.ycombinator.com/companies/stably-ai-orca"
+ },
+ "chatwoot/chatwoot": {
+  "k": "The model case",
+  "t": "Seven years of releases, a company behind it, and the work spread across hundreds of contributors.",
+  "u": "https://github.com/chatwoot/chatwoot"
+ }
+}

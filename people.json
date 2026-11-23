@@ -1,0 +1,212 @@
+[
+ {
+  "u": "mitchellh",
+  "name": "Mitchell Hashimoto",
+  "role": "Co-founded HashiCorp (Vagrant, Terraform, Vault). Now builds Ghostty.",
+  "built": [
+   [
+    "Ghostty",
+    "A fast native terminal app with an embeddable library, libghostty. cmux (28.9k stars) is built on it."
+   ],
+   [
+    "Terraform",
+    "50k stars; its 2023 licence change produced OpenTofu."
+   ]
+  ],
+  "stance": "Ghostty requires AI disclosure, says bad AI drivers will be publicly denounced, and since Feb 2026 auto-closes PRs from people nobody has vouched for.",
+  "group": "Gate the person"
+ },
+ {
+  "u": "bagder",
+  "name": "Daniel Stenberg",
+  "role": "Has led curl since its first release in 1998; it began as a 1996 tool.",
+  "built": [
+   [
+    "curl",
+    "43.7k stars, 1,631 contributors, in billions of devices."
+   ]
+  ],
+  "stance": "Ended curl's bug bounty in Jan 2026 after AI-generated reports pushed real findings below 5%.",
+  "group": "Ban the slop, not the tool"
+ },
+ {
+  "u": "ggerganov",
+  "name": "Georgi Gerganov",
+  "role": "Wrote ggml, whisper.cpp and llama.cpp; ggml now sits under Hugging Face.",
+  "built": [
+   [
+    "llama.cpp",
+    "136k stars, 8,302 releases, 2,025 commits a quarter."
+   ],
+   [
+    "ggml",
+    "The tensor library Handy's own engine, transcribe.cpp, is built on."
+   ]
+  ],
+  "stance": "llama.cpp allows AI-written code but agents may not open PRs without a human, and undisclosed AI use can get an account banned.",
+  "group": "Allow, with a human accountable"
+ },
+ {
+  "u": "charliermarsh",
+  "name": "Charlie Marsh",
+  "role": "Founded Astral; builds Ruff, uv and ty.",
+  "built": [
+   [
+    "uv",
+    "92.5k stars; merges about seven PRs for every one it rejects."
+   ]
+  ],
+  "stance": "Strict about what it invites rather than what it reads: an AI policy and AGENTS.md, and the highest merge rate in the new cohort.",
+  "group": "Invite narrowly"
+ },
+ {
+  "u": "simonw",
+  "name": "Simon Willison",
+  "role": "Co-created Django; builds Datasette and the llm CLI; writes daily about AI tools.",
+  "built": [
+   [
+    "simonw/tools",
+    "Small single-page tools built with LLMs, 22% AI-credited, still active."
+   ]
+  ],
+  "stance": "Publishes how each tool was made, prompts included: the clearest public record of building with agents.",
+  "group": "Show the work"
+ },
+ {
+  "u": "karpathy",
+  "name": "Andrej Karpathy",
+  "role": "AI researcher; coined \"vibe coding\" in Feb 2025.",
+  "built": [
+   [
+    "llm-council",
+    "26.8k stars; README says 99% vibe coded and that it won't be maintained."
+   ]
+  ],
+  "stance": "Ships demos honestly labelled as unsupported. Stars arrive anyway; commits don't.",
+  "group": "Demo, not product"
+ },
+ {
+  "u": "steveyegge",
+  "name": "Steve Yegge",
+  "role": "Long-time Amazon and Google engineer and essayist; now builds agent tools.",
+  "built": [
+   [
+    "Beads",
+    "28.9k stars, 937 commits a quarter, about half agent-written."
+   ],
+   [
+    "Gas Town",
+    "18.9k stars, slowed from 360 to 13 commits."
+   ]
+  ],
+  "stance": "Proof that heavy agent authorship can last when the owner keeps shipping, and stalls when attention moves.",
+  "group": "Owner attention decides"
+ },
+ {
+  "u": "steipete",
+  "name": "Peter Steinberger",
+  "role": "Founded PSPDFKit; came back from retirement to build with AI.",
+  "built": [
+   [
+    "OpenClaw",
+    "395k stars, 49k commits a quarter."
+   ],
+   [
+    "VibeTunnel",
+    "4.7k stars, quiet since Aug 2026."
+   ]
+  ],
+  "stance": "Builds at agent speed with tests gating every commit; projects he stops attending to stop.",
+  "group": "Owner attention decides"
+ },
+ {
+  "u": "kunchenguid",
+  "name": "Kun Chen",
+  "role": "Former senior engineer at Meta, Microsoft and Atlassian; builds agent primitives.",
+  "built": [
+   [
+    "firstmate",
+    "9.1k stars: one agent runs a crew of agents."
+   ],
+   [
+    "no-mistakes, Lavish, treehouse, axi",
+    "Small single-purpose tools firstmate is built from."
+   ]
+  ],
+  "stance": "Many small composable primitives instead of one big app, each useful alone.",
+  "group": "Primitives over platforms"
+ },
+ {
+  "u": "mattpocock",
+  "name": "Matt Pocock",
+  "role": "TypeScript educator (Total TypeScript); ex-Vercel.",
+  "built": [
+   [
+    "skills",
+    "330k stars on 10 contributors: his own agent skills, shared as markdown."
+   ]
+  ],
+  "stance": "The skills wave: expertise packaged as text an agent reads, starred at a scale code projects rarely reach.",
+  "group": "Expertise as text"
+ },
+ {
+  "u": "garrytan",
+  "name": "Garry Tan",
+  "role": "President and CEO of Y Combinator; publishes his own agent setup.",
+  "built": [
+   [
+    "gstack",
+    "142k stars: 23 opinionated Claude Code tools that act as CEO, designer, reviewer and more. 18 contributors, 97% his."
+   ],
+   [
+    "gbrain",
+    "33.4k stars, 15,230 commits a quarter, 832 releases: an agent's memory, built at agent speed."
+   ]
+  ],
+  "stance": "A founder's personal workflow, open-sourced, becomes a template thousands adopt. Reach comes from who he is, the cadence from the agents.",
+  "group": "Expertise as text"
+ },
+ {
+  "u": "addyosmani",
+  "name": "Addy Osmani",
+  "role": "Long-time Google Chrome engineering leader; his GitHub bio now reads Member of Technical Staff, Anthropic.",
+  "built": [
+   [
+    "agent-skills",
+    "120k stars: production engineering skills for coding agents, 105 contributors."
+   ]
+  ],
+  "stance": "Senior engineering practice written down for agents, with more contributors than most skills libraries.",
+  "group": "Expertise as text"
+ },
+ {
+  "u": "obra",
+  "name": "Jesse Vincent",
+  "role": "Long-time open-source builder; now at Prime Radiant.",
+  "built": [
+   [
+    "Superpowers",
+    "324k stars: a skills framework and working method for coding agents."
+   ]
+  ],
+  "stance": "A methodology shipped as skills, with tests at the root, 44 contributors.",
+  "group": "Expertise as text"
+ },
+ {
+  "u": "cjpais",
+  "name": "CJ Pais",
+  "role": "Built Handy, the offline dictation app, and its engine.",
+  "built": [
+   [
+    "Handy",
+    "39.6k stars, 190 contributors, 69 releases."
+   ],
+   [
+    "transcribe.cpp",
+    "2.2k stars, 565 of 583 commits his."
+   ]
+  ],
+  "stance": "Bans agent-opened PRs while building with agents himself: the scarce thing is his review attention.",
+  "group": "Gate the person"
+ }
+]

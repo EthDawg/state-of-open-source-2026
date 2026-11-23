@@ -1,0 +1,1614 @@
+{
+ "curl/curl": {
+  "docs": {
+   "vision": null,
+   "contributing": ".github/CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": null,
+   "roadmap": "docs/ROADMAP.md",
+   "ai_policy": null,
+   "pr_template": ".github/pull_request_template.md",
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "Copyright (C) Daniel Stenberg, <daniel@haxx.se>, et",
+  "discord": [],
+  "youtube": [],
+  "site": "https://curl.se/"
+ },
+ "sqlite/sqlite": {
+  "docs": {
+   "vision": null,
+   "contributing": null,
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": false
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": null,
+  "discord": [],
+  "youtube": [],
+  "site": null
+ },
+ "burntsushi/ripgrep": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": null,
+   "roadmap": null,
+   "ai_policy": "AI_POLICY.md",
+   "pr_template": null,
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": " It can replace many use cases served by other search tools because it contains most of their features and is generally faster. (See the FAQ for more details on whether ripgrep can truly replace grep.)  Like other tools specialized to code search, ripgrep defaults to recursive search and does",
+  "stance_src": "README \u00b7 Why should I use ripgrep?",
+  "contrib": "All use of AI in contributions must follow the AI",
+  "discord": [],
+  "youtube": [],
+  "site": null
+ },
+ "redis/redis": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": "CODE_OF_CONDUCT.md",
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": null,
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": "Redis is a popular choice for developers worldwide due to its combination of speed, flexibility, and rich feature set. Here's why people choose Redis",
+  "stance_src": "README \u00b7 Why choose Redis?",
+  "contrib": "By contributing code to the Redis project in any form you agree to the Redis Software Grant and Contributor License Agreement attached below. Only contributions made under the Redis Software Grant and Contributor License Agreement may be accepted by Redis,\u2026",
+  "discord": [],
+  "youtube": [],
+  "site": "http://redis.io"
+ },
+ "django/django": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.rst",
+   "conduct": ".github/CODE_OF_CONDUCT.md",
+   "governance": null,
+   "security": ".github/SECURITY.md",
+   "agents": null,
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/pull_request_template.md",
+   "issue_templates": false
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "====================== Contributing to Django",
+  "discord": [],
+  "youtube": [],
+  "site": "https://www.djangoproject.com/"
+ },
+ "neovim/neovim": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": ".github/SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "Contributing to Neovim",
+  "discord": [],
+  "youtube": [],
+  "site": "https://neovim.io"
+ },
+ "ollama/ollama": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": true
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "Thank you for your interest in contributing to Ollama! Here are a few guidelines to help get you",
+  "discord": [
+   {
+    "code": "ollama",
+    "name": "Ollama",
+    "members": 193781,
+    "online": 12921
+   }
+  ],
+  "youtube": [],
+  "site": "https://ollama.com"
+ },
+ "ggml-org/llama.cpp": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/pull_request_template.md",
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "The project differentiates between 3 levels of",
+  "discord": [],
+  "youtube": [],
+  "site": "https://llama.app"
+ },
+ "astral-sh/uv": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
+   "issue_templates": true
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "We label issues that we think are a good opportunity for subsequent contributions as help wanted. These require varying levels of experience with Rust and uv. Often, we want to accomplish",
+  "discord": [
+   {
+    "code": "astral-sh",
+    "name": "Astral",
+    "members": 4887,
+    "online": 625
+   }
+  ],
+  "youtube": [],
+  "site": "https://docs.astral.sh/uv"
+ },
+ "open-webui/open-webui": {
+  "docs": {
+   "vision": null,
+   "contributing": null,
+   "conduct": "CODE_OF_CONDUCT.md",
+   "governance": null,
+   "security": null,
+   "agents": null,
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/pull_request_template.md",
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": null,
+  "discord": [
+   {
+    "code": "5rJgQTnV4s",
+    "name": "Open WebUI",
+    "members": 34574,
+    "online": 3274
+   }
+  ],
+  "youtube": [],
+  "site": "https://openwebui.com"
+ },
+ "anomalyco/opencode": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/pull_request_template.md",
+   "issue_templates": true
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "The changes most likely to be accepted",
+  "discord": [
+   {
+    "code": "opencode",
+    "name": "OpenCode",
+    "members": 98836,
+    "online": 9867
+   }
+  ],
+  "youtube": [],
+  "site": "https://opencode.ai"
+ },
+ "cline/cline": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": "CODE_OF_CONDUCT.md",
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/pull_request_template.md",
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "We're thrilled you're interested in contributing to Cline. Whether you're fixing a bug, adding a feature, or improving our docs, every contribution makes Cline smarter! To keep our community vibrant and welcoming, all members must adhere to our Code of\u2026",
+  "discord": [
+   {
+    "code": "cline",
+    "name": "Cline",
+    "members": 23660,
+    "online": 2327
+   }
+  ],
+  "youtube": [],
+  "site": "https://cline.bot"
+ },
+ "aider-ai/aider": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": null,
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": true
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "We welcome contributions in the form of bug reports, feature requests, and pull requests (PRs). This document describes how you can",
+  "discord": [
+   {
+    "code": "Y7X7bhMQFV",
+    "name": "aider",
+    "members": 9963,
+    "online": 936
+   }
+  ],
+  "youtube": [
+   "https://youtu.be/YALpX8oOn78",
+   "https://www.youtube.com/watch?v=df8afeb1FY8",
+   "https://www.youtube.com/watch?v=MPYFPvxfGZs"
+  ],
+  "site": "https://aider.chat/"
+ },
+ "shadcn-ui/ui": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": null,
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "Thanks for your interest in contributing to ui.shadcn.com. We're happy to have you",
+  "discord": [],
+  "youtube": [],
+  "site": "https://ui.shadcn.com"
+ },
+ "openai/codex": {
+  "docs": {
+   "vision": null,
+   "contributing": null,
+   "conduct": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": null,
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": null,
+  "discord": [],
+  "youtube": [],
+  "site": null
+ },
+ "google-gemini/gemini-cli": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "GEMINI.md",
+   "roadmap": "ROADMAP.md",
+   "ai_policy": null,
+   "pr_template": ".github/pull_request_template.md",
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "We would love to accept your patches and contributions to this project. This document",
+  "discord": [],
+  "youtube": [],
+  "site": "https://geminicli.com"
+ },
+ "comfy-org/comfyui": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/PULL_REQUEST_TEMPLATE",
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "Welcome, and thank you for your interest in contributing to",
+  "discord": [
+   {
+    "code": "comfyorg",
+    "name": "Comfy Org",
+    "members": 62867,
+    "online": 7034
+   }
+  ],
+  "youtube": [],
+  "site": "https://www.comfy.org/"
+ },
+ "browser-use/browser-use": {
+  "docs": {
+   "vision": null,
+   "contributing": ".github/CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": ".github/SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "We love contributions! Please read through these links to get",
+  "discord": [],
+  "youtube": [],
+  "site": "https://browser-use.com"
+ },
+ "cjpais/handy": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": "Handy was created to fill the gap for a truly open source, extensible speech-to-text tool. As stated on",
+  "stance_src": "README \u00b7 Why Handy?",
+  "contrib": "Thank you for your interest in contributing to Handy! This guide will help you get started with contributing to this open source speech-to-text",
+  "discord": [
+   {
+    "code": "WVBeWsNXK4",
+    "name": "Handy",
+    "members": 2200,
+    "online": 228
+   }
+  ],
+  "youtube": [],
+  "site": "https://handy.computer"
+ },
+ "cloudflare/workers-oauth-provider": {
+  "docs": {
+   "vision": null,
+   "contributing": null,
+   "conduct": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": false
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": null,
+  "discord": [],
+  "youtube": [],
+  "site": null
+ },
+ "gastownhall/beads": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": "ROADMAP.md",
+   "ai_policy": null,
+   "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "Thank you for your interest in contributing to bd! This document provides guidelines and instructions for",
+  "discord": [],
+  "youtube": [],
+  "site": "https://beads.gascity.com"
+ },
+ "gastownhall/gastown": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": "CODE_OF_CONDUCT.md",
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "Thanks for your interest in contributing! Gas Town is experimental software, and we welcome contributions that help explore these",
+  "discord": [],
+  "youtube": [],
+  "site": null
+ },
+ "openclaw/openclaw": {
+  "docs": {
+   "vision": "VISION.md",
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/pull_request_template.md",
+   "issue_templates": true
+  },
+  "discussions": false,
+  "stance": "OpenClaw is the AI that actually does things. It runs on your devices, in your channels, with your",
+  "stance_src": "VISION.md",
+  "contrib": "Welcome to the lobster tank!",
+  "discord": [],
+  "youtube": [],
+  "site": "https://openclaw.ai"
+ },
+ "amantus-ai/vibetunnel": {
+  "docs": {
+   "vision": null,
+   "contributing": "docs/CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": "Ever wanted to check on your AI agents while you're away? Need to monitor that long-running build from your phone? Want to share a terminal session with a colleague without complex SSH setups? VibeTunnel makes it happen with zero",
+  "stance_src": "README \u00b7 Why VibeTunnel?",
+  "contrib": "We love your input! We want to make contributing to VibeTunnel as easy and transparent as possible, whether",
+  "discord": [
+   {
+    "code": "3Ub3EUwrcR",
+    "name": "VibeTunnel",
+    "members": 241,
+    "online": 21
+   }
+  ],
+  "youtube": [],
+  "site": "https://vt.sh"
+ },
+ "simonw/tools": {
+  "docs": {
+   "vision": null,
+   "contributing": null,
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": false
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": null,
+  "discord": [],
+  "youtube": [],
+  "site": "https://tools.simonwillison.net"
+ },
+ "bloopai/vibe-kanban": {
+  "docs": {
+   "vision": null,
+   "contributing": null,
+   "conduct": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": false
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": null,
+  "discord": [
+   {
+    "code": "AC4nwVtJM3",
+    "name": "Vibe Kanban",
+    "members": 2150,
+    "online": 150
+   }
+  ],
+  "youtube": [],
+  "site": "https://www.vibekanban.com/"
+ },
+ "ruvnet/ruflo": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": "Open /ruflo in Claude Code to monitor agent work, inspect a run, or give Claude permission to operate the",
+  "stance_src": "README \u00b7 Mission Control",
+  "contrib": "We welcome contributions! See the docs/ directory for development guides and architecture",
+  "discord": [
+   {
+    "code": "dfxmpwkG2D",
+    "name": "Agentics Foundation",
+    "members": 4625,
+    "online": 366
+   }
+  ],
+  "youtube": [],
+  "site": "https://cognitum.one/ruPro"
+ },
+ "karpathy/llm-council": {
+  "docs": {
+   "vision": null,
+   "contributing": null,
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": "CLAUDE.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": false
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": null,
+  "discord": [],
+  "youtube": [],
+  "site": null
+ },
+ "karpathy/reader3": {
+  "docs": {
+   "vision": null,
+   "contributing": null,
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": null,
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": false
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": null,
+  "discord": [],
+  "youtube": [],
+  "site": null
+ },
+ "cloudflare/vibesdk": {
+  "docs": {
+   "vision": null,
+   "contributing": null,
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": false
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": null,
+  "discord": [
+   {
+    "code": "cloudflaredev",
+    "name": "Cloudflare Developers",
+    "members": 97742,
+    "online": 10387
+   }
+  ],
+  "youtube": [],
+  "site": "https://build.cloudflare.dev"
+ },
+ "ccusage/ccusage": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "This guide exists to save maintainers and contributors",
+  "discord": [],
+  "youtube": [],
+  "site": "https://ccusage.com/"
+ },
+ "charmbracelet/crush": {
+  "docs": {
+   "vision": null,
+   "contributing": null,
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": false
+  },
+  "discussions": true,
+  "stance": "Installing an extra tool might be needed on Unix-like",
+  "stance_src": "README \u00b7 Why is clipboard copy and paste not work",
+  "contrib": null,
+  "discord": [],
+  "youtube": [],
+  "site": null
+ },
+ "opencode-ai/opencode": {
+  "docs": {
+   "vision": null,
+   "contributing": null,
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": null,
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": false
+  },
+  "discussions": true,
+  "stance": "OpenCode's AI assistant has access to various tools to help with coding",
+  "stance_src": "README \u00b7 Permission Dialog Shortcuts",
+  "contrib": null,
+  "discord": [],
+  "youtube": [
+   "https://www.youtube.com/watch?v=P8luPmEa1QI"
+  ],
+  "site": null
+ },
+ "smol-ai/developer": {
+  "docs": {
+   "vision": null,
+   "contributing": null,
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": null,
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": false
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": null,
+  "discord": [],
+  "youtube": [
+   "https://youtu.be/UCo7YeTy-aE",
+   "https://www.youtube.com/watch?v=DzRoYc2UGKI",
+   "https://www.youtube.com/watch?v=zsxyqz6SYp8"
+  ],
+  "site": "https://twitter.com/SmolModels"
+ },
+ "roocodeinc/roo-code": {
+  "docs": {
+   "vision": null,
+   "contributing": null,
+   "conduct": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": true
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": null,
+  "discord": [],
+  "youtube": [],
+  "site": "https://roocode.com"
+ },
+ "kilo-org/kilocode": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": "CODE_OF_CONDUCT.md",
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/pull_request_template.md",
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "See the Documentation for details on",
+  "discord": [],
+  "youtube": [],
+  "site": "https://kilo.ai/"
+ },
+ "stackblitz/bolt.new": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": null,
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": true
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "By building with the Bolt + WebContainer API you can create browser-based applications that let users prompt, run, edit, and deploy full-stack web apps directly in the browser, without the need for virtual machines. With WebContainer API, you can build apps\u2026",
+  "discord": [],
+  "youtube": [],
+  "site": "https://bolt.new"
+ },
+ "stackblitz-labs/bolt.diy": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": null,
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": true
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "Welcome! This guide provides all the details you need to contribute effectively to the project. Thank you for helping us make bolt.diy a better tool for developers worldwide.",
+  "discord": [],
+  "youtube": [
+   "https://www.youtube.com/@ColeMedin"
+  ],
+  "site": "https://stackblitz-labs.github.io/bolt.diy/"
+ },
+ "herdrdev/herdr": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "We tried opening the pull request gate. It did not",
+  "discord": [],
+  "youtube": [],
+  "site": "https://herdr.dev"
+ },
+ "manaflow-ai/cmux": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": "CODE_OF_CONDUCT.md",
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/pull_request_template.md",
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": "I run a lot of Claude Code and Codex sessions in parallel. I was using Ghostty with a bunch of split panes, and relying on native macOS notifications to know when an agent needed me. But Claude Code's notification body is always just \"Claude is waiting for your input\" with no context, and with enough tabs open I\u2026",
+  "stance_src": "README \u00b7 Why cmux?",
+  "contrib": "New here? Read docs/start-here.md first: how to pick an issue, what you can fix without a Mac, and what happens to your pull request. This file is the mechanics: setup, checks, CI and the pull request",
+  "discord": [
+   {
+    "code": "xsgFEVrWCZ",
+    "name": "Manaflow",
+    "members": 2117,
+    "online": 289
+   }
+  ],
+  "youtube": [
+   "https://www.youtube.com/watch?v=i-WxO5YUTOs"
+  ],
+  "site": "https://cmux.com"
+ },
+ "paradevai/paradev": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": "CODE_OF_CONDUCT.md",
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/pull_request_template.md",
+   "issue_templates": true
+  },
+  "discussions": false,
+  "stance": "Paradev is the workspace for running parallel coding agents. You can run any coding agent, like Claude Code or",
+  "stance_src": "README \u00b7 Why Paradev",
+  "contrib": "Thanks for contributing! Please follow our code of",
+  "discord": [
+   {
+    "code": "cZeD9WYcV7",
+    "name": "Paradev (formerly Superset)",
+    "members": 1328,
+    "online": 152
+   }
+  ],
+  "youtube": [],
+  "site": "https://paradev.com"
+ },
+ "smtg-ai/claude-squad": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": null,
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": false
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "Thank you for considering contributing to our project! This document outlines the process for",
+  "discord": [],
+  "youtube": [],
+  "site": "https://smtg-ai.github.io/claude-squad/"
+ },
+ "kunchenguid/firstmate": {
+  "docs": {
+   "vision": "VISION.md",
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": false
+  },
+  "discussions": false,
+  "stance": "firstmate exists so that one person can run a crew of coding agents with the leverage of a team and the accountability of a single pair of hands. It aims to create an experience: a sense of peacefulness, confidence that everything is under control, and an ease of mind that nothing will fall through the cracks the\u2026",
+  "stance_src": "VISION.md",
+  "contrib": "Thanks for wanting to contribute. One rule up",
+  "discord": [
+   {
+    "code": "Wsy2NpnZDu",
+    "name": "Build with Kun",
+    "members": 2702,
+    "online": 400
+   }
+  ],
+  "youtube": [],
+  "site": null
+ },
+ "kunchenguid/no-mistakes": {
+  "docs": {
+   "vision": "VISION.md",
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": false
+  },
+  "discussions": false,
+  "stance": "no-mistakes exists so that one deliberate push means a change was independently validated before anyone else sees it. It serves the individual developer - increasingly an operator of many coding agents - who produces changes faster than they can hand-validate, and it turns a rough local branch into a clean,\u2026",
+  "stance_src": "VISION.md",
+  "contrib": "Thanks for wanting to contribute. One rule up",
+  "discord": [
+   {
+    "code": "Wsy2NpnZDu",
+    "name": "Build with Kun",
+    "members": 2702,
+    "online": 400
+   }
+  ],
+  "youtube": [],
+  "site": "https://kunchenguid.github.io/no-mistakes/"
+ },
+ "kunchenguid/lavish-axi": {
+  "docs": {
+   "vision": "VISION.md",
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": true
+  },
+  "discussions": false,
+  "stance": "lavish-axi exists so that a person reviewing what an agent rendered can point at it and be understood exactly. It is operated by the agent and serves the collaboration between that agent and its human user, turning the person's pointing, selecting, drawing, and typing into instructions the agent receives as their own\u2026",
+  "stance_src": "VISION.md",
+  "contrib": "Thanks for wanting to contribute. One rule up",
+  "discord": [
+   {
+    "code": "Wsy2NpnZDu",
+    "name": "Build with Kun",
+    "members": 2702,
+    "online": 400
+   }
+  ],
+  "youtube": [],
+  "site": null
+ },
+ "kunchenguid/gnhf": {
+  "docs": {
+   "vision": "VISION.md",
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": true
+  },
+  "discussions": false,
+  "stance": "gnhf exists so that the hours its user spends asleep become committed, reviewable work. It serves a developer who points a coding agent at a repository at night and reviews a branch in the morning. It owns exactly one thing: the unattended loop that turns agent iterations into small, safe, documented git",
+  "stance_src": "VISION.md",
+  "contrib": "Thanks for wanting to contribute. One rule up",
+  "discord": [
+   {
+    "code": "Wsy2NpnZDu",
+    "name": "Build with Kun",
+    "members": 2702,
+    "online": 400
+   }
+  ],
+  "youtube": [],
+  "site": null
+ },
+ "kunchenguid/treehouse": {
+  "docs": {
+   "vision": "VISION.md",
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": false
+  },
+  "discussions": false,
+  "stance": "treehouse exists to make parallel coding-agent work routine by giving each task a fast, isolated, reusable Git worktree (or, with the opt-in jj backend, Jujutsu workspace) without making people or orchestration systems manage worktrees themselves. It serves interactive users and automated callers, and owns the\u2026",
+  "stance_src": "VISION.md",
+  "contrib": "Thanks for your interest in",
+  "discord": [
+   {
+    "code": "BW4aJuQhTf",
+    "error": "HTTP Error 404: Not Found"
+   }
+  ],
+  "youtube": [],
+  "site": null
+ },
+ "kunchenguid/axi": {
+  "docs": {
+   "vision": "VISION.md",
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": false
+  },
+  "discussions": false,
+  "stance": "axi should evolve conservatively. We accept contributions that strengthen AXI without diluting its rigor or expanding shared infrastructure beyond common",
+  "stance_src": "VISION.md",
+  "contrib": "Thanks for wanting to contribute. One rule up",
+  "discord": [
+   {
+    "code": "Wsy2NpnZDu",
+    "name": "Build with Kun",
+    "members": 2702,
+    "online": 400
+   }
+  ],
+  "youtube": [],
+  "site": "https://axi.md/"
+ },
+ "standardagents/dmux": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": false
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "This project is built while running dmux itself. The goal is a fast, repeatable loop for maintainers and",
+  "discord": [],
+  "youtube": [],
+  "site": "https://dmux.ai"
+ },
+ "johannesjo/parallel-code": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/pull_request_template.md",
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": "- Mix the agents you already use \u2014 Claude Code, Codex CLI, OpenCode, Copilot CLI, Antigravity CLI, or any other terminal agent, side by side on one board. Each runs as its own CLI, with your own login and",
+  "stance_src": "README \u00b7 Why Parallel Code?",
+  "contrib": "Thanks for helping! Bug reports, ideas and pull requests are all",
+  "discord": [],
+  "youtube": [
+   "https://youtu.be/sLf0tsQA3pU"
+  ],
+  "site": "https://parallelcode.app"
+ },
+ "stravu/crystal": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/pull_request_template.md",
+   "issue_templates": false
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "Thank you for your interest in contributing to Crystal! We welcome contributions from the community and are excited to work with",
+  "discord": [],
+  "youtube": [],
+  "site": "https://nimbalyst.com/"
+ },
+ "wainmann/agent-manager": {
+  "docs": {
+   "vision": null,
+   "contributing": ".github/CONTRIBUTING.md",
+   "conduct": ".github/CODE_OF_CONDUCT.md",
+   "governance": "GOVERNANCE.md",
+   "security": ".github/SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/pull_request_template.md",
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "Thanks for taking an interest. Bug reports, feature ideas, and pull requests are all",
+  "discord": [
+   {
+    "code": "ecS88An7pF",
+    "name": "Agent Manager Community",
+    "members": 66,
+    "online": 7
+   }
+  ],
+  "youtube": [],
+  "site": "https://agent-manager.dev"
+ },
+ "craigsc/cmux": {
+  "docs": {
+   "vision": null,
+   "contributing": null,
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": "CLAUDE.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": false
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": null,
+  "discord": [],
+  "youtube": [],
+  "site": null
+ },
+ "mattpocock/skills": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": "I built these skills as a way to fix common failure modes I see with Claude Code, Codex, and other coding",
+  "stance_src": "README \u00b7 Why These Skills Exist",
+  "contrib": "Every issue is judged against the bar in SCOPE.md. Read it",
+  "discord": [],
+  "youtube": [],
+  "site": "https://aihero.dev/skills"
+ },
+ "obra/superpowers": {
+  "docs": {
+   "vision": null,
+   "contributing": null,
+   "conduct": "CODE_OF_CONDUCT.md",
+   "governance": null,
+   "security": null,
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
+   "issue_templates": true
+  },
+  "discussions": false,
+  "stance": "- Test-Driven Development - Write tests first, always - Systematic over ad-hoc - Process over guessing - Complexity reduction - Simplicity as primary goal - Evidence over claims - Verify before declaring",
+  "stance_src": "README \u00b7 Philosophy",
+  "contrib": null,
+  "discord": [
+   {
+    "code": "35wsABTejz",
+    "name": "Prime Radiant",
+    "members": 2346,
+    "online": 217
+   }
+  ],
+  "youtube": [],
+  "site": null
+ },
+ "affaan-m/ecc": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": "CODE_OF_CONDUCT.md",
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": "docs/ROADMAP.md",
+   "ai_policy": null,
+   "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": "/ecc:plan \"Add usage-based billing alerts\" -> confirm or edit the plan -> activate tdd-workflow -> capture RED evidence before implementation -> implement until GREEN -> review from fresh context -> fix findings with regression tests -> verify build, lint, types, and",
+  "stance_src": "README \u00b7 Why Choose ECC?",
+  "contrib": "Thanks for wanting to contribute! This repo is a community resource for Claude Code",
+  "discord": [
+   {
+    "code": "36yGMHGFbR",
+    "name": "ECC",
+    "members": 1709,
+    "online": 153
+   }
+  ],
+  "youtube": [],
+  "site": "https://ecc.tools"
+ },
+ "anthropics/skills": {
+  "docs": {
+   "vision": null,
+   "contributing": null,
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": null,
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": false
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": null,
+  "discord": [],
+  "youtube": [],
+  "site": null
+ },
+ "juliusbrussee/caveman": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": "CODE_OF_CONDUCT.md",
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": "Caveman make your AI agent say less and read less. Code stay exact. Brain still",
+  "stance_src": "README \u00b7 why many token when few do trick",
+  "contrib": "Thanks for helping make the cave bigger. PRs are welcome: new compressors, integrations, agent recipes, bug fixes,",
+  "discord": [],
+  "youtube": [
+   "https://www.youtube.com/watch?v=L29q2LRiMRc"
+  ],
+  "site": "https://docs.caveman.so/caveman"
+ },
+ "leonxlnx/taste-skill": {
+  "docs": {
+   "vision": null,
+   "contributing": null,
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": null,
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": false
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": null,
+  "discord": [],
+  "youtube": [],
+  "site": "https://tasteskill.dev"
+ },
+ "addyosmani/agent-skills": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": true
+  },
+  "discussions": false,
+  "stance": "AI coding agents default to the shortest path - which often means skipping specs, tests, security reviews, and the practices that make software reliable. Agent Skills gives agents structured workflows that enforce the same discipline senior engineers bring to production",
+  "stance_src": "README \u00b7 Why Agent Skills?",
+  "contrib": "Thanks for your interest in contributing! This project is a collection of production-grade engineering skills for AI coding",
+  "discord": [],
+  "youtube": [],
+  "site": "https://skills.addy.ie"
+ },
+ "composiohq/awesome-claude-skills": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": null,
+   "agents": null,
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": null,
+   "issue_templates": false
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "Thank you for your interest in contributing to the premier collection of Claude Skills! This guide will help you add new skills that benefit the entire Claude",
+  "discord": [
+   {
+    "code": "composio",
+    "name": "ComposioHQ",
+    "members": 6285,
+    "online": 313
+   }
+  ],
+  "youtube": [],
+  "site": null
+ },
+ "alirezarezvani/claude-skills": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": "CODE_OF_CONDUCT.md",
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "CLAUDE.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "Thank you for your interest in contributing! This repository is the largest open-source Claude Code skills & agent plugins library (6,800+ stars, 205 production-ready",
+  "discord": [],
+  "youtube": [],
+  "site": "https://alirezarezvani.medium.com/"
+ },
+ "react/react": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": "CODE_OF_CONDUCT.md",
+   "governance": "MAINTAINERS",
+   "security": "SECURITY.md",
+   "agents": "CLAUDE.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
+   "issue_templates": true
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "Want to contribute to React? There are a few things you need to",
+  "discord": [],
+  "youtube": [],
+  "site": "https://react.dev"
+ },
+ "kubernetes/kubernetes": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": "OWNERS",
+   "security": ".github/SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
+   "issue_templates": true
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "Welcome to Kubernetes! To learn more about contributing to the Kubernetes code repo, check out the Contributor's",
+  "discord": [],
+  "youtube": [],
+  "site": "https://kubernetes.io"
+ },
+ "microsoft/vscode": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/pull_request_template.md",
+   "issue_templates": true
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "Welcome, and thank you for your interest in contributing to VS",
+  "discord": [],
+  "youtube": [],
+  "site": "https://code.visualstudio.com"
+ },
+ "python/cpython": {
+  "docs": {
+   "vision": null,
+   "contributing": null,
+   "conduct": null,
+   "governance": null,
+   "security": ".github/SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
+   "issue_templates": true
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": null,
+  "discord": [],
+  "youtube": [],
+  "site": "https://www.python.org"
+ },
+ "garrytan/gstack": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
+   "issue_templates": true
+  },
+  "discussions": false,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "Thanks for wanting to make gstack better. Whether you're fixing a typo in a skill prompt or building an entirely new workflow, this guide will get you up and running",
+  "discord": [],
+  "youtube": [],
+  "site": null
+ },
+ "garrytan/gbrain": {
+  "docs": {
+   "vision": null,
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "agents": "AGENTS.md",
+   "roadmap": null,
+   "ai_policy": null,
+   "pr_template": ".github/PULL_REQUEST_TEMPLATE",
+   "issue_templates": true
+  },
+  "discussions": true,
+  "stance": null,
+  "stance_src": null,
+  "contrib": "git clone https://github.com/garrytan/gbrain.git cd gbrain bun install --frozen-lockfile && bun run test && bun run",
+  "discord": [],
+  "youtube": [],
+  "site": null
+ }
+}

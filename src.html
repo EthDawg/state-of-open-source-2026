@@ -1,0 +1,1527 @@
+<title>State of Open Source 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: one 1120px column. Each section = headline, one working picture from measured data, one take. Same token family as the Handy pages, accent shifted to teal-blue for this report. */
+:root{
+  --bg:#F3F4F6; --panel:#FFFFFF; --sunk:#E9EBEF; --ink:#14161B; --mute:#5B6170; --line:#D7DAE0;
+  --accent:#1F6FB2; --accent-soft:#E0EDF8; --go:#1D8048; --go-soft:#DDF1E5; --warn:#A86A12; --warn-soft:#FBEBD0; --stop:#BE3B26; --stop-soft:#F9E0DA; --vio:#6B4FB8; --vio-soft:#ECE6FA; --pink:#B3367A;
+  --display:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif; --body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101217; --panel:#191C23; --sunk:#22262F; --ink:#ECEEF2; --mute:#9AA1AE; --line:#2D323C;
+  --accent:#6CB3EE; --accent-soft:#16304A; --go:#55C285; --go-soft:#173324; --warn:#E3AE55; --warn-soft:#3A2B12; --stop:#F08068; --stop-soft:#3D1D17; --vio:#A893F0; --vio-soft:#2A2147; --pink:#F07AB8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101217; --panel:#191C23; --sunk:#22262F; --ink:#ECEEF2; --mute:#9AA1AE; --line:#2D323C;
+  --accent:#6CB3EE; --accent-soft:#16304A; --go:#55C285; --go-soft:#173324; --warn:#E3AE55; --warn-soft:#3A2B12; --stop:#F08068; --stop-soft:#3D1D17; --vio:#A893F0; --vio-soft:#2A2147; --pink:#F07AB8; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;line-height:1.02}
+h2{font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:700;line-height:1.1}
+h3{font-size:1.08rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent)}
+.lede{font-size:1.12rem;color:var(--mute);max-width:64ch}
+.take{font-family:var(--display);font-weight:700;font-size:1.15rem;border-left:3px solid var(--accent);padding:2px 0 2px 14px;max-width:72ch}
+section{padding-block:64px 8px;scroll-margin-top:64px;display:grid;gap:20px}
+section>header{display:grid;gap:10px}
+.eyebrow{font:500 .78rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.k{font:500 .74rem var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.scroll{overflow-x:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.pill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-weight:500;font-size:.9rem;display:inline-flex;gap:6px;align-items:center}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill i{width:10px;height:10px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1.5px var(--panel)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+svg text{font-family:var(--mono);font-size:11px;fill:var(--mute)}
+svg .lbl{font-family:var(--body);font-size:12px;font-weight:600;fill:var(--ink)}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav.top a{flex:none;text-decoration:none;color:var(--mute);font:500 .9rem/1 var(--body);padding:8px 11px;border-radius:999px}
+nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--sunk)}
+.hero{padding-block:52px 8px;display:grid;gap:18px}
+.chartp{padding:16px;display:grid;gap:12px}
+.chartp svg{display:block;width:100%;height:auto}
+.duo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+@media (max-width:860px){.duo{grid-template-columns:1fr}}
+.card{display:grid;gap:8px;align-content:start;min-width:0}
+.card b.t{font-family:var(--display);font-size:1.3rem}
+.card .row2{display:flex;gap:14px;flex-wrap:wrap;font:500 .82rem var(--mono);color:var(--mute)}
+.card blockquote{margin:0;border-left:3px solid var(--line);padding-left:12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px}
+.facts div{display:grid}
+.facts b{font-family:var(--display);font-size:1.9rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.facts span{font-size:.88rem;color:var(--mute)}
+/* map */
+.dot{cursor:pointer}
+.dot circle{stroke:var(--panel);stroke-width:1.5;fill-opacity:.85}
+.dot.dead circle{fill-opacity:.12;stroke-width:2}
+.dot.sel circle{stroke:var(--ink);stroke-width:2.5;fill-opacity:1}
+.dot text{pointer-events:none}
+/* sieve */
+.sieve{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);overflow:hidden}
+@media (max-width:820px){.sieve{grid-template-columns:1fr}}
+.pickwrap{border-right:1px solid var(--line);display:grid;align-content:start;min-width:0}
+@media (max-width:820px){.pickwrap{border-right:0;border-bottom:1px solid var(--line)}}
+.pctl{padding:14px 16px 10px;display:grid;gap:10px;border-bottom:1px solid var(--line)}
+.pctl .pill{padding:4px 10px;font-size:.82rem}
+.sortby{display:flex;gap:10px;align-items:center}
+.seg2{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg2 button{border:0;background:var(--panel);padding:5px 10px;font-size:.82rem}
+.seg2 button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.phead{display:grid;grid-template-columns:minmax(0,1fr) 92px 44px;gap:10px;padding:8px 16px;font:500 .7rem var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.sieve .pick{display:grid;align-content:start;max-height:460px;overflow:auto;outline-offset:-2px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) 92px 44px;gap:10px;align-items:center;padding:8px 16px;border:0;background:none;text-align:left;width:100%;border-left:3px solid transparent}
+.prow:nth-child(even){background:color-mix(in srgb,var(--sunk) 45%,transparent)}
+.prow:hover{background:var(--accent-soft)}
+.prow[aria-selected="true"]{background:var(--accent-soft);border-left-color:var(--accent)}
+.prow .nm{display:flex;gap:8px;align-items:center;min-width:0}
+.prow .nm i{width:9px;height:9px;border-radius:50%;flex:none}
+.prow .nm b{font-weight:600;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .nm span{font:400 .74rem var(--mono);color:var(--mute);white-space:nowrap}
+.strip{display:flex;gap:3px}
+.strip i{width:15px;height:15px;border-radius:3px;background:var(--sunk);border:1px solid var(--line)}
+.strip i.y{background:var(--go);border-color:var(--go)}
+.strip i.n{background:var(--stop);border-color:var(--stop)}
+.prow .sc{font:600 .86rem var(--mono);text-align:right}
+.sieve .res{padding:18px;display:grid;gap:10px;align-content:start}
+.chk{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk b{font-weight:600}
+.chk .v{font:500 .85rem var(--mono);color:var(--mute)}
+.tag{font:600 .74rem/1 var(--body);padding:5px 9px;border-radius:999px;white-space:nowrap}
+.tag.y{background:var(--go-soft);color:var(--go)}.tag.n{background:var(--stop-soft);color:var(--stop)}.tag.u{background:var(--sunk);color:var(--mute)}
+.verdict{font-family:var(--display);font-weight:800;font-size:1.6rem}
+/* forks */
+.fam{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fam:last-child{border-bottom:0}
+.fam svg{width:100%;height:auto;display:block;min-width:640px}
+.fam .node circle{stroke:var(--panel);stroke-width:2}
+.fam .node.arch circle{fill-opacity:.15;stroke:var(--mute);stroke-dasharray:3 3}
+/* doors */
+.tl svg{min-width:880px}
+.pol{cursor:pointer}
+.pol circle{stroke:var(--panel);stroke-width:2}
+.pol.sel circle{stroke:var(--ink);stroke-width:2.5}
+/* review */
+.div svg{min-width:640px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.tiles{grid-template-columns:1fr 1fr}}
+.tiles div{border-top:2px solid var(--ink);padding-top:8px;display:grid;gap:2px}
+.tiles b{font-family:var(--display);font-size:1.8rem;font-weight:800;line-height:1}
+.tiles span{font-size:.86rem;color:var(--mute)}
+/* ledger */
+.ledger{display:grid;border-top:1px solid var(--line)}
+.lrow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.lrow.h{font:500 .74rem var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em;padding:8px 0}
+.lrow b{font-family:var(--display);font-size:1.05rem}
+.lrow .w{border-left:3px solid var(--go);padding-left:10px;font-size:.94rem}
+.lrow .c{border-left:3px solid var(--stop);padding-left:10px;font-size:.94rem;color:var(--mute)}
+.lrow .w em,.lrow .c em{font-style:normal;font:600 .82rem var(--mono);display:block;color:var(--ink)}
+@media (max-width:760px){.lrow{grid-template-columns:1fr}.lrow.h{display:none}}
+.you{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.you{grid-template-columns:1fr}}
+.you div{border-top:3px solid var(--accent);padding-top:10px;display:grid;gap:4px}
+.you b{font-family:var(--display);font-size:1.1rem}
+.you span{font-size:.94rem;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.86rem;color:var(--mute)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pcard{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:28px}
+@media (max-width:820px){.pcard{grid-template-columns:1fr}}
+.pid{display:grid;gap:8px;align-content:start}
+.pid .t{font-size:1.7rem}
+.zone{justify-self:start;color:#fff;font:600 .82rem var(--body);padding:5px 11px;border-radius:999px}
+:root[data-theme="dark"] .zone{color:#0E1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .zone{color:#0E1220}}
+.pid p{font-size:.95rem;color:var(--mute)}
+.pid dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:4px 0 0;font-size:.92rem}
+.pid dt{color:var(--mute)}.pid dd{margin:0;font-weight:500}
+.gauges{display:grid;gap:10px;align-content:start}
+.ghead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:500 .74rem var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.05em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.ghead .mk{display:inline-block;width:2px;height:12px;background:var(--ink);vertical-align:-2px}
+.ghead .sw{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px}
+.gauge{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:14px;align-items:center}
+.gl{display:grid}.gl b{font-family:var(--display);font-size:1rem}.gl span{font-size:.78rem;color:var(--mute)}
+.gt{position:relative;height:12px;border-radius:6px;background:var(--sunk)}
+.gt i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.gt em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.gv{display:grid;text-align:right}.gv b{font:600 .95rem var(--mono);font-variant-numeric:tabular-nums}.gv span{font:400 .74rem var(--mono);color:var(--mute)}
+.trend{font-size:.92rem;color:var(--mute);margin-top:4px}.trend b{color:var(--ink)}
+@media (max-width:520px){.gauge{grid-template-columns:1fr 70px}.gauge .gt{grid-column:1/-1;grid-row:2}}
+.sig2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:760px){.sig2{grid-template-columns:1fr}}
+.sig2 div{border-left:3px solid var(--accent);padding-left:10px;display:grid;gap:3px}
+.sig2 b{font-family:var(--display);font-size:1.02rem}
+.sig2 span{font-size:.88rem;color:var(--mute)}
+.grp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media (max-width:980px){.grp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.grp{grid-template-columns:1fr 1fr}}
+.gt2{border:1px solid var(--line);border-top:4px solid;border-radius:10px;padding:12px;background:var(--panel);text-align:left;display:grid;gap:6px;align-content:start}
+.gt2[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+.gt2 b{font-family:var(--display);font-size:1rem}
+.gt2 .n{font:600 1.5rem var(--display)}
+.gt2 span{font-size:.82rem;color:var(--mute)}
+.gd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}
+@media (max-width:820px){.gd{grid-template-columns:1fr}}
+.gd dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0;font-size:.94rem}
+.gd dt{color:var(--mute)}.gd dd{margin:0}
+.mem{display:grid;gap:0;border-top:1px solid var(--line)}
+.mem div{display:grid;grid-template-columns:minmax(0,1fr) 70px 70px 70px;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.9rem;align-items:center}
+.mem div.h{font:500 .7rem var(--mono);color:var(--mute);text-transform:uppercase}
+.mem span.nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mem span.v{font:500 .82rem var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.fam2{display:grid;gap:10px;padding:16px 0;border-bottom:1px solid var(--line)}
+.fam2:last-child{border-bottom:0}
+.fh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.fwhy{color:var(--mute);max-width:80ch}
+.fnodes{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.fnode{display:grid;justify-items:start;gap:4px;min-width:170px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.fnode svg{display:block}
+.fnode b{font-family:var(--display);font-size:1.02rem}
+.fnode dl{display:grid;grid-template-columns:auto auto;gap:2px 12px;margin:0;font-size:.82rem}
+.fnode dt{color:var(--mute)}.fnode dd{margin:0;font:500 .82rem var(--mono)}
+.farrow{align-self:center;font-size:1.6rem;color:var(--mute)}
+.fsig{border-left:3px solid var(--accent);padding-left:12px;font-size:.95rem}
+.fsig b{font-family:var(--display);margin-right:6px}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:980px){.people{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.people{grid-template-columns:1fr}}
+.person{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px;align-content:start}
+.person .top{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
+.person img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.person b.nm{font-family:var(--display);font-size:1.12rem;display:block}
+.person .h{font:500 .78rem var(--mono);color:var(--accent);text-decoration:none}
+.person .role{font-size:.9rem;color:var(--mute)}
+.person .built{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.person .built div{font-size:.88rem}
+.person .built b{font-weight:600}
+.person .stance{border-left:3px solid var(--accent);padding-left:10px;font-size:.92rem}
+.person .tagp{justify-self:start;font:600 .72rem var(--body);padding:4px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.cases{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.cases{grid-template-columns:1fr}}
+.cases div{border-top:3px solid var(--warn);padding-top:10px;display:grid;gap:4px}
+.cases div:last-child{border-top-color:var(--go)}
+.cases b{font-family:var(--display);font-size:1.05rem}
+.cases p{font-size:.9rem;color:var(--mute)}
+.mini{display:grid;gap:8px}
+.mbar{display:grid;grid-template-columns:220px minmax(0,1fr) 80px;gap:12px;align-items:center;font-size:.9rem}
+.mbar i{display:block;height:12px;border-radius:3px;background:var(--accent)}
+.mbar b{font:600 .85rem var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;row-gap:12px}
+.fstep{flex:1;min-width:150px;border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:4px;align-content:start;background:var(--bg)}
+.fstep .who{font:600 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.fstep b{font-family:var(--display);font-size:1rem}
+.fstep span{font-size:.86rem;color:var(--mute)}
+.fstep.out{border-top:4px solid var(--warn)}.fstep.out .who{color:var(--warn)}
+.fstep.mnt{border-top:4px solid var(--accent)}.fstep.mnt .who{color:var(--accent)}
+.fstep.agt{border-top:4px solid var(--vio)}.fstep.agt .who{color:var(--vio)}
+.fstep.hot{box-shadow:0 0 0 2px var(--stop)}
+.farr{align-self:center;padding:0 6px;color:var(--mute);font-size:1.3rem}
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.models{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.models{grid-template-columns:1fr}}
+.model{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px;align-content:start}
+.model b{font-family:var(--display);font-size:1.05rem}
+.model .send{font:600 .74rem var(--mono);color:var(--warn);text-transform:uppercase;letter-spacing:.04em}
+.model p{font-size:.9rem}
+.model .res{font-size:.86rem;color:var(--mute);border-top:1px solid var(--line);padding-top:6px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(640px,100%);background:var(--panel);border-left:1px solid var(--line);box-shadow:-20px 0 50px -20px rgba(0,0,0,.35);z-index:20;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) 18px}
+.drawer .pcard{grid-template-columns:1fr}
+.dhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.what{font-size:.95rem;color:var(--ink)!important}
+.topics{display:flex;flex-wrap:wrap;gap:6px}
+.topics span{font:500 .74rem var(--mono);background:var(--sunk);border-radius:6px;padding:3px 7px;color:var(--mute)}
+[data-proj]{cursor:pointer}
+.mem div[data-proj]:hover{background:var(--accent-soft)}
+.chiphint{font-size:.8rem;color:var(--mute);align-self:center;margin-left:4px}
+.dblock{display:grid;gap:14px;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+.dblock blockquote{margin:6px 0 2px;border-left:3px solid var(--accent);padding-left:10px;font-size:.92rem}
+.dblock .src{font:400 .76rem var(--mono);color:var(--mute)}
+.dchips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.dchip{font:500 .74rem var(--body);padding:3px 8px;border-radius:6px;background:var(--sunk);color:var(--mute);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mute) 50%,transparent)}
+.dchip.y{background:var(--go-soft);color:var(--go);text-decoration:none}
+.dc{display:grid;gap:2px;margin-top:6px;font-size:.9rem}.dc span{color:var(--mute)}
+.media{display:grid;gap:4px;margin-top:6px;font-size:.88rem}
+.dgrid{display:grid;min-width:880px;font-size:.84rem;max-height:440px;overflow-y:auto}
+.drow{display:grid;grid-template-columns:200px repeat(11,minmax(0,1fr)) 54px;gap:4px;align-items:center;padding:3px 0;border-bottom:1px solid var(--line)}
+.drow:nth-child(even){background:color-mix(in srgb,var(--sunk) 40%,transparent)}
+.drow:not(.h):hover{background:var(--accent-soft)}
+.drow.h{font:500 .68rem var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.03em;position:sticky;top:0;background:var(--panel)}
+.drow.h em{display:block;font-style:normal;color:var(--ink);font-weight:700}
+.drow span{text-align:center}
+.drow .nm{text-align:left;display:flex;gap:6px;align-items:center;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drow .nm i{width:8px;height:8px;border-radius:50%;flex:none}
+.drow b{display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--sunk);border:1px solid var(--line)}
+.drow b.y{background:var(--go);border-color:var(--go)}
+.drow .sc{font:600 .8rem var(--mono)}
+.anat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.anat{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.anat{grid-template-columns:1fr}}
+.anat div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px;align-content:start}
+.anat b{font-family:var(--display);font-size:1.02rem}
+.anat blockquote{margin:0;border-left:3px solid var(--vio);padding-left:10px;font-size:.9rem}
+.anat p{font-size:.86rem;color:var(--mute)}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:820px){.pairs{grid-template-columns:1fr}}
+.pair{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px;align-content:start}
+.ph{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lg{display:flex;gap:10px;align-items:center}
+.lg img{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;object-fit:cover}
+.lg b{display:block;font-family:var(--display);font-size:1.02rem}
+.lg span{font-size:.8rem;color:var(--mute)}
+.mono{width:40px;height:40px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:800 1.05rem var(--display)}
+.ph .arr{font-size:1.4rem;color:var(--mute)}
+.vchip{justify-self:start;font:600 .8rem var(--body);padding:5px 10px;border-radius:999px}
+.vchip.y{background:var(--go-soft);color:var(--go)}.vchip.w{background:var(--warn-soft);color:var(--warn)}.vchip.u{background:var(--accent-soft);color:var(--accent)}
+.pm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0}
+@media (max-width:560px){.pm{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pm div{display:grid;gap:1px}.pm span{font:500 .68rem var(--mono);color:var(--mute);text-transform:uppercase}.pm b{font:600 .9rem var(--mono)}
+.pair p{font-size:.9rem}
+.ftabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.pcarw{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:8px;align-items:center}
+.pnav{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:1.3rem;cursor:pointer;line-height:1}
+.pnav:hover{border-color:var(--accent)}
+.pcar{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 10px;scrollbar-width:thin}
+.bcard{all:unset;box-sizing:border-box;scroll-snap-align:center;flex:0 0 132px;display:grid;gap:6px;justify-items:center;text-align:center;padding:12px 8px;border-radius:14px;border:1px solid var(--line);background:var(--panel);cursor:pointer;transition:transform .15s,border-color .15s}
+.bcard img{width:84px;height:84px;border-radius:50%;object-fit:cover;filter:grayscale(.55);transition:filter .15s}
+.bcard b{font-family:var(--display);font-size:.92rem;line-height:1.15}
+.bcard span{font-size:.7rem;color:var(--g);font-weight:600;line-height:1.2}
+.bcard:hover img,.bcard[aria-selected="true"] img{filter:none}
+.bcard[aria-selected="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);transform:translateY(-2px)}
+.bcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pstage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:start}
+.pstage:has(.pask[hidden]){grid-template-columns:1fr}
+@media (max-width:860px){.pstage{grid-template-columns:1fr}}
+.pprof,.pask{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px;align-content:start}
+.pprof .top{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}
+.pprof .top img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.pprof b.nm{font-family:var(--display);font-size:1.25rem;display:block}
+.pprof .h{font:500 .8rem var(--mono);color:var(--accent);text-decoration:none}
+.pprof .role{color:var(--mute)}
+.pprof .built{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px}.pprof .built div{font-size:.92rem}
+.pnums{display:flex;flex-wrap:wrap;gap:8px}
+.pn{all:unset;cursor:pointer;display:grid;gap:1px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;min-width:110px}
+.pn:hover{border-color:var(--accent)}.pn b{font-family:var(--display)}.pn span{font:500 .76rem var(--mono);color:var(--mute)}
+.pprof .tagp{justify-self:start;font:600 .74rem var(--body);padding:4px 9px;border-radius:999px;border:1px solid var(--g);color:var(--g)}
+.pprof .stance{border-left:3px solid var(--g,var(--accent));padding-left:10px}
+.pah{display:grid;gap:2px}.pah b{font-family:var(--display);font-size:1.05rem}.pah span{font-size:.8rem;color:var(--mute)}
+.plog{display:grid;gap:8px;max-height:360px;overflow-y:auto}
+.plog:empty{display:none}
+.msg{padding:9px 12px;border-radius:12px;font-size:.93rem;max-width:92%}
+.msg p+p{margin-top:6px}
+.msg.user{justify-self:end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+.msg.assistant{justify-self:start;background:var(--sunk,var(--accent-soft));border-bottom-left-radius:4px}
+.pnext{display:block;margin-top:8px;text-align:left;white-space:normal}
+.pqs{display:flex;flex-wrap:wrap;gap:6px}.pqs:empty{display:none}.pqs .pill{text-align:left}
+.pform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.pform input{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
+.pform input:focus{outline:2px solid var(--accent);outline-offset:0}
+.p2fsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.hs{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.hs b{font:700 1.9rem var(--display);line-height:1}.hs span{font-size:.82rem;color:var(--mute)}.hs i{display:block;font-style:normal;font-weight:600;color:var(--ink)}
+.hs.y b{color:var(--go)}.hs.w b{color:var(--warn)}.hs.u b{color:var(--accent)}.hs.n b{color:var(--stop)}
+.p2fbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pill small{color:var(--mute);font-weight:500}
+.p2f{display:grid;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.qrow:nth-child(even){background:color-mix(in srgb,var(--line) 28%,transparent)}
+.qrow+.qrow{border-top:1px solid var(--line)}
+.pmain{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:22px minmax(0,1.2fr) 12px minmax(0,1.3fr) minmax(80px,1fr) 100px;gap:8px;gap:10px;align-items:center;padding:9px 12px}
+.pmain:hover{background:var(--accent-soft)}.pmain:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.rk{font:600 .8rem var(--mono);color:var(--mute);text-align:right}
+.pp{display:flex;align-items:center;gap:8px;min-width:0}.pp span,.pp b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp img{width:28px;height:28px;border-radius:7px;border:1px solid var(--line);background:#fff;object-fit:contain;flex:none}
+.pp span{color:var(--mute);font-size:.9rem}.pp b{font-family:var(--display);font-size:.98rem}
+.qrow .arr{color:var(--mute);text-align:center}
+.pbar{position:relative;height:22px;display:flex;align-items:center}
+.pbar i{position:absolute;left:0;top:3px;bottom:3px;border-radius:5px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.pbar em{position:relative;font:600 .82rem var(--mono);font-style:normal;padding-left:8px}
+.qrow .vchip{justify-self:end;font-size:.74rem;padding:4px 9px;white-space:nowrap}
+.vchip.n{background:var(--stop-soft,#fde8e8);color:var(--stop)}
+.pdet{padding:4px 12px 14px 48px;display:grid;gap:8px}.pdet p{font-size:.9rem;color:var(--mute)}
+.p2fmore{justify-self:center}
+.mono.sm{width:28px;height:28px;border-radius:7px;font-size:.8rem}
+@media (max-width:640px){.pmain{grid-template-columns:22px minmax(0,1fr) minmax(0,1.2fr);grid-template-areas:"rk pp oss" "rk bar bar" "rk ch ch";row-gap:6px}
+ .pmain .rk{grid-area:rk}.pmain .pp{grid-area:pp}.pmain .pp.oss{grid-area:oss}.pmain .arr{display:none}.pmain .pbar{grid-area:bar}.pmain .vchip{grid-area:ch;justify-self:start}.pdet{padding-left:12px}}
+.gev{display:grid;gap:3px;border-top:1px solid var(--line);padding-top:10px;min-height:76px}.gev b{font-family:var(--display);font-size:1.05rem}.gev p{font-size:.92rem;color:var(--mute)}
+#gHist .ax{font:500 11px var(--mono);fill:var(--mute)}#gHist .lab{font:700 15px var(--display);fill:var(--warn)}
+.gpin{cursor:pointer}.gpin:focus-visible circle{stroke-width:4}
+.gmh{display:grid;gap:8px}.gtabs{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.gtabs .ftabs{margin:0}
+.gmap svg{width:100%;height:auto;display:block}
+.gmap .fam{font:700 11px var(--body);letter-spacing:.02em}.gmap .tl{font:600 12px var(--body);fill:var(--ink)}.gmap .tv{font:500 11px var(--mono);fill:var(--ink);opacity:.8}
+.gmap .tl2{font:500 11px var(--body);fill:var(--ink)}.gmap .sl{font:700 12px var(--mono);fill:#fff}.gmap .lab{font:700 20px var(--display);fill:var(--ink)}.gmap .ax{font:500 11px var(--mono);fill:var(--mute)}
+.gmk{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--mute)}.gk i{display:inline-block;width:14px;height:10px;background:var(--accent);margin-right:2px;border-radius:2px}
+.gnote{font-size:.85rem;color:var(--mute)}
+.gduo{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media (max-width:860px){.gduo{grid-template-columns:1fr}}
+.forge{display:grid;gap:8px}.fg{display:grid;grid-template-columns:140px minmax(0,1fr) 52px;gap:10px;align-items:center}
+.fl{display:flex;gap:8px;align-items:center;font-weight:600}.fl img,.gothers img{border-radius:6px;background:#fff;border:1px solid var(--line);object-fit:contain}
+.fb{height:14px;background:var(--sunk,var(--line));border-radius:7px;overflow:hidden}.fb i{display:block;height:100%;background:var(--accent);border-radius:7px}
+.fg b{font:600 .9rem var(--mono);text-align:right}
+.gothers{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.gothers div{display:flex;gap:8px;align-items:center}.gothers span{font-size:.82rem;color:var(--mute);display:grid}.gothers b{color:var(--ink);font-size:.9rem}
+.road{display:grid;gap:8px}.rd{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:start}.rd .vchip{justify-self:start;font-size:.72rem;padding:3px 8px}
+.rd b{font-weight:600;font-size:.92rem;display:block}.rd em{font-style:normal;font:500 .76rem var(--mono);color:var(--mute)}
+.gtile{cursor:pointer}.gtile:hover rect,.gtile:hover path{opacity:1!important;stroke:var(--ink);stroke-width:1.5}
+.glist{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.gll{display:grid;gap:2px;align-content:start}.gll b{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+.gll a{display:flex;justify-content:space-between;gap:8px;font-size:.86rem;color:var(--ink);text-decoration:none;padding:2px 4px;border-radius:5px}
+.gll a:hover{background:var(--accent-soft)}.gll a span::after{content:" \2197";color:var(--mute);font-size:.75em}.gll em{font:500 .8rem var(--mono);font-style:normal;color:var(--mute)}
+.gothers a{display:flex;gap:8px;align-items:center;text-decoration:none;color:inherit;border-radius:8px;padding:2px}.gothers a:hover{background:var(--accent-soft)}
+a.rd{text-decoration:none;color:inherit;border-radius:8px;padding:3px}a.rd:hover{background:var(--accent-soft)}
+.gev a,.gnote a{color:var(--accent)}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tool{position:relative;display:inline-flex;align-items:center;gap:6px;padding:5px 9px 5px 6px;border:1px solid var(--line);border-radius:999px;font-size:.8rem;color:var(--ink);text-decoration:none;background:var(--panel)}
+.tool img{border-radius:4px;background:#fff}
+.tool:hover,.tool:focus-visible{border-color:var(--accent)}
+.tool em{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,4px);white-space:nowrap;font-style:normal;font-size:.74rem;background:var(--ink);color:var(--bg);padding:4px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:5}
+.tool:hover em,.tool:focus-visible em{opacity:1;transform:translate(-50%,0)}
+.aw{position:relative;display:inline-flex;align-items:center;gap:10px;justify-self:start;align-self:start;padding:8px 16px 8px 10px;border-radius:14px;background:linear-gradient(180deg,#17140c,#0c0b08);border:1px solid #c9a24b;box-shadow:0 0 0 1px rgba(201,162,75,.15),0 6px 20px -8px rgba(201,162,75,.45);text-decoration:none;margin-bottom:22px}
+.awt{display:grid;line-height:1.15}.awt small{font:700 .62rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:#d4a84a}.awt b{font:600 .92rem var(--display);color:#fff}
+.awd{position:absolute;left:50%;top:calc(100% + 6px);transform:translate(-50%,-4px);white-space:nowrap;font:600 .74rem var(--body);color:#e8c46a;background:#0c0b08;border:1px solid #6e5a2c;border-radius:999px;padding:2px 10px;opacity:0;transition:opacity .18s,transform .18s;pointer-events:none}
+.aw:hover .awd,.aw:focus-visible .awd{opacity:1;transform:translate(-50%,0)}
+.aw.mini{padding:0;border:0;background:none;box-shadow:none;margin:0 0 0 2px;flex:none}
+.aw.mini .awd{top:auto;bottom:calc(100% + 4px);transform:translate(-50%,4px);z-index:5}
+.aw.mini:hover .awd,.aw.mini:focus-visible .awd{transform:translate(-50%,0)}
+.gwide{grid-column:1/-1}
+.live{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.live a{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:inherit;padding:8px;border:1px solid var(--line);border-radius:12px}
+.live a:hover{border-color:var(--accent)}.live img{border-radius:7px;background:#fff;flex:none}
+.live span{display:grid;gap:2px;font-size:.82rem;color:var(--mute)}.live b{color:var(--ink);font-size:.95rem}
+.ddhere{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.ddh{display:grid;gap:14px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.ddh:hover,.ddh:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
+.ddt{display:flex;gap:12px;align-items:flex-start}.ddt img{border-radius:10px;flex:none;background:#fff}
+.ddt>span{display:grid;gap:3px}.ddt b{font-family:var(--display);font-size:1.12rem}.ddt em{font-style:normal;font-size:.9rem;color:var(--mute)}
+.ddt small{font:600 .7rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--warn)}
+.ddn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.ddn span{display:grid;font-size:.8rem;color:var(--mute);line-height:1.3}.ddn b{font:800 1.35rem var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.ddgo{font-weight:600;color:var(--accent);font-size:.92rem}
+.ddlib,.ddgap{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px}
+.ddc{display:grid;gap:8px;align-content:start;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.ddc b{font-size:1rem}
+.ddc a{display:grid;grid-template-columns:18px auto minmax(0,1fr);gap:8px;align-items:center;text-decoration:none;color:var(--ink);font-size:.88rem;padding:6px 8px;border-radius:8px;background:var(--sunk)}
+.ddc a:hover{background:var(--accent-soft)}.ddc a img{border-radius:4px;background:#fff}
+.ddc a small{font:600 .68rem var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.ddc a span::after{content:" \2197";color:var(--mute);font-size:.8em}
+.ddc.gap{border-style:dashed}.ddc.gap p{font-size:.88rem;color:var(--mute)}
+/* traction test */
+.ttv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.ttv{grid-template-columns:1fr 1fr}}
+.ttt{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;align-content:start;padding:14px;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;background:var(--panel)}
+.ttt:hover{border-color:var(--c)}
+.ttt[aria-pressed="true"]{box-shadow:0 0 0 2px var(--c);background:color-mix(in srgb,var(--c) 7%,var(--panel))}
+.ttt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ttt .n{font:800 2rem/1 var(--display);color:var(--c);font-variant-numeric:tabular-nums}
+.ttt b{font-family:var(--display);font-size:1.05rem}
+.ttt span{font-size:.84rem;color:var(--mute);line-height:1.35}
+#ttSvg .zl{font:700 12px var(--body);letter-spacing:.02em}
+#ttSvg .ax{font:500 11px var(--mono);fill:var(--mute)}
+#ttSvg .at{font:600 12px var(--body);fill:var(--ink)}
+#ttSvg .nm{font:600 13px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+#ttSvg .td{cursor:pointer}
+#ttSvg .td circle{stroke:var(--panel);stroke-width:1.2;transition:opacity .15s}
+#ttSvg .td.dim circle{opacity:.13}
+#ttSvg .td.sel circle{stroke:var(--ink);stroke-width:2.5}
+#ttSvg .td:focus-visible circle{stroke:var(--accent);stroke-width:3}
+.tthead{display:grid;gap:4px;margin-top:6px}
+.ttcheck{color:var(--mute);max-width:80ch}
+.pair.sel{box-shadow:0 0 0 2px var(--accent)}
+#traction .pm{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px}
+.ttwhy{display:flex;flex-wrap:wrap;gap:6px}.ttwhy span{font-size:.82rem;padding:4px 10px;border-radius:999px;background:var(--sunk);color:var(--ink)}.ttwhy span b{font-family:var(--mono)}.ttwhy span.nt{background:none;border:1px dashed var(--line);color:var(--mute)}
+.why{display:grid;gap:4px;border-left:3px solid var(--c,var(--accent));padding-left:10px}
+.why small{font:600 .7rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--c,var(--accent))}
+.why p{font-size:.9rem}
+.why a{font-size:.82rem}
+.lg .rp{font-size:.8rem;color:var(--mute)}
+.repl{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;color:var(--mute)}.repl img{border-radius:4px;background:#fff;border:1px solid var(--line)}
+
+/* kinds matrix */
+.kmx{display:grid;grid-template-columns:250px repeat(3,minmax(0,1fr));min-width:760px;border-top:1px solid var(--line)}
+.kmx>div{padding:8px 10px;border-bottom:1px solid var(--line)}
+.kmx>div:nth-child(4n+2),.kmx>div:nth-child(4n+3),.kmx>div:nth-child(4n){border-left:1px solid var(--line)}
+.kh{font:600 .74rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mute);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.kh em,.kk em{white-space:nowrap;font-style:normal;font:600 .8rem var(--mono);color:var(--mute)}
+.kk{display:flex;justify-content:space-between;gap:8px;align-items:center}.kk b{font-family:var(--display);font-size:.95rem}
+.kc{display:flex;flex-wrap:wrap;gap:4px;align-content:center}
+.kl{display:block;line-height:0;border-radius:7px;transition:transform .12s,opacity .15s}
+.kl img,.kl .mono{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:#fff;object-fit:contain}
+.kl:hover{transform:scale(1.25);position:relative;z-index:2}
+.kl.off{opacity:.14}
+.kplat{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.kp{font-size:.82rem;padding:4px 10px;border-radius:999px;background:var(--sunk)}.kp b{font-family:var(--mono)}
+
+.gmap{position:relative}
+.gtip{position:absolute;z-index:6;max-width:300px;background:var(--ink);color:var(--bg);padding:9px 11px;border-radius:10px;font-size:.82rem;line-height:1.35;pointer-events:none;display:grid;gap:3px;box-shadow:0 8px 24px -10px rgba(0,0,0,.45)}
+.gtip b{font-family:var(--display);font-size:.98rem}.gtip em{font:600 .82rem var(--mono);font-style:normal}.gtip small{opacity:.65;font-size:.74rem}
+.gcrumb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.84rem;color:var(--mute);margin-bottom:8px;min-height:30px}.gcrumb b{color:var(--ink);font-family:var(--display);font-size:1rem}
+.gcrumb .pill{padding:4px 10px;font-size:.82rem}
+.gmap svg.z .tl{font-size:17px}.gmap svg.z .tv{font-size:14px;dominant-baseline:hanging}
+.gtile{cursor:pointer;outline:none}.gtile:focus-visible rect,.gtile:focus-visible path{stroke:var(--accent);stroke-width:3}
+.gtile.on rect,.gtile.on path{stroke:var(--ink);stroke-width:2.5;opacity:1!important}
+.gpick{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) auto auto;gap:14px;align-items:center;margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;background:var(--bg)}
+.gpick div{display:grid;gap:1px}.gpick small{font:600 .7rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--c)}.gpick b{font-family:var(--display);font-size:1.1rem}.gpick em{font:600 .82rem var(--mono);font-style:normal;color:var(--mute)}
+.gpick p{font-size:.9rem;color:var(--mute)}.gpick a.pill{text-decoration:none;color:var(--ink);white-space:nowrap}
+@media (max-width:700px){.gpick{grid-template-columns:1fr auto}.gpick p{grid-column:1/-1}}
+
+/* ===== craft layer: structure ===== */
+.navrow{display:flex;align-items:center;gap:18px;padding-block:8px}
+.brand{flex:none;text-decoration:none;color:var(--ink);font:700 .95rem/1 var(--display);letter-spacing:-.01em;padding:8px 0}
+.brand b{color:var(--accent);font-weight:800}
+nav.top .parts{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+nav.top .parts a{flex:none;text-decoration:none;color:var(--mute);font:500 .9rem/1 var(--body);padding:10px 12px;border-radius:999px;display:inline-flex;gap:7px;align-items:center}
+nav.top .parts a em{font:600 .72rem/1 var(--mono);font-style:normal;color:var(--mute);opacity:.8}
+nav.top .parts a:hover,nav.top .parts a.on{color:var(--ink);background:var(--sunk)}
+nav.top .parts a.on em{color:var(--accent);opacity:1}
+.navsub{display:none;border-top:1px solid var(--line)}.navsub.show{display:block}
+#navSub{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-block:5px;scroll-behavior:smooth}
+#navSub a{flex:none;text-decoration:none;color:var(--mute);font:500 .82rem/1 var(--body);padding:7px 10px;border-radius:999px}
+#navSub a b{font:600 .72rem var(--mono);margin-right:5px;opacity:.75}
+#navSub a.on,#navSub a:hover{color:var(--ink);background:var(--sunk)}
+nav.top{position:sticky}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:720px){.brand{display:none}.navrow{padding-block:4px}nav.top .parts a{padding:12px 10px}}
+.hero .eyebrow{display:block}
+.hero h1{max-width:18ch;font-size:clamp(2.3rem,5.4vw,4rem)}
+.toc{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.toc{grid-template-columns:1fr 1fr}}
+.toc a{display:grid;gap:4px;text-decoration:none;color:inherit;border-top:2px solid var(--line);padding-top:10px;transition:border-color .15s}
+.toc a:hover{border-top-color:var(--accent)}
+.toc em{font:600 .72rem var(--mono);font-style:normal;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.toc b{font:700 1.08rem/1.2 var(--display)}.toc span{font-size:.86rem;color:var(--mute);line-height:1.4}
+.acth{padding:96px 0 22px;display:grid;gap:8px;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+.actn{font:600 .78rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.acth h2{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:800;letter-spacing:-.02em}
+.acth p{color:var(--mute);font-size:1.08rem;max-width:62ch}
+.eyebrow b{font-weight:600;color:var(--mute);margin-right:6px}
+section{scroll-margin-top:110px}
+
+
+/* ===== craft layer: one visual system ===== */
+:root:not([data-theme="dark"]){--warn:#8A560B;--go:#17703E;--stop:#B23522;--accent:#1B66A6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--warn:#E3AE55;--go:#55C285;--stop:#F08068;--accent:#6CB3EE}}
+html{overflow-x:clip}
+section>*,.act>*{min-width:0}
+section{padding-block:72px 0;gap:24px}
+section>header{gap:12px}
+/* numbers: proportional figures in display type */
+.facts b,.ddn b,.ttt .n,.tiles b,.hs b,.gt2 .n{font-variant-numeric:normal}
+.facts{gap:12px 40px}
+.facts b{font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.01em}
+/* one card surface, one radius */
+.panel,.person,.pair,.pprof,.pask,.p2f,.model,.anat>div,.hs,.ddh,.ddc,.bcard,.ttt,.gt2,.live a{border-radius:14px}
+.fnode,.fstep,.gpick,.pn,.ddc a,.tool{border-radius:8px}
+.grp,.people,.models,.anat,.pairs,.ttv,.ddlib,.ddgap,.ddhere,.live,.p2fsum,.cases,.you,.tiles,.glist{gap:16px}
+.chartp{padding:20px;gap:14px}
+/* one kicker */
+.k,.phead,.lrow.h,.ghead,.kh,.model .send,.ddt small,.fstep .who,.pm span,.ddc a small{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.model .send,.ddt small{color:var(--mute)}
+.fstep .who{color:var(--mute)!important}
+/* captions in body type, not mono */
+p.k,.gnote,.dblock .src,.chiphint{font:400 .82rem/1.5 var(--body)!important;letter-spacing:0!important;text-transform:none!important;color:var(--mute)}
+/* chips: status tags are small squares-ish, pills are controls */
+.tag,.vchip,.zone,.tagp,.dchip,.c-tag{border-radius:5px;padding:4px 8px;font-size:.74rem;font-weight:600;line-height:1}
+.zone{justify-self:start}
+.dchip{text-decoration:none;background:transparent;border:1px solid var(--line);color:var(--mute)}
+.dchip.y{border-color:transparent}
+.pprof .tagp,.person .tagp{background:var(--sunk);color:var(--ink);border:0}
+/* decoration out: no coloured left rules except the take and real quotes */
+.sig2 div,.fsig,.why,.lrow .w,.lrow .c,.pprof .stance,.person .stance{border-left:0;padding-left:0}
+.card blockquote,.anat blockquote,.dblock blockquote{border-left-color:var(--line)}
+.why small{color:var(--c,var(--accent))}
+.lrow .w em::before,.lrow .c em::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:0}
+.lrow .w em::before{background:var(--go)}.lrow .c em::before{background:var(--stop)}
+.take{margin-top:4px}
+/* single selected state */
+.gt2[aria-pressed="true"],.ttt[aria-pressed="true"],.bcard[aria-selected="true"],.pair.sel{box-shadow:0 0 0 2px var(--ink);transform:none}
+.ttt[aria-pressed="true"]{background:var(--panel)}
+.gt2{border-top-width:1px;box-shadow:inset 0 3px 0 currentColor}
+/* ground: no half-empty rows; tidy lists */
+.gduo .gwide{order:3}
+.glist{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 28px}
+.gll a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.gll a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gll a span::after{content:none}
+.gll em{white-space:nowrap}
+/* paid-to-free bars: a bar, not an input */
+.pbar{overflow:hidden;padding-left:62px}
+.pbar em{position:absolute;left:0;width:54px;text-align:right;padding:0}
+.pbar i{left:62px;top:7px;bottom:7px;background:var(--accent);border:0;opacity:.7;border-radius:4px}
+/* link tools: icon row, name in the tooltip */
+.tools{gap:4px}
+.tool{padding:6px;background:transparent}
+.tool>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tool em b{font-weight:700}
+/* forks: equal nodes */
+.fnodes{align-items:stretch}
+.chartp .fnode svg{width:auto;max-width:72px;height:auto}
+.fnode{background:var(--bg);border-color:transparent}
+/* factory steps as insets */
+.fstep{background:var(--bg);border:0}
+.fstep.out,.fstep.mnt,.fstep.agt{border-top:0;box-shadow:inset 0 3px 0 currentColor}
+.fstep.out{color:var(--warn)}.fstep.mnt{color:var(--accent)}.fstep.agt{color:var(--vio)}
+.fstep b,.fstep span{color:var(--ink)}.fstep span{color:var(--mute)}
+/* buttons and targets */
+.pnav{width:44px;height:44px}
+.drawer .dhead{position:sticky;top:calc(-16px - env(safe-area-inset-top,0px));background:var(--panel);z-index:2;padding-block:10px;margin-top:-10px}
+.msg.user{color:#fff}
+:root[data-theme="dark"] .msg.user{color:#0E1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .msg.user{color:#0E1220}}
+/* footer */
+.foot{border-top:1px solid var(--line);margin-top:96px;padding:28px 0 8px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;color:var(--mute);font-size:.88rem}
+.foot b{color:var(--ink);font-family:var(--display);font-size:1rem}
+.foot p+p{margin-top:8px}
+@media (max-width:760px){.foot{grid-template-columns:1fr}}
+.swipe{display:none;font-size:.8rem;color:var(--mute)}
+.hero .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px;max-width:980px}
+@media (max-width:700px){.hero .facts{grid-template-columns:1fr}}
+/* phones */
+@media (max-width:700px){
+  section{padding-block:56px 0}
+  .acth{padding-top:72px}
+  .mbar{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 64px}
+  .mem div{grid-template-columns:minmax(0,1fr) 50px 50px 42px;gap:6px}
+  .ddhere{grid-template-columns:1fr}
+  .fnodes{flex-direction:column}.fnode{width:100%}.farrow,.farr{transform:rotate(90deg);align-self:center}
+  .flow{flex-direction:column}
+  #floodSvg,#gHist{min-width:620px}
+  .swipe{display:block}
+  .kmx{min-width:0;grid-template-columns:1fr}
+  .kmx>.kh{display:none}
+  .kmx>div:nth-child(4n+2),.kmx>div:nth-child(4n+3),.kmx>div:nth-child(4n){border-left:0}
+  .kmx>.kc:empty{display:none}
+  .kmx>.kc::before{content:attr(data-aud);display:block;width:100%;font:500 .7rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:2px}
+  .drow .nm{position:sticky;left:0;background:var(--panel);z-index:1}
+  .sieve .pick{max-height:380px}
+  .prow .nm span{display:none}
+}
+@media (hover:none){.hoverhint{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#navSub{scroll-behavior:auto}}
+
+
+/* ===== craft layer: phones ===== */
+.phmore,.gmore{display:none}
+@media (max-width:700px){
+  #floodSvg{min-width:0!important}#floodSvg text{font-size:15px}
+  .div svg,#divSvg{min-width:0!important}#divSvg text{font-size:14px}
+  #discSvg{min-width:0!important}#discSvg text{font-size:14px}
+  #slopeSvg text{font-size:15px}
+  #iceSvg{min-width:0!important}
+  .gmap .tl{font-size:15px}.gmap .tv{display:none}.gmap .fam{font-size:13px}
+  .lrow .w::before,.lrow .c::before{content:attr(data-l);display:block;font:500 .7rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:2px}
+  .lrow .c::before{color:var(--stop)}
+  .lrow .w em::before,.lrow .c em::before{display:none}
+  .mem div{grid-template-columns:minmax(0,1fr) 46px 56px 46px}
+  .drow{grid-template-columns:118px repeat(11,30px) 44px}
+  .dgrid{min-width:0;width:max-content}
+  .drow.h span:not(.nm){writing-mode:vertical-rl;transform:rotate(180deg);height:92px;text-align:left;font-size:.62rem}
+  .gll:not(.open) a:nth-of-type(n+4){display:none}
+  .gmore{display:inline-block;justify-self:start;margin-top:4px;border:0;background:none;color:var(--accent);font:600 .84rem var(--body);padding:4px 0}
+  #gMapList{grid-template-columns:1fr}
+  .phmore{display:inline-flex;justify-self:center}
+  #kindMx:not(.all) .kc{max-height:66px;overflow:hidden}
+  #models:not(.all)>*:nth-child(n+5){display:none}
+  .anat{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+  .anat>div{flex:0 0 84%;scroll-snap-align:start}
+  .pmain{grid-template-columns:22px minmax(0,1.25fr) minmax(0,1fr)}
+  .pcarw{grid-template-columns:1fr}.pcarw .pnav{display:none}
+  #tlLeg{margin-bottom:-4px}
+}
+
+
+/* ===== craft layer: sanding ===== */
+.facts div,.sig2 div,.cases div,.you div,.tiles div{align-content:start}
+.pcarw{grid-template-columns:44px minmax(0,1fr) 44px}
+.bcard{grid-template-rows:84px 2.4em auto;align-items:start}
+.bcard b{align-self:center}
+.gt2{border-top:1px solid var(--line);box-shadow:inset 0 3px 0 var(--c,var(--line))}
+.gt2[aria-pressed="true"]{box-shadow:inset 0 3px 0 var(--c,var(--line)),0 0 0 2px var(--ink)}
+.gt2 b{min-height:2.5em}
+svg text.at,#divSvg text.at,#discSvg text.at,#slopeSvg text.at,#mapSvg text.at{font:600 12px var(--body);fill:var(--ink)}
+.tiles div,.you div,.cases div,.cases div:last-child{border-top:1px solid var(--line)}
+.you b{color:var(--ink)}
+.models{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ddgap{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.models,.ddgap{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.models,.ddgap{grid-template-columns:1fr}}
+.drow.h{font-size:.62rem;letter-spacing:0}.drow.h>:first-child{text-align:left}
+.pair{display:flex;flex-direction:column}.pair>.tools{margin-top:auto;padding-top:4px}
+.ddc a span::after{content:"\00a0\2197"}
+.fnode{flex:1 1 0}.fsig{margin-top:10px}
+#gForge .fg{grid-template-columns:160px minmax(0,1fr) 52px}#gForge .fl{white-space:nowrap}
+.gothers{margin-top:0}
+.kp,.ttwhy span{border-radius:5px}.ttwhy span.nt{border-style:solid}
+.card>p>a,.tlink{font-size:.86rem}
+
+#flood .legend{display:none}
+.pair>.vchip,.pair>.ph+.repl{align-self:flex-start}
+.gt2{grid-template-rows:2.6em auto auto;align-content:start}.gt2 b{min-height:0;align-self:start}
+.end{height:80px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<nav class="top" aria-label="Parts"><div class="wrap navrow"><a class="brand" href="#flood">State of Open Source <b>2026</b></a><div class="parts" id="nav"><a href="#act1" data-act="act1"><em>1</em>What changed</a><a href="#act2" data-act="act2"><em>2</em>Who survives</a><a href="#act3" data-act="act3"><em>3</em>How maintainers respond</a><a href="#act4" data-act="act4"><em>4</em>What it means</a><a href="#act5" data-act="act5"><em>+</em>Go further</a></div></div><div class="navsub"><div class="wrap" id="navSub"></div></div><i class="prog" id="prog"></i></nav>
+
+<div class="wrap">
+
+<div class="hero" id="flood">
+  <span class="eyebrow">State of Open Source 2026 · data as of 22 Nov 2026</span>
+  <h1>Code stopped being scarce. Review became the bottleneck.</h1>
+  <p class="lede">Public pull requests on GitHub quadrupled in a year, and agents now sign millions of them. We measured 222 repos the same way (68 profiled in depth, plus the free alternatives to 166 paid apps) to see who still earns trust.</p>
+  <div class="facts">
+    <div><b>8.2M → 32.3M</b><span>public PRs opened in October, 2025 to 2026</span></div>
+    <div><b>7.2M</b><span>signed "Generated with Claude Code", up from 58.5k</span></div>
+    <div><b>40%+</b><span>of all PRs, public and private, start with an agent (<a href="https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/" target="_blank" rel="noopener">GitHub, Sep 2026</a>)</span></div>
+  </div>
+  <div class="panel chartp">
+    <h3>Public pull requests opened in October, a year apart</h3>
+    <div class="scroll"><svg id="floodSvg" viewBox="0 0 900 340" role="img" aria-label="Public pull requests in October 2025 and October 2026 by source"></svg></div>
+    <div class="legend"><span><i style="background:var(--warn)"></i>"Generated with Claude Code"</span><span><i style="background:var(--vio)"></i>Codex branches</span><span><i style="background:var(--accent)"></i>Copilot, Devin, Jules, Cursor</span><span><i style="background:var(--mute);opacity:.55"></i>Dependabot</span><span><i style="background:var(--sunk);border:1px solid var(--line)"></i>Everyone else: people, and agents that leave no mark</span></div><div class="sig2"><div><b>Even the unmarked rest tripled</b><span>6.3M to 20.4M public PRs with no agent or bot marker. Footers can be switched off and Codex, Cursor and Claude Code without its footer leave no trace, so some of this is agents too.</span></div><div><b>Bots grew too</b><span>Dependabot 1.3M to 3.2M: more repos means more dependency PRs, a rough proxy for how many live projects there are.</span></div><div><b>Private repos are not in these counts</b><span>Search only sees public PRs. GitHub's own report, which includes private work, says agents started over 40% of all PRs in September 2026.</span></div></div>
+  </div>
+  <ol class="toc"><li><a href="#act1"><em>Part 1</em><b>What changed</b><span>Agents flooded GitHub with code. Here is the size of it, and the ground it sits on.</span></a></li><li><a href="#act2"><em>Part 2</em><b>Who survives</b><span>Stars measure the launch. Commits, how widely the work is shared, and whether the owner stays decide what lasts.</span></a></li><li><a href="#act3"><em>Part 3</em><b>How maintainers respond</b><span>Review became the bottleneck. Projects are rewriting who gets in, and how.</span></a></li><li><a href="#act4"><em>Part 4</em><b>What it means</b><span>What the survivors share, and the builders setting the terms.</span></a></li></ol>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6DE9A"/><stop offset=".55" stop-color="#D4A84A"/><stop offset="1" stop-color="#A87A22"/></linearGradient></defs></svg>
+<div class="act" id="act1" data-act="act1">
+<header class="acth"><span class="actn">Part 1</span><h2>What changed</h2><p>Agents flooded GitHub with code. Here is the size of it, and the ground it sits on.</p></header>
+<section id="ground">
+  <header><span class="eyebrow"><b>1.1</b> Ground</span><h2>Git is 21, GitHub is 18, and 2026 added more public repos than any year before</h2><p class="lede">Every number on this page sits on one tool and one platform. How big they are, how they got here, what the space is made of, and where it is heading.</p></header>
+  <div class="facts" id="gFacts"></div>
+  <div class="panel chartp">
+    <h3>New public repositories each year, with the moments that shaped them</h3>
+    <div class="scroll"><svg id="gHist" viewBox="0 0 900 360" role="group" aria-label="New public repositories per year, 2008 to 2026, with milestones"></svg></div>
+    <div class="legend"><span><i style="background:var(--ink)"></i>Git</span><span><i style="background:var(--accent)"></i>GitHub</span><span><i style="background:var(--vio)"></i>AI</span><span><i style="background:var(--go)"></i>Other forges</span><span class="chiphint">Click a marker.</span></div>
+    <div class="gev" id="gEv" aria-live="polite"></div>
+  </div>
+  <div class="panel chartp">
+    <div class="gmh"><h3 id="gMapT"></h3><div class="gtabs" id="gMapTabs"></div></div>
+    <div class="gmap" id="gMap"></div>
+    <div class="gmk" id="gMapKey"></div>
+    <div class="glist" id="gMapList"></div>
+    <p class="gnote" id="gMapNote"></p>
+  </div>
+  <div class="panel chartp">
+    <div class="gmh"><h3>What the 222 projects on this page are, and who they are for</h3><div class="ftabs" id="kindTabs"></div></div>
+    <div class="scroll"><div id="kindMx"></div></div><button class="pill phmore" data-phmore="kindMx">Show every logo</button>
+    <div class="kplat" id="kindPlat"></div>
+    <p class="gnote" id="kindNote"></p>
+  </div>
+  <div class="gduo">
+    <div class="panel chartp"><h3>Where the work happens</h3><div class="forge" id="gForge"></div><p class="gnote">Share of developers using each tool for code and collaboration, <a href="https://survey.stackoverflow.co/2025/technology/" target="_blank" rel="noopener">Stack Overflow survey 2025</a> (multi-select, 30,065 answers).</p><div class="gothers" id="gOthers"></div></div>
+    <div class="panel chartp gwide"><h3>Eight places to watch this live</h3><div class="live" id="gLive"></div></div>
+    <div class="panel chartp"><h3>What GitHub says is next</h3><div class="road" id="gRoad"></div><p class="gnote">From GitHub's <a href="https://github.blog/changelog/" target="_blank" rel="noopener">changelog</a> and <a href="https://github.blog/news-insights/company-news/github-universe-2026-evolving-every-layer-of-the-stack/" target="_blank" rel="noopener">Universe 2026</a> announcements. Each item links to its source.</p></div>
+  </div>
+  <p class="take">The platform roughly doubled its yearly intake in two years, but the share of new repos anyone stars barely moved. More code, the same scarce attention: the rest of the page measures who still earns it.</p>
+</section>
+
+</div>
+<div class="act" id="act2" data-act="act2">
+<header class="acth"><span class="actn">Part 2</span><h2>Who survives</h2><p>Stars measure the launch. Commits, how widely the work is shared, and whether the owner stays decide what lasts.</p></header>
+<section id="groups">
+  <header><span class="eyebrow"><b>2.1</b> Groups</span><h2>Six kinds of project, each with its own warning sign</h2><p class="lede">The colours used in every chart from here on. Click a group for its members.</p></header>
+  <div class="grp" id="grpTiles"></div>
+  <div class="panel chartp" id="grpDetail"></div>
+</section>
+
+<section id="traction">
+  <header><span class="eyebrow"><b>2.2</b> Traction test</span><h2>Noticed is not the same as kept going</h2><p class="lede" id="ttLede"></p></header>
+  <div class="ttv" id="ttTiles" role="group" aria-label="Outcomes"></div>
+  <div class="panel chartp">
+    <div class="scroll"><svg id="ttSvg" viewBox="0 0 1000 520" role="group" aria-label="Every repo by stars per month and commits in the last 90 days" style="min-width:760px"></svg></div>
+    <div class="legend" id="ttKey"></div>
+  </div>
+  <div class="tthead"><h3 id="ttCaseT"></h3><p class="ttcheck" id="ttCheck"></p><div class="ttwhy" id="ttWhy"></div></div>
+  <div class="pairs" id="ttCases"></div>
+  <button class="pill p2fmore" id="ttMore"></button>
+  <p class="take">Stars say who noticed. Commits in the last 90 days, and how widely they are spread, say whether anyone will still be fixing it next year. The same two numbers sort every repo on this page, so a new one sorts itself.</p>
+</section>
+
+<section id="map">
+  <header><span class="eyebrow"><b>2.3</b> Map</span><h2>Busy and shared, or one person and fading</h2><p class="lede">Each dot is a project. Four zones: busy or quiet, one person or many. Hollow means no commits in 90 days. Names show where they fit; select any dot for its profile.</p></header>
+  <div class="pills" id="cohorts"></div>
+  <div class="panel chartp">
+    <div class="scroll"><svg id="mapSvg" viewBox="0 0 1000 560" role="group" aria-label="Projects by commit pace and top contributor share" style="min-width:820px"></svg></div>
+    <div class="card" id="mapCard" aria-live="polite" style="border-top:1px solid var(--line);padding-top:12px"></div>
+  </div>
+  <p class="take">The biggest new projects ship thousands of commits a quarter with no one over a quarter of the work. The faded ones cluster at one author and zero commits.</p>
+</section>
+
+<section id="sieve">
+  <header><span class="eyebrow"><b>2.4</b> Sieve</span><h2>Five checks that separate a product from a launch</h2><p class="lede">Pick any project. Every value is measured, not judged.</p></header>
+  <div class="panel sieve"><div class="pickwrap"><div class="pctl"><div class="pills" id="sieveCats"></div><div class="sortby"><span class="k">Sort</span><div class="seg2" id="sieveSort"><button data-s="score" aria-pressed="true">Score</button><button data-s="st" aria-pressed="false">Stars</button><button data-s="c90" aria-pressed="false">Pace</button></div></div></div><div class="phead"><span>Project</span><span>Five checks</span><span>Score</span></div><div class="pick" id="sievePick" role="listbox" tabindex="0" aria-label="Projects"></div><p class="k hoverhint" style="text-transform:none;letter-spacing:0;padding:8px 16px 14px">Use the up and down arrow keys to move through the list.</p></div><div class="res" id="sieveRes" aria-live="polite"></div></div>
+  <p class="take">Stars measure the launch day. These checks measure whether anyone is still there.</p>
+</section>
+
+<section id="vibe">
+  <header><span class="eyebrow"><b>2.5</b> Vibe-coded</span><h2>AI share didn't kill projects. Owners leaving did.</h2><p class="lede">Commits in the 90 days before against the last 90 days, for projects openly built with agents or by agent makers. Click a line.</p></header>
+  <div class="panel chartp duo">
+    <div class="scroll"><svg id="slopeSvg" viewBox="0 0 560 540" role="group" aria-label="Commits in two 90-day windows"></svg></div>
+    <div class="card" id="slopeCard" aria-live="polite"></div>
+  </div>
+  <p class="take">Beads is about half agent-written and still busy. The ones that stopped had an owner who said up front they would not maintain it, or moved on.</p>
+</section>
+
+<section id="iceberg">
+  <header><span class="eyebrow"><b>2.6</b> Iceberg</span><h2>Seven layers down from 50 million vibe-coded apps</h2><p class="lede">A Lovable "project" is an app workspace: often one prompt, then abandoned. Here is how many make it each layer down toward a living open project. Click a layer.</p></header>
+  <div class="panel chartp duo">
+    <div class="scroll"><svg id="iceSvg" viewBox="0 0 620 430" role="group" aria-label="Lovable funnel from projects to starred repos" style="min-width:520px"></svg></div>
+    <div class="card" id="iceCard" aria-live="polite"></div>
+  </div>
+  <div class="panel chartp">
+    <h3>v0, the same funnel</h3>
+    <div class="mini" id="v0Bars"></div>
+    <p class="k" style="text-transform:none;letter-spacing:0">Bolt and Replit leave no stable marker in exported repos, so they can't be counted this way. Lovable's 50M is its own figure; every other number is a GitHub search run on 22 Nov 2026.</p>
+  </div>
+  <h3 style="margin-top:6px">Case notes from the top of the iceberg</h3>
+  <div class="cases" id="iceCases"></div>
+  <p class="take">The vibe-coded projects that lasted are not app-builder exports. They are developer tools by known builders with tests at the root: Beads, OpenClaw, ruflo. App builders produce apps people use on the platform, not open projects.</p>
+</section>
+
+<section id="forks">
+  <header><span class="eyebrow"><b>2.7</b> Forks</span><h2>Forks win when the parent stops or changes the deal</h2><p class="lede">Five fork families. Pick one to see what triggered the split, every repo's measured state, and the signal. Dashed means archived or frozen.</p></header>
+  <div class="panel chartp" id="forkFams"></div>
+  <p class="take">In the agent era forks move faster than ever: Roo Code rose and was archived inside two years, and Kilo Code rebased onto a different parent.</p>
+</section>
+
+</div>
+<div class="act" id="act3" data-act="act3">
+<header class="acth"><span class="actn">Part 3</span><h2>How maintainers respond</h2><p>Review became the bottleneck. Projects are rewriting who gets in, and how.</p></header>
+<section id="review">
+  <header><span class="eyebrow"><b>3.1</b> Review</span><h2>New flagships turn away almost half the pull requests they get</h2><p class="lede">Merged (right) against closed without merging (left), all time, for the 17 projects whose PR history we measured (curl is left out: it merges by hand, so GitHub shows its PRs as closed). Red marks a project that closes more than it merges. The median new flagship closes 45% unmerged; four close most. Click a project for its profile.</p></header>
+  <div class="panel chartp div"><div class="scroll"><svg id="divSvg" viewBox="0 0 900 480" role="group" aria-label="Merged versus rejected pull requests"></svg></div></div>
+  <div class="tiles">
+    <div><b>25%</b><span>of incoming PRs are low-quality AI, maintainers estimate (Linux Foundation, Oct 2026)</span></div>
+    <div><b>64%</b><span>of large-project maintainers say reviews take longer</span></div>
+    <div><b>&lt;5%</b><span>of curl's security reports were real, down from over 15%</span></div>
+    <div><b>94%</b><span>of Claude Code footer PRs merged: mostly people merging their own</span></div>
+  </div>
+  <p class="take">Saying no is now the main job. uv merges seven for every one it rejects because it is strict about what it invites, not about what it reads.</p>
+</section>
+
+<section id="doors">
+  <header><span class="eyebrow"><b>3.2</b> Closing doors</span><h2>From banning the tool to gating the person</h2><p class="lede">Every dated policy move we could verify. Click a dot for the quote.</p></header>
+  <div class="panel chartp">
+    <div class="scroll tl"><svg id="tlSvg" viewBox="0 0 900 300" role="group" aria-label="Timeline of AI contribution policies"></svg></div>
+    <div class="card" id="tlCard" aria-live="polite" style="border-top:1px solid var(--line);padding-top:12px"></div>
+  </div>
+  <p class="take">2024 and 2025 were bans. 2026 is vouching, caps and auto-closing outsiders. GitHub shipped the agents and the brakes in the same year.</p>
+</section>
+
+<section id="factory">
+  <header><span class="eyebrow"><b>3.3</b> New contribution models</span><h2>Send the problem, not the patch</h2><p class="lede">If code is cheap and review is scarce, the valuable contribution moves upstream: a clear issue, a reproduction, a spec. The maintainers' own agents write the code. Switch between the two models.</p></header>
+  <div class="pills" id="flowMode"><button class="pill" aria-pressed="false" data-m="old">Classic: outsiders send code</button><button class="pill" aria-pressed="true" data-m="new">Software factory: outsiders send problems</button></div>
+  <div class="panel chartp"><div class="flow" id="flow"></div><p class="take" id="flowTake" style="font-size:1rem"></p></div>
+  <h3 style="margin-top:6px">Who is doing it, and what changed</h3>
+  <div class="models" id="models"></div><button class="pill phmore" data-phmore="models">Show all</button>
+  <h3 style="margin-top:10px">Seven questions people keep asking</h3>
+  <div class="ledger" id="factoryQA"></div>
+</section>
+
+<section id="craft">
+  <header><span class="eyebrow"><b>3.4</b> What great looks like</span><h2>The projects that are easy to join write down what they refuse</h2><p class="lede">Which contribution documents each project actually has, what a strong vision file says, and which communities are alive. Click any row for the project's profile.</p></header>
+  <div class="panel chartp">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3>Contribution documents, all 68 projects</h3><div class="seg2" id="docSort"><button data-s="score" aria-pressed="true">Most complete</button><button data-s="group" aria-pressed="false">By group</button></div></div>
+    <div class="scroll"><div class="dgrid" id="docGrid"></div></div>
+  </div>
+  <p class="take">Contributing guides and agent rules are now normal (50 and 51 of 68). A vision file is rare: 7 of 68, and 6 of those are Kun Chen's. It is the one document that lets a stranger, or an agent, predict a yes or a no.</p>
+  <h3 style="margin-top:6px">Anatomy of a strong vision file</h3>
+  <div class="anat" id="anat"></div>
+  <h3 style="margin-top:10px">Are the communities alive?</h3>
+  <div class="panel chartp"><div class="scroll"><svg id="discSvg" viewBox="0 0 900 560" role="group" aria-label="Discord members and share online now" style="min-width:720px"></svg></div><p class="k" style="text-transform:none;letter-spacing:0">Members and people online right now, from each project's public Discord invite, read 22 Nov 2026. Company-wide servers are marked; their numbers are not about the project alone.</p></div>
+  <p class="take">Worth joining: servers where 10% or more are online at once (Kun Chen's 15%, Manaflow's cmux 14%, uv's Astral 13%). A huge server with a low share online is a broadcast channel, not a workshop.</p>
+</section>
+
+</div>
+<div class="act" id="act4" data-act="act4">
+<header class="acth"><span class="actn">Part 4</span><h2>What it means</h2><p>What the survivors share, and the builders setting the terms.</p></header>
+<section id="wheat">
+  <header><span class="eyebrow"><b>4.1</b> Wheat and chaff</span><h2>What the survivors do that the rest don't</h2><p class="lede">Six signals, each with a project that has it and one that doesn't.</p></header>
+  <div class="ledger" id="ledger"></div>
+  <h3 style="margin-top:10px">For a solo builder with agents</h3>
+  <div class="you">
+    <div><b>Your owner signal is you</b><span>Commit every week, cut releases, never write "won't maintain". That is the line between Beads and llm-council.</span></div>
+    <div><b>Tests are the agent's leash</b><span>Most survivors in the vibe set have tests at the root; the faded demos mostly don't. Gate agent commits on them.</span></div>
+    <div><b>Plan for review, not code</b><span>Write AGENTS.md rules, keep one human accountable, and decide now what you will refuse.</span></div>
+  </div>
+</section>
+
+<section id="people">
+  <header><span class="eyebrow"><b>4.2</b> People</span><h2>Fourteen builders, and the terms they set for outsiders</h2><p class="lede">Open source is still made by people with a point of view. Pick a builder to see what they made, how it measures, and the stance that decides how outsiders get in.<span id="pAskHint" hidden> Then ask about it.</span></p></header>
+  <div class="pcarw"><button class="pnav" data-pn="-1" aria-label="Previous builder">&lsaquo;</button><div class="pcar" id="peopleGrid" role="listbox" aria-label="Builders"></div><button class="pnav" data-pn="1" aria-label="Next builder">&rsaquo;</button></div>
+  <div class="pstage" id="pStage"></div>
+  <p class="take">The policies on this page are personal before they are institutional. Watch what the builders refuse as closely as what they ship.</p>
+</section>
+
+</div>
+<div class="act" id="act5" data-act="act5">
+<header class="acth"><span class="actn">Appendix</span><h2>Go further</h2><p>The full paid-to-free directory, and where to read deeper.</p></header>
+<section id="viral">
+  <header><span class="eyebrow"><b>+1</b> Paid to free</span><h2>The free alternatives with real traction</h2><p class="lede" id="p2fLede"></p></header>
+  <div class="p2fsum" id="p2fSum"></div>
+  <div class="p2fbar"><div class="ftabs" id="p2fCat"></div><div class="ftabs" id="p2fSort"></div></div>
+  <div class="p2f" id="p2fList" role="list"></div>
+  <button class="pill p2fmore" id="p2fMore"></button>
+  <p class="take">"Free" also means you host, update and secure it yourself. Part 2's <a href="#traction">traction test</a> sorts every one of them by the same rule.</p>
+</section>
+
+<section id="deep">
+  <header><span class="eyebrow"><b>+2</b> Go deeper</span><h2>Two teardowns here, and the best reads elsewhere</h2><p class="lede">A deep dive is only worth writing where nobody has already done it well. Two projects got one here; six are already covered elsewhere, so this links to the best existing read; four more are still gaps.</p></header>
+  <h3>Taken apart here</h3>
+  <div class="ddhere" id="ddHere"></div>
+  <h3 style="margin-top:8px">Already well covered: read these instead</h3>
+  <div class="ddlib" id="ddLib"></div>
+  <h3 style="margin-top:8px">Still gaps</h3>
+  <div class="ddgap" id="ddGap"></div>
+</section>
+
+</div>
+<footer class="foot">
+  <div><b>State of Open Source 2026</b><p>Measured on GitHub on 21 and 22 Nov 2026 with the GitHub API and search, plus GitHub's <a href="https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/" target="_blank" rel="noopener">Octoverse 2026</a> and the <a href="https://survey.stackoverflow.co/2025/" target="_blank" rel="noopener">Stack Overflow Developer Survey 2025</a> (ODbL). Stars, commit trailers and topic tags are self-reported signals: read them as relative, not exact. Quotes belong to their authors and link to their source.</p><p>Not affiliated with any project named. Logos and names belong to their owners and are used only to identify them.</p></div>
+  <div><b>Go deeper</b><p><a href="https://claude.ai/artifact/KSSj5qCfZjjYjGjkdpgPsG" target="_blank" rel="noopener">cmux, taken apart ↗</a><br><a href="https://claude.ai/artifact/Veg8QmPqMbFLG8GtFkcdq2" target="_blank" rel="noopener">Handy, taken apart ↗</a><br><a href="https://ossinsight.io" target="_blank" rel="noopener">OSS Insight</a> · <a href="https://www.star-history.com" target="_blank" rel="noopener">Star History</a> · <a href="https://trendshift.io" target="_blank" rel="noopener">Trendshift</a> · <a href="https://deps.dev" target="_blank" rel="noopener">deps.dev</a> · <a href="https://chaoss.community" target="_blank" rel="noopener">CHAOSS</a></p></div>
+</footer>
+<div class="end"></div>
+<aside id="drawer" class="drawer" hidden role="dialog" aria-modal="true" aria-label="Project profile"><div class="dhead"><span class="k">Project profile</span><button id="drawerX" class="pill">Close</button></div><div id="drawerBody"></div></aside>
+</div>
+
+<script>
+const PROJ=__PROJ__;
+const META=__META__;
+const DOCS=__DOCS__;
+const POL=__POL__;
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,PH=matchMedia('(max-width:700px)').matches;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>n==null?'—':n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e3?(n/1e3).toFixed(n>=1e5?0:1)+'k':String(n);
+const parts=$$('#nav a'),prog=$('#prog'),navSubEl=$('#navSub');let curAct=null;
+function navSub(aid){const a=aid&&document.getElementById(aid);navSubEl.innerHTML=a?[...a.querySelectorAll('section')].map(x=>{const e=x.querySelector('.eyebrow');return `<a href="#${x.id}" data-s="${x.id}">${e?e.innerHTML:x.id}</a>`}).join(''):'';navSubEl.parentElement.classList.toggle('show',!!a)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target,act=t.closest('.act'),aid=act?act.id:null;
+  if(aid!==curAct){curAct=aid;parts.forEach(l=>{const on=l.dataset.act===aid;l.classList.toggle('on',on);on?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')});navSub(aid)}
+  $$('#navSub a').forEach(l=>{const on=l.dataset.s===t.id;l.classList.toggle('on',on);if(on)navSubEl.scrollLeft=l.offsetLeft-navSubEl.clientWidth/2+l.offsetWidth/2})}),{rootMargin:'-35% 0px -60% 0px'});
+$$('.hero,.act>header,.act section').forEach(x=>io.observe(x));
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.transform=`scaleX(${Math.min(1,h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))})`},{passive:true});
+const NAMES={'shadcn-ui/ui':'shadcn/ui','simonw/tools':'simonw/tools','smol-ai/developer':'smol developer','opencode-ai/opencode':'opencode (original)','anomalyco/opencode':'opencode','cjpais/Handy':'Handy'};
+PROJ.forEach(p=>{p.name=NAMES[p.r]||p.n;p.dead=(p.c90===0)||p.arch===true;if(p.claim)p.claim=p.claim.replace(/\s*\([^)]*\)\s*$/,'')});
+const COL={trad:'var(--ink)',recent:'var(--accent)',agent:'var(--vio)',skills:'var(--pink)',vibe:'var(--warn)',fork:'var(--go)'};
+const CLAB={trad:'Classic open source',recent:'New flagships, 2023+',agent:'Agent-era tools',skills:'Skills libraries',vibe:'Openly vibe-coded',fork:'Forks'};
+
+// ---------- flood ----------
+(function(){const s=$('#floodSvg');
+  // [label,total,claude,codex,copilot,otherAgents(devin+jules+cursor where measured),dependabot]
+  const D=[['Oct 2025',8186835,58545,413522,119282,19499,1304704],['Oct 2026',32257627,7212771,1347953,59693,92355,3195843]];
+  const B=300,T=24,H=B-T,mx=32257627;let h='';const labs=[];
+  const SHN=['Claude Code','Codex','Other agents','Dependabot','Everyone else'];D.forEach((d,i)=>{const x=PH?(24+i*150):(120+i*290),w=PH?104:140;let y=B;const rest=d[1]-d[2]-d[3]-d[4]-d[5]-d[6];
+    const seg=[[d[2],'var(--warn)','Claude Code footer'],[d[3],'var(--vio)','Codex branches'],[d[4]+d[5],'var(--accent)','Copilot, Devin, Jules, Cursor'],[d[6],'var(--mute)','Dependabot'],[rest,'var(--sunk)','Everyone else']];
+    seg.forEach(([v,c,l],j)=>{const hh=v/mx*H;y-=hh;h+=`<rect x="${x}" y="${y}" width="${w}" height="${Math.max(hh,.8)}" style="fill:${c};opacity:${j===3?.55:1};stroke:var(--line);stroke-width:${j===4?1:0}"><title>${l}: ${v.toLocaleString()}</title></rect>`;
+      if(i===1)labs.push([y+hh/2+4,`${PH?SHN[j]:l} ${fmt(v)}`,x+w+12])});
+    if(i===1){labs.sort((p,q)=>q[0]-p[0]);for(let k=1;k<labs.length;k++)if(labs[k-1][0]-labs[k][0]<16)labs[k][0]=labs[k-1][0]-16;labs.forEach(([ly,t,lx])=>h+=`<text class="lbl" x="${lx}" y="${ly}">${t}</text>`)}
+    h+=`<text class="lbl" x="${x+w/2}" y="${B-d[1]/mx*H-10}" text-anchor="middle" style="font-size:15px">${(d[1]/1e6).toFixed(1)}M</text><text x="${x+w/2}" y="${B+20}" text-anchor="middle">${d[0]}</text>`;
+    if(i===0&&!PH)h+=`<text class="lbl" x="${x+w+10}" y="${B-d[1]/mx*H+14}">Everyone else ${fmt(rest)}</text>`;});
+  if(PH)s.setAttribute('viewBox','0 0 470 340');s.innerHTML=h;})();
+
+// ---------- groups ----------
+const GDESC={
+ trad:['Decade-old foundations everyone builds on','curl, Linux-era tools, React, Kubernetes, VS Code, CPython, Django. Foundations or companies fund them; governance is written down.','Steady pace for years, thousands of contributors, slow and careful review.','A few still have one dominant maintainer (ripgrep 82%).'],
+ recent:['The breakout products since 2023','Local AI runtimes and coding agents: Ollama, llama.cpp, uv, opencode, Codex, Gemini CLI, Open WebUI. Mostly company-backed.','Thousands of commits a quarter, release every few days, work spread across hundreds.','Rejecting more PRs than they merge; open issues outrunning triage.'],
+ agent:['Tools for running coding agents','Multiplexers and orchestrators that run many agents side by side: herdr, cmux, Paradev, claude-squad, and Kun Chen\'s firstmate with its primitives (no-mistakes, Lavish, treehouse, gnhf, axi). Hosted rivals like Capy are closed and not here.','Fast-moving, small teams, built with the agents they manage.','Many solo projects stall within months (claude-squad, crystal, dmux).'],
+ skills:['Markdown that teaches agents','SKILL.md libraries: Matt Pocock\'s skills, Superpowers, ECC, Anthropic\'s skills, Garry Tan\'s gstack, Addy Osmani\'s agent-skills, caveman, taste-skill. Text, not code; one install line.','The most-starred category of 2026, by far.','Hundreds of thousands of stars on 10 to 50 contributors: attention with almost no maintenance load, and little to measure.'],
+ vibe:['Built mostly by agents, and saying so','Beads, Gas Town, OpenClaw, Karpathy\'s llm-council, VibeTunnel, ruflo, Cloudflare\'s OAuth provider.','Projects whose owner keeps shipping, with tests at the root.','A README that says "won\'t maintain" or an owner who moves on.'],
+ fork:['Copies that became their own project','Roo Code and Kilo Code from Cline, Crush from opencode, bolt.diy from bolt.new; Valkey and OpenTofu after licence changes.','A parent that stopped or changed the deal, plus a team or foundation behind the fork.','Same code, no new reason to exist: archived within two years.']};
+let gsel='skills';
+function renderGroups(){$('#grpTiles').innerHTML=Object.keys(COL).map(k=>{const m=PROJ.filter(p=>p.c===k);const st=m.reduce((a,p)=>a+(p.st||0),0);return `<button class="gt2" data-g="${k}" aria-pressed="${k===gsel}" style="--c:${COL[k]}"><b>${CLAB[k]}</b><span class="n">${m.length}</span><span>${fmt(st)} stars in total</span></button>`}).join('');
+  const k=gsel,d=GDESC[k],m=PROJ.filter(p=>p.c===k).sort((a,b)=>b.st-a.st);
+  const medv=f=>{const v=m.map(f).filter(x=>x!=null).sort((a,b)=>a-b);return v.length?v[Math.floor(v.length/2)]:null};
+  const spc=medv(p=>p.ct?p.st/p.ct:null);
+  $('#grpDetail').innerHTML=`<div class="gd"><div class="card"><span class="k" style="color:${COL[k]}">${CLAB[k]}</span><b class="t">${esc(d[0])}</b><p>${esc(d[1])}</p><dl><dt>Healthy looks like</dt><dd>${esc(d[2])}</dd><dt>Watch for</dt><dd>${esc(d[3])}</dd><dt>Typical project</dt><dd>${fmt(medv(p=>p.st))} stars, ${fmt(medv(p=>p.ct))} contributors, ${fmt(medv(p=>p.c90))} commits a quarter, top person ${Math.round((medv(p=>p.top)||0)*100)}%</dd><dt>Stars per contributor</dt><dd>${fmt(Math.round(spc||0))}</dd></dl></div>
+   <div class="mem"><div class="h"><span>Member</span><span class="v">Stars</span><span class="v">90d</span><span class="v">Top</span></div>${m.map(p=>`<div data-proj="${p.r}"><span class="nm" style="${p.dead?'color:var(--mute)':''}">${esc(p.name)}${p.dead?' · stale':''}</span><span class="v">${fmt(p.st)}</span><span class="v">${fmt(p.c90)}</span><span class="v">${p.top!=null?Math.round(p.top*100)+'%':'—'}</span></div>`).join('')}</div></div>`}
+$('#grpTiles').onclick=e=>{const b=e.target.closest('[data-g]');if(b){gsel=b.dataset.g;renderGroups()}};renderGroups();
+
+// ---------- people ----------
+const LOGO=__LOGOS__;
+const BADGE=__BADGES__;
+const PER={Month:3,Week:2,Day:1};
+const bestAward=r=>{const b=BADGE[(r||'').toLowerCase()];if(!b||!b.ts_awards||!b.ts_awards.length)return null;return b.ts_awards.slice().sort((a,c)=>PER[c.per]-PER[a.per]||parseInt(a.rank.slice(1))-parseInt(c.rank.slice(1)))[0]};
+const shortDate=d=>d.replace(/^(\d+)(st|nd|rd|th), /,'$1 ').replace(/^Week (\d+), (\d+)$/,'Week $1, $2');
+function laurel(sz,n){const L=[];for(let i=0;i<6;i++){const d=115+i*23,a=d*Math.PI/180,x=20+15.5*Math.cos(a),y=20+15.5*Math.sin(a),rot=d-15;L.push(`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="2.1" ry="4.8" transform="rotate(${rot} ${x.toFixed(1)} ${y.toFixed(1)})"/>`,`<ellipse cx="${(40-x).toFixed(1)}" cy="${y.toFixed(1)}" rx="2.1" ry="4.8" transform="rotate(${-rot} ${(40-x).toFixed(1)} ${y.toFixed(1)})"/>`)}
+  return `<svg class="laurel" viewBox="0 0 40 40" width="${sz}" height="${sz}" aria-hidden="true"><g fill="url(#lgold)">${L.join('')}</g><text x="20" y="26" text-anchor="middle" font-size="${n.length>1?13:17}" font-weight="800" fill="url(#lgold)" font-family="var(--display)">${n}</text></svg>`}
+function awardBadge(r,mini){const a=bestAward(r);if(!a)return '';const b=BADGE[r.toLowerCase()],n=a.rank.slice(1),u=a.href?'https://trendshift.io'+a.href:`https://trendshift.io/repositories/${b.trendshift}`;
+  const all=b.ts_awards.map(x=>`${x.rank} of the ${x.per.toLowerCase()} · ${shortDate(x.date)}`).join('\n');
+  if(mini)return `<a class="aw mini" href="${u}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Trendshift ${a.rank} repository of the ${a.per.toLowerCase()}, ${a.date}">${laurel(22,n)}<span class="awd">${a.rank} of the ${a.per.toLowerCase()} · ${shortDate(a.date)}</span></a>`;
+  return `<a class="aw" href="${u}" target="_blank" rel="noopener" title="${esc(all)}">${laurel(40,n)}<span class="awt"><small>Trendshift</small><b>${a.rank} Repository of the ${a.per}</b></span><span class="awd">${shortDate(a.date)}</span></a>`}
+const TOOLS=[['github','GitHub','The repo itself',r=>`https://github.com/${r}`],['starhistory','Star History','Star growth over time',r=>`https://www.star-history.com/#${r}&Date`],['ossinsight','OSS Insight','Contributors, PRs and issues over time',r=>`https://ossinsight.io/analyze/${r}`],['deepwiki','DeepWiki','AI-written guide to the codebase',r=>`https://deepwiki.com/${r}`],['scorecard','Scorecard','OpenSSF security checks',r=>`https://scorecard.dev/viewer/?uri=github.com/${r}`],['ecosystems','Ecosyste.ms','Dependents, packages and funding',r=>`https://repos.ecosyste.ms/hosts/GitHub/repositories/${encodeURIComponent(r)}`]];
+function toolsRow(r,extra){const b=BADGE[r.toLowerCase()]||{};const t=TOOLS.map(([k,n,d,f])=>[k,n,d,f(r)]);
+  if(b.trendshift)t.push(['trendshift','Trendshift','Daily, weekly and monthly trending ranks',`https://trendshift.io/repositories/${b.trendshift}`]);
+  if(b.hn)t.push(['hn','Hacker News','The launch thread',`https://news.ycombinator.com/item?id=${b.hn}`]);
+  if(b.producthunt)t.push(['producthunt','Product Hunt','The launch page',`https://www.producthunt.com/posts/${b.producthunt}`]);
+  if(b.discord)t.push(['discord','Discord','The project community',`https://discord.gg/${b.discord}`]);
+  (extra||[]).forEach(x=>t.push(x));
+  return `<div class="tools">${t.map(([k,n,d,u])=>`<a class="tool" href="${u}" target="_blank" rel="noopener" aria-label="${n}: ${d}"><img src="${LOGO['tool-'+k]||LOGO['eco-'+k]}" alt="" width="18" height="18"><span>${n}</span><em role="tooltip"><b>${n}</b> · ${d}</em></a>`).join('')}</div>`}
+const PEOPLE=__PEOPLE__;
+let psel=0;const pchat={};let pctl=null,psample=null;
+const GCOL={'Gate the person':'var(--stop)','Ban the slop, not the tool':'var(--stop)','Allow, with a human accountable':'var(--warn)','Invite narrowly':'var(--warn)','Show the work':'var(--go)','Demo, not product':'var(--mute)','Owner attention decides':'var(--accent)','Primitives over platforms':'var(--vio)','Expertise as text':'var(--pink)'};
+const projsOf=q=>PROJ.filter(x=>x.r.split('/')[0].toLowerCase()===q.u.toLowerCase()||q.built.some(([t])=>t.toLowerCase().split(/[ ,]+/).includes(x.n.toLowerCase())));
+const pRow=x=>`${x.r}: ${x.st} stars, ${x.c90} commits last 90 days, ${x.ct} contributors, top person ${x.top==null?'?':Math.round(x.top*100)+'%'}, started ${String(x.cr).slice(0,7)}, group ${CLAB[x.c]||x.c}`;
+function pQs(q){const f=q.name.split(' ')[0],m=projsOf(q)[0];return [`Why does ${f} take the "${q.group}" line?`,m?`How is ${m.n} doing by the numbers?`:`What did ${q.built[0][0]} change about how outsiders contribute?`,`Who on this page takes the opposite approach, and who is winning?`]}
+function pPrompt(q){const mine=projsOf(q);
+  return `You are the research guide inside "State of Open Source 2026", a page that measured ${PROJ.length} open-source projects on GitHub on 22 Nov 2026. The reader picked one builder and is asking about them. Be a knowledgeable, opinionated guide who goes well beyond the page: draw freely on everything you know about this person's public work, writing, talks, posts, career and stated views, the history of their projects, comparable projects and people, and the wider open-source and AI-tooling field. When asked about motives, give the reasons they have stated publicly (attributed, e.g. "he has written that...") and your own reasoned read, labelled as such; you may give a reasoned read on public decisions without refusing, but never speculate about private life, finances, health or alleged misconduct, and say plainly when you are unsure. Use the measured data below as the hard evidence when it helps, citing numbers, and say when something comes from general knowledge that may be dated (your knowledge has a cutoff; the page is dated 22 Nov 2026). Never speak as ${q.name} or invent quotes; describe them in the third person. Answer in plain English, at most 220 words, short paragraphs, no headings; end with one sharp follow-up question the reader might want to ask next, on its own line starting with "Next:".
+
+THE BUILDER
+${q.name} (@${q.u}). ${q.role}
+Built: ${q.built.map(([t,d])=>t+': '+d).join(' | ')}
+Stance (page group "${q.group}"): ${q.stance}
+
+THEIR PROJECTS AS MEASURED
+${mine.map(pRow).join('\n')||'none on the page'}
+
+THE OTHER BUILDERS ON THE PAGE
+${PEOPLE.filter(o=>o!==q).map(o=>`${o.name}: ${o.group}. ${o.stance}`).join('\n')}
+
+EVERY PROJECT ON THE PAGE
+${PROJ.map(pRow).join('\n')}`}
+const ansH=t=>{const m=t.match(/\n\s*Next:\s*(.+)\s*$/);if(!m)return mdl(t);return mdl(t.slice(0,m.index))+`<button class="pill pnext" data-pq="${esc(m[1].trim())}">${esc(m[1].trim())}</button>`};
+const mdl=t=>esc(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').split(/\n{2,}/).map(x=>`<p>${x.replace(/\n/g,'<br>')}</p>`).join('');
+function renderPeople(){
+  $('#peopleGrid').innerHTML=PEOPLE.map((q,i)=>`<button class="bcard" role="option" data-pi="${i}" aria-selected="${i===psel}"><img src="${q.img}" alt="" width="120" height="120"><b>${esc(q.name)}</b><span style="--g:${GCOL[q.group]||'var(--accent)'}">${esc(q.group)}</span></button>`).join('');
+  const q=PEOPLE[psel],mine=projsOf(q),log=pchat[q.u]||[];
+  $('#pStage').innerHTML=`<div class="pprof"><div class="top"><img src="${q.img}" alt="${esc(q.name)}" width="72" height="72"><div><b class="nm">${esc(q.name)}</b><a class="h" href="https://github.com/${esc(q.u)}" target="_blank" rel="noopener">@${esc(q.u)}</a></div></div>
+    <p class="role">${esc(q.role)}</p>
+    <div class="built">${q.built.map(([t,d])=>`<div><b>${esc(t)}</b> · ${esc(d)}</div>`).join('')}</div>
+    ${mine.length?`<div class="pnums">${mine.slice(0,3).map(x=>`<button class="pn" data-proj="${x.r}"><b>${esc(x.n)}</b><span>★ ${fmt(x.st)}</span><span>${fmt(x.c90)} commits / 90d</span></button>`).join('')}</div>`:''}
+    <span class="tagp" style="--g:${GCOL[q.group]||'var(--accent)'}">${esc(q.group)}</span><p class="stance">${esc(q.stance)}</p><div class="tools"><a class="tool" href="https://github.com/${esc(q.u)}" target="_blank" rel="noopener"><img src="${LOGO['tool-github']}" alt="" width="18" height="18"><span>GitHub</span><em role="tooltip"><b>GitHub</b> · Profile and pinned repos</em></a><a class="tool" href="https://ossinsight.io/analyze/${esc(q.u)}" target="_blank" rel="noopener"><img src="${LOGO['tool-ossinsight']}" alt="" width="18" height="18"><span>OSS Insight</span><em role="tooltip"><b>OSS Insight</b> · Their contribution history, charted</em></a></div></div>
+  <div class="pask" id="pAsk" hidden><div class="pah"><b>Ask about ${esc(q.name.split(' ')[0])}'s work</b><span>Claude draws on their public record, the wider field and this page's measurements. It is not ${esc(q.name)}, and AI answers can be wrong.</span></div>
+    <div class="plog" id="pLog" aria-live="polite">${log.map(m=>`<div class="msg ${m.role}">${m.role==='user'?esc(m.content):ansH(m.content)}</div>`).join('')}</div>
+    <div class="pqs">${log.length?'':pQs(q).map(t=>`<button class="pill" data-pq="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+    <form class="pform" id="pForm"><input id="pIn" autocomplete="off" placeholder="Ask about ${esc(q.name.split(' ')[0])}, their projects, or who disagrees"><button class="pill" id="pGo" aria-pressed="true">Ask</button></form></div>`;
+  if(psample){$('#pAsk').hidden=false;$('#pAskHint').hidden=false}
+  const lg=$('#pLog');if(lg)lg.scrollTop=lg.scrollHeight;
+}
+async function pAskQ(text){const q=PEOPLE[psel];text=text.trim();if(!text||!psample||pctl)return;
+  const log=pchat[q.u]=pchat[q.u]||[];log.push({role:'user',content:text});renderPeople();
+  const lg=$('#pLog');const out=document.createElement('div');out.className='msg assistant';out.textContent='Thinking…';lg.append(out);lg.scrollTop=lg.scrollHeight;
+  const go=$('#pGo');go.textContent='Stop';pctl=new AbortController();
+  try{const turns=[{role:'user',content:pPrompt(q)},...log.slice(-8)];
+    const {text:ans}=await psample(turns,{cache:false,signal:pctl.signal,onText:({text})=>{out.innerHTML=mdl(text);lg.scrollTop=lg.scrollHeight}});
+    log.push({role:'assistant',content:ans});
+  }catch(e){log.pop();const c=e&&e.code;
+    if(c==='not_granted'||c==='sampling_disabled'||c==='not_declared'||c==='capability_disabled'){psample=null}
+    else{log.push({role:'user',content:text});log.push({role:'assistant',content:e.text?e.text+'\n\n(Interrupted.)':c==='cancelled'?'(Stopped.)':c==='rate_limited'?'Too many questions just now. Try again in a minute.':'That did not go through. Try again.'})}}
+  pctl=null;renderPeople()}
+$('#people').addEventListener('click',e=>{const c=e.target.closest('[data-pi]'),n=e.target.closest('[data-pn]'),qb=e.target.closest('[data-pq]');
+  if(c){psel=+c.dataset.pi;renderPeople();$('#peopleGrid').children[psel].scrollIntoView({behavior:RM?'auto':'smooth',inline:'center',block:'nearest'})}
+  else if(n){psel=(psel+ +n.dataset.pn+PEOPLE.length)%PEOPLE.length;renderPeople();$('#peopleGrid').children[psel].scrollIntoView({behavior:RM?'auto':'smooth',inline:'center',block:'nearest'})}
+  else if(qb){pAskQ(qb.dataset.pq)}
+  else if(e.target.id==='pGo'&&pctl){e.preventDefault();pctl.abort()}});
+$('#people').addEventListener('submit',e=>{e.preventDefault();if(pctl)return;const v=$('#pIn').value;pAskQ(v)});
+$('#peopleGrid').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();psel=(psel+(e.key==='ArrowRight'?1:-1)+PEOPLE.length)%PEOPLE.length;renderPeople();const el=$('#peopleGrid').children[psel];el.focus();el.scrollIntoView({behavior:RM?'auto':'smooth',inline:'center',block:'nearest'})});
+renderPeople();
+(async()=>{try{psample=window.claude?await window.claude.use('sample'):null}catch(e){psample=null}if(psample)renderPeople()})();
+
+// ---------- map ----------
+let on={trad:1,recent:1,agent:1,skills:1,vibe:1,fork:1},msel=null;
+function chipFilter(el,state,labelFn,redraw){
+  const keys=Object.keys(COL);
+  const paint=()=>{const all=keys.every(k=>state[k]);el.innerHTML=`<button class="pill" data-c="__all" aria-pressed="${all}">All</button>`+keys.map(k=>`<button class="pill" data-c="${k}" aria-pressed="${!all&&!!state[k]}"><i style="background:${COL[k]}"></i>${labelFn(k)}</button>`).join('')+`<span class="chiphint">Click to show one group. <span class="hoverhint">Shift-click to add more.</span></span>`};
+  el.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const k=b.dataset.c;const all=keys.every(x=>state[x]);
+    if(k==='__all'){keys.forEach(x=>state[x]=1)}
+    else if(e.shiftKey||e.metaKey||e.ctrlKey){if(all)keys.forEach(x=>state[x]=0);state[k]=state[k]?0:1;if(!keys.some(x=>state[x]))keys.forEach(x=>state[x]=1)}
+    else{const solo=!all&&state[k]&&keys.filter(x=>state[x]).length===1;keys.forEach(x=>state[x]=solo?1:(x===k?1:0))}
+    paint();redraw()};
+  paint()}
+chipFilter($('#cohorts'),on,k=>CLAB[k],()=>drawMap());
+
+function drawMap(){const s=$('#mapSvg'),L=60,R=980,T=30,B=500,XS=L+50;
+  const X=c=>c===0?L+14:XS+Math.log10(c)/Math.log10(60000)*(R-XS),Y=t=>T+(1-t)*(B-T);
+  const xm=X(100),ym=Y(.5);let h='';
+  const Z=[[xm,T,R,ym,'var(--go-soft)','Busy and shared','end',R-10,T+22],[L,T,xm,ym,'var(--accent-soft)','Shared, slower','start',L+10,T+22],[xm,ym,R,B,'var(--warn-soft)','Busy, one person carries it','end',R-10,ym+22],[L,ym,xm,B,'var(--stop-soft)','One person, fading','start',L+60,ym+22]];
+  Z.forEach(z=>h+=`<rect x="${z[0]}" y="${z[1]}" width="${z[2]-z[0]}" height="${z[3]-z[1]}" style="fill:${z[4]};opacity:.55"/><text x="${z[7]}" y="${z[8]}" text-anchor="${z[6]}" style="font-family:var(--display);font-size:15px;font-weight:700;fill:var(--ink);opacity:.7">${z[5]}</text>`);
+  [0,.25,.5,.75,1].forEach(v=>h+=`<text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${Math.round((1-v)*100)}%</text>`);
+  [1,10,100,1000,10000].forEach(v=>h+=`<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${B}" stroke="currentColor" style="color:var(--line)" stroke-dasharray="2 4"/><text x="${X(v)}" y="${B+20}" text-anchor="middle">${fmt(v)}</text>`);
+  h+=`<text x="${L+14}" y="${B+20}" text-anchor="middle">0</text><text x="${(L+R)/2}" y="${B+44}" text-anchor="middle" class="at">Commits in the last 90 days (log scale) →</text><text x="16" y="${(T+B)/2}" transform="rotate(-90 16 ${(T+B)/2})" text-anchor="middle" class="at">Top person's share of commits →</text>`;
+  const pts=PROJ.filter(p=>p.top!=null&&p.c90!=null&&on[p.c]).map(p=>({p,i:PROJ.indexOf(p),x:X(p.c90),y:Y(1-p.top)}));
+  pts.forEach(o=>{o.y=Y(1-o.p.top)});
+  // label placement: try right, left, above, below; avoid earlier labels
+  const boxes=Z.map(z=>({x:z[6]==='end'?z[7]-z[5].length*8.2:z[7],y:z[8],w:z[5].length*8.2}));pts.forEach(o=>boxes.push({x:o.x-9,y:o.y+4,w:18}));boxes.push({x:L+6,y:B+20,w:16});const fits=(x,y,w)=>!boxes.some(b=>x<b.x+b.w&&x+w>b.x&&y-11<b.y&&y+3>b.y-11)&&x>L&&x+w<R+15;
+  pts.sort((a,b)=>(b.i===msel)-(a.i===msel)||b.p.st-a.p.st).forEach(o=>{const w=o.p.name.length*6.6+4;const c=[[o.x+10,o.y+4,'start'],[o.x-10-w,o.y+4,'start'],[o.x-w/2,o.y-11,'start'],[o.x-w/2,o.y+19,'start'],[o.x+10,o.y-9,'start'],[o.x+10,o.y+17,'start']];
+    let pick=c.find(([x,y])=>fits(x,y,w));if(!pick&&o.i===msel)pick=c[0];if(pick){boxes.push({x:pick[0],y:pick[1],w});o.lx=pick[0];o.ly=pick[1]}else o.lx=null});
+  pts.forEach(o=>{const p=o.p;h+=`<g class="dot${p.dead?' dead':''}${o.i===msel?' sel':''}" data-i="${o.i}" tabindex="0" role="button" aria-label="${esc(p.name)}"><circle cx="${o.x}" cy="${o.y}" r="${o.i===msel?9:7}" style="fill:${COL[p.c]};stroke:${p.dead?COL[p.c]:''}"/>${o.lx!=null?`<text class="lbl" x="${o.lx}" y="${o.ly}" style="font-size:11.5px;${o.i===msel?'font-weight:800;':''}cursor:pointer;pointer-events:auto">${esc(p.name)}</text>`:''}<title>${esc(p.name)}</title></g>`});
+  s.innerHTML=h;}
+const med=(arr)=>{const v=arr.filter(x=>x!=null).sort((a,b)=>a-b);return v.length?v[Math.floor(v.length/2)]:null};
+const MED={};['c90','top','rel','ct','st'].forEach(k=>{MED[k]={};Object.keys(COL).forEach(c=>MED[k][c]=med(PROJ.filter(p=>p.c===c).map(p=>p[k])))});
+function zoneOf(p){const busy=p.c90>=100,shared=p.top!=null&&p.top<.5;
+  return shared?(busy?['Busy and shared','var(--go)','The pattern every large survivor shares.']:['Shared, slower','var(--accent)','Healthy spread, lower pace.']):(busy?['Busy, one person carries it','var(--warn)','Productive but fragile: one departure stops it.']:['One person, fading','var(--stop)','The pattern of every faded project here.'])}
+const lg=(v,max)=>v<=0?0:Math.min(1,Math.log10(v+1)/Math.log10(max+1));
+const GAUGES=[
+ ['Pace','commits in 90 days',p=>p.c90,v=>lg(v,60000),v=>fmt(v),'higher'],
+ ['Spread','top person\'s share',p=>p.top,v=>v,v=>Math.round(v*100)+'%','lower'],
+ ['Shipping','releases',p=>p.rel,v=>lg(v,9000),v=>fmt(v),'higher'],
+ ['Refusal','PRs closed unmerged',p=>p.pm!=null&&p.pu!=null?p.pu/(p.pm+p.pu):null,v=>v,v=>Math.round(v*100)+'%',''],
+ ['Backlog','issues still open',p=>p.io!=null&&p.ic?p.io/(p.io+p.ic):null,v=>v,v=>Math.round(v*100)+'%','lower'],
+ ['AI credit','commits crediting an AI tool',p=>p.ai!=null?p.ai:p.aiv,v=>Math.min(1,v/.5),v=>(v*100).toFixed(v<.1?1:0)+'%','']];
+const DOCCOLS=[['vision','Vision'],['contributing','Contributing'],['agents','Agent rules'],['pr_template','PR template'],['issue_templates','Issue forms'],['security','Security'],['conduct','Conduct'],['governance','Governance'],['roadmap','Roadmap'],['ai_policy','AI policy']];
+const SHARED={'cloudflaredev':'Cloudflare-wide server','composio':'company-wide server','dfxmpwkG2D':'foundation-wide server','35wsABTejz':'company-wide server','Wsy2NpnZDu':'shared across Kun Chen\'s projects'};
+function docsBlock(p){const d=DOCS[p.r.toLowerCase()];if(!d)return '';
+  const chips=DOCCOLS.map(([k,l])=>{const v=d.docs[k];return `<span class="dchip ${v?'y':''}">${l}</span>`}).join('')+`<span class="dchip ${d.discussions?'y':''}">Discussions</span>`;
+  const dc=(d.discord||[]).filter(x=>x.members);
+  const comm=dc.length?dc.map(x=>`<div class="dc"><b>${esc(x.name)}</b><span>${fmt(x.members)} members · ${fmt(x.online)} online now (${Math.round(x.online/x.members*100)}%)${SHARED[x.code]?' · '+SHARED[x.code]:''}</span><a href="https://discord.gg/${esc(x.code)}" target="_blank" rel="noopener">Open invite</a></div>`).join(''):`<p class="k" style="text-transform:none;letter-spacing:0">No Discord linked from the README${d.discussions?'; GitHub Discussions is on':''}.</p>`;
+  const media=[...(d.youtube||[]).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">Video: ${esc(u.replace(/^https?:\/\/(www\.)?/,''))}</a>`)];
+  return `<div class="dblock"><div><span class="k">What it stands for</span>${d.stance?`<blockquote>${esc(d.stance)}</blockquote><span class="src">from ${esc(d.stance_src)}</span>`:'<p class="k" style="text-transform:none;letter-spacing:0">No vision, philosophy or "why" section found in the root docs.</p>'}</div>
+   <div><span class="k">Contribution docs</span><div class="dchips">${chips}</div>${d.contrib?`<p class="src">CONTRIBUTING opens: “${esc(d.contrib)}”</p>`:''}</div>
+   <div><span class="k">Community</span>${comm}</div>${media.length?`<div><span class="k">Watch</span><div class="media">${media.join('')}</div></div>`:''}</div>`}
+function cardHTML(i){const p=PROJ[i];const md=META[p.r.toLowerCase()]||{};const z=zoneOf(p);const grp=PROJ.filter(q=>q.c===p.c);
+  const age=p.cr?((Date.parse('2026-11-22')-Date.parse(p.cr.slice(0,10)))/31557600000):null;
+  const facts=[['Language',md.l||'—'],['Licence',md.lic&&md.lic!=='NOASSERTION'?md.lic:'custom or none'],['Latest release',md.rel&&md.rel.at?`${esc(md.rel.tag)} · ${md.rel.at.slice(0,10)}`:'none on GitHub'],['Forks',fmt(md.forks)],['Created',p.cr?`${p.cr.slice(0,4)}, ${age.toFixed(1)} yrs ago`:'—'],['Stars',fmt(p.st)],['Contributors',fmt(p.ct)],['Funding',p.fund?p.fund.replace(/\s*\([^)]*\)/g,''):'—'],['Guardrails',[p.ag!=null?(p.ag?'agent rules file':'no agent rules'):null,p.tests!=null?(p.tests?'tests at root':'no root tests'):null].filter(Boolean).join(', ')||'—']];
+  const gauges=GAUGES.map(([lab,sub,get,sc,f,better])=>{const v=get(p);if(v==null)return '';const vals=grp.map(get).filter(x=>x!=null).sort((a,b)=>a-b);const m=vals[Math.floor(vals.length/2)];
+    const good=better==='higher'?v>=m:better==='lower'?v<=m:null;const col=good==null?'var(--accent)':good?'var(--go)':'var(--stop)';
+    return `<div class="gauge"><div class="gl"><b>${lab}</b><span>${sub}</span></div><div class="gt"><i style="width:${sc(v)*100}%;background:${col}"></i>${m!=null?`<em style="left:${sc(m)*100}%" title="${CLAB[p.c]} median ${f(m)}"></em>`:''}</div><div class="gv"><b>${f(v)}</b><span>group ${m!=null?f(m):'—'}</span></div></div>`}).join('');
+  return `<div class="pcard">
+   <div class="pid"><span class="k" style="color:${COL[p.c]}">${CLAB[p.c]}</span><b class="t">${esc(p.name)}</b>
+    <span class="zone" style="background:${z[1]}">${z[0]}</span><p>${z[2]}${p.dead?' No commits in 90 days.':''}</p>${md.d?`<p class="what">${esc(md.d)}</p>`:''}${(md.t||[]).length?`<div class="topics">${md.t.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
+    <dl>${facts.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    ${awardBadge(p.r)}</div>
+   <div class="gauges"><div class="ghead"><span>Against its group</span><span><em class="mk"></em> group median · <i class="sw" style="background:var(--go)"></i> better · <i class="sw" style="background:var(--stop)"></i> worse</span></div>${gauges}${p.prev!=null?`<p class="trend">Last two quarters: <b>${fmt(p.prev)} → ${fmt(p.c90)}</b> commits${p.prev>0?` (${p.c90>=p.prev?'+':''}${Math.round((p.c90/p.prev-1)*100)}%)`:''}</p>`:''}</div>
+  </div>${p.claim?`<blockquote>"${esc(p.claim)}"</blockquote>`:''}${md.hp?`<p><a href="${esc(md.hp)}" target="_blank" rel="noopener">${esc(md.hp.replace(/^https?:\/\//,''))}</a></p>`:''}${toolsRow(p.r)}${docsBlock(p)}`}
+function pickMap(i){msel=i;drawMap();$('#mapCard').innerHTML=cardHTML(i)}
+function openProj(i){$('#drawerBody').innerHTML=cardHTML(i);$('#drawer').hidden=false;$('#drawer').scrollTop=0;$('#drawerX').focus()}
+$('#drawerX').onclick=()=>{$('#drawer').hidden=true};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#drawer').hidden=true});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-proj]');if(!t)return;const i=PROJ.findIndex(p=>p.r.toLowerCase()===t.dataset.proj.toLowerCase());if(i>=0){e.preventDefault();openProj(i)}});
+$('#mapSvg').addEventListener('click',e=>{const t=e.target.closest('.dot');if(t)pickMap(+t.dataset.i)});
+$('#mapSvg').addEventListener('keydown',e=>{const t=e.target.closest('.dot');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickMap(+t.dataset.i)}});
+pickMap(PROJ.findIndex(p=>p.name==='opencode'));
+
+// ---------- sieve ----------
+const CHECKS=[
+ ['Alive',p=>p.c90==null?null:p.c90>0,p=>`${fmt(p.c90)} commits in 90 days`],
+ ['Not slowing',p=>p.prev==null?null:(p.prev===0?p.c90>0:p.c90>=p.prev*.5),p=>p.prev==null?'no earlier window measured':`${fmt(p.prev)} → ${fmt(p.c90)}`],
+ ['Shared',p=>p.top==null?null:p.top<.5,p=>p.top==null?'—':`top person ${Math.round(p.top*100)}% of commits`],
+ ['Ships',p=>p.rel==null?null:p.rel>=20,p=>p.rel==null?'—':`${fmt(p.rel)} releases`],
+ ['Guarded',p=>p.c==='skills'?null:(p.tests||p.ag)?true:(p.tests==null&&p.ag==null)?null:false,p=>p.c==='skills'?'not relevant: a markdown library has no code to test':[p.tests?'tests at the root':null,p.ag?'agent rules file':null].filter(Boolean).join(' + ')||(p.tests==null&&p.ag==null?'not measured':'no root tests or agent rules (tests may sit inside packages)')]];
+let ssel=PROJ.findIndex(p=>p.name==='llm-council'),scat={trad:1,recent:1,agent:1,skills:1,vibe:1,fork:1},ssort='score';
+const evalP=p=>{let pass=0,known=0;const r=CHECKS.map(([n,f])=>{const v=f(p);if(v!=null){known++;if(v)pass++}return v});return {r,pass,known}};
+PROJ.forEach(p=>p.ev=evalP(p));
+chipFilter($('#sieveCats'),scat,k=>`${CLAB[k]} ${PROJ.filter(p=>p.c===k).length}`,()=>renderSieve());
+
+$('#sieveSort').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;ssort=b.dataset.s;$$('#sieveSort button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderSieve()};
+function list(){return PROJ.map((p,i)=>i).filter(i=>scat[PROJ[i].c]).sort((a,b)=>{const A=PROJ[a],B=PROJ[b];if(ssort==='score'){const d=(B.ev.pass/(B.ev.known||1))-(A.ev.pass/(A.ev.known||1));return d||B.st-A.st}return (B[ssort]||0)-(A[ssort]||0)})}
+function renderSieve(){const L=list();if(!L.includes(ssel)&&L.length)ssel=L[0];
+  $('#sievePick').innerHTML=L.map(i=>{const p=PROJ[i];return `<button class="prow" role="option" data-i="${i}" aria-selected="${i===ssel}" tabindex="-1"><span class="nm"><i style="background:${COL[p.c]}"></i><b>${esc(p.name)}</b><span>★ ${fmt(p.st)}</span></span><span class="strip">${p.ev.r.map((v,j)=>`<i class="${v==null?'':v?'y':'n'}" title="${CHECKS[j][0]}: ${v==null?'not measured':v?'pass':'fail'}"></i>`).join('')}</span><span class="sc">${p.ev.pass}/${p.ev.known}</span></button>`}).join('');
+  const sel=$('#sievePick [aria-selected="true"]');if(sel){const box=$('#sievePick');const t=sel.offsetTop-box.offsetTop;if(t<box.scrollTop||t>box.scrollTop+box.clientHeight-40)box.scrollTop=t-60}
+  const p=PROJ[ssel];if(!p)return;
+  const rows=CHECKS.map(([n,f,v],j)=>{const r=p.ev.r[j];return `<div class="chk"><b>${n}</b><span class="v">${esc(v(p))}</span><span class="tag ${r==null?'u':r?'y':'n'}">${r==null?'not measured':r?'pass':'fail'}</span></div>`}).join('');
+  $('#sieveRes').innerHTML=`<span class="k" style="color:${COL[p.c]}">${CLAB[p.c]} · ★ ${fmt(p.st)}</span><b class="verdict">${esc(p.name)}: ${p.ev.pass} of ${p.ev.known}</b><button class="pill" data-proj="${p.r}" style="justify-self:start">Open full profile</button>${rows}<p class="k" style="text-transform:none;letter-spacing:0">Guarded passes with tests at the root or an agent rules file. It is skipped for skills libraries, which are text with no code to test.</p>`}
+$('#sievePick').onclick=e=>{const b=e.target.closest('[data-i]');if(b){ssel=+b.dataset.i;renderSieve();$('#sievePick').focus({preventScroll:true})}};
+$('#sievePick').addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();const L=list();const k=L.indexOf(ssel);const n=e.key==='ArrowDown'?Math.min(L.length-1,k+1):Math.max(0,k-1);ssel=L[n];renderSieve()});
+renderSieve();
+
+// ---------- vibe slope ----------
+const SL=PROJ.filter(p=>p.prev!=null&&(p.c==='vibe'||p.c==='agent'||p.name==='aider')&&p.name!=='opencode (original)'&&p.name!=='smol developer');
+let vsel=SL.findIndex(p=>p.name==='beads');
+function drawSlope(){const s=$('#slopeSvg'),X1=PH?62:150,X2=PH?220:400,T=30,B=420;const Y=v=>B-(v<=0?0:Math.log10(v+1)/Math.log10(60000)*(B-T-10));
+  let h=`<line x1="${X1}" x2="${X1}" y1="${T}" y2="${B}" stroke="currentColor" style="color:var(--line)"/><line x1="${X2}" x2="${X2}" y1="${T}" y2="${B}" stroke="currentColor" style="color:var(--line)"/><text x="${X1}" y="${T-12}" text-anchor="middle" class="at">Earlier 90 days</text><text x="${X2}" y="${T-12}" text-anchor="middle" class="at">Last 90 days</text>`;
+  [1,10,100,1000,10000].forEach(v=>h+=`<text x="${X1-10}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`);h+=`<text x="${X1-10}" y="${B+4}" text-anchor="end">0</text>`;
+  const used=[];SL.map((p,i)=>[p,i]).sort((a,b)=>b[0].c90-a[0].c90).forEach(([p,i])=>{const a=Y(p.prev),b=Y(p.c90);const col=p.c90===0?'var(--stop)':p.c90<p.prev*.5?'var(--warn)':'var(--go)';
+    const gp=PH?18:14;let ly=b;while(used.some(u=>Math.abs(u-ly)<gp))ly+=gp;used.push(ly);
+    h+=`<g class="dot${i===vsel?' sel':''}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(p.name)}"><line x1="${X1}" y1="${a}" x2="${X2}" y2="${b}" style="stroke:${col};stroke-width:${i===vsel?4:2}"/><circle cx="${X1}" cy="${a}" r="4" style="fill:${col}"/><circle cx="${X2}" cy="${b}" r="4" style="fill:${col}"/>${Math.abs(ly-b)>5?`<line x1="${X2+4}" y1="${b}" x2="${X2+9}" y2="${ly}" style="stroke:var(--line);stroke-width:1"/>`:''}<text class="lbl" x="${X2+12}" y="${ly+4}">${esc(p.name)}</text></g>`});
+  s.setAttribute('viewBox',`0 0 ${PH?400:560} ${Math.max(540,Math.max(...used)+16)}`);s.innerHTML=h;}
+function pickSlope(i){vsel=i;drawSlope();const p=SL[i];
+  $('#slopeCard').innerHTML=`<span class="k" style="color:${COL[p.c]}">${CLAB[p.c]}</span><b class="t">${esc(p.name)}</b><button class="pill" data-proj="${p.r}" style="justify-self:start">Open full profile</button><div class="row2"><span>${fmt(p.prev)} → ${fmt(p.c90)} commits</span><span>★ ${fmt(p.st)}</span><span>top ${Math.round((p.top||0)*100)}%</span><span>${p.aiv!=null?Math.round(p.aiv*100)+'% AI-credited':''}</span><span>${p.tests?'tests at root':'no root tests'}</span></div>${p.claim?`<blockquote>"${esc(p.claim)}"</blockquote>`:''}<p>${esc(p.status||'')}</p>`}
+$('#slopeSvg').addEventListener('click',e=>{const t=e.target.closest('.dot');if(t)pickSlope(+t.dataset.i)});
+pickSlope(vsel);
+
+// ---------- forks ----------
+const FAM=[
+ {t:'Cline → Roo Code → Kilo Code',when:'Oct 2024 to May 2026',why:'Roo forked Cline to ship features faster. Kilo forked Roo, then rebased onto opencode. Roo was archived in May 2026.',sig:'Kilo survived by changing parent and spreading the work (top person 15%, 1,276 contributors). Roo had the same code as Cline and no new reason to exist.',
+  nodes:[['Cline','cline/cline',0],['Roo Code','RooCodeInc/Roo-Code',1],['Kilo Code','Kilo-Org/kilocode',2]]},
+ {t:'The opencode split',when:'2025',why:'The original opencode was archived. Charm continued the code as Crush; the opencode.ai team kept the name and rewrote it.',sig:'The name and the team with distribution took the audience: 228k stars against 29k for the code\'s direct heir.',
+  nodes:[['opencode (original)','opencode-ai/opencode',0],['Crush','charmbracelet/crush',1],['opencode (rewrite)','anomalyco/opencode',1]]},
+ {t:'bolt.new → bolt.diy',when:'Oct 2024 to now',why:'StackBlitz stopped updating the open bolt.new repo in Dec 2024 and kept building the hosted product. The community fork added any-model support.',sig:'When a company keeps the product and freezes the open repo, the community fork carries the open version, at a fraction of the reach.',
+  nodes:[['bolt.new','stackblitz/bolt.new',0],['bolt.diy','stackblitz-labs/bolt.diy',1]]},
+ {t:'Redis → Valkey',when:'Mar 2024',why:'Redis moved off an open-source licence; cloud vendors backed a Linux Foundation fork under BSD.',sig:'A licence change plus big backers makes a fork viable in months: 1,078 contributors, active in its third year.',
+  nodes:[['Redis','redis/redis',0],['Valkey','valkey-io/valkey',1]]},
+ {t:'Terraform → OpenTofu',when:'Aug 2023',why:'HashiCorp moved Terraform to the Business Source License; the community forked under the Linux Foundation.',sig:'OpenTofu matches Terraform\'s spread of work (top person 15% in both) with 2,368 contributors.',
+  nodes:[['Terraform','hashicorp/terraform',0],['OpenTofu','opentofu/opentofu',1]]}];
+const FM=__FORKS__;
+const fmeta=r=>FM.find(x=>x.r.toLowerCase()===r.toLowerCase())||{};
+let fsel=0;
+function renderForks(){$('#forkFams').innerHTML=`<div class="ftabs">${FAM.map((f,i)=>`<button class="pill" data-fam="${i}" aria-pressed="${i===fsel}">${esc(f.t)}</button>`).join('')}</div>`+[FAM[fsel]].map(f=>{const n=f.nodes.map(([nm,r,lv])=>({nm,r,lv,m:fmeta(r)}));const maxSt=Math.max(...n.map(x=>x.m.st||0));
+  return `<div class="fam2"><div class="fh"><h3>${esc(f.t)}</h3><span class="k">${esc(f.when)}</span></div><p class="fwhy">${esc(f.why)}</p>
+   <div class="fnodes">${n.map((x,i)=>{const m=x.m,dead=m.arch||m.c90===0;const r=7+Math.sqrt(m.st||0)/Math.sqrt(maxSt)*21;
+     return `${i>0?`<span class="farrow">${x.lv>n[i-1].lv?'→':'↘'}</span>`:''}<div class="fnode${dead?' dead':''}"><svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="${r}" style="fill:${dead?'none':i===0?'var(--ink)':'var(--accent)'};stroke:${dead?'var(--mute)':'none'};stroke-width:2;stroke-dasharray:${dead?'4 3':'0'}"/></svg><b>${esc(x.nm)}</b><dl><dt>Stars</dt><dd>${fmt(m.st)}</dd><dt>Created</dt><dd>${m.cr?m.cr.slice(0,7):'—'}</dd><dt>People</dt><dd>${fmt(m.ct)}</dd><dt>Top person</dt><dd>${m.top!=null?Math.round(m.top*100)+'%':'—'}</dd><dt>90d commits</dt><dd>${fmt(m.c90)}</dd><dt>Licence</dt><dd>${esc(m.lic&&m.lic!=='NOASSERTION'?m.lic:'custom')}</dd><dt>Status</dt><dd style="color:${dead?'var(--stop)':'var(--go)'}">${m.arch?'archived':m.c90===0?'frozen':'active'}</dd></dl></div>`}).join('')}</div>
+   <p class="fsig"><b>Signal</b> ${esc(f.sig)}</p></div>`}).join('')}
+$('#forkFams').addEventListener('click',e=>{const b=e.target.closest('[data-fam]');if(b){fsel=+b.dataset.fam;renderForks()}});renderForks();
+
+// ---------- doors timeline ----------
+const LANE=t=>/ban/.test(t)?0:/close|limit|AGENTS/.test(t)?2:/platform/.test(t)?3:1;
+const LN=['Ban the tool','Disclose and own it','Gate the person','Platform (GitHub)'];const LC=['var(--stop)','var(--warn)','var(--accent)','var(--vio)'];
+POL.forEach(p=>{p.lane=/^GitHub/.test(p.p)?3:LANE(p.t);const m=p.d.match(/(\d{4})-(\d{2})(?:-(\d{2}))?/);p.x=+m[1]+(+m[2]-1)/12+((+m[3]||15)-1)/365});
+let tsel=POL.findIndex(p=>/vouch/i.test(p.q)||(/Ghostty/.test(p.p)&&/close/.test(p.t)));
+function drawTL(){const s=$('#tlSvg'),L=150,R=880,T=30,LH=60;const X=x=>L+(x-2024.2)/(2026.95-2024.2)*(R-L);let h='';
+  [2024.5,2025,2025.5,2026,2026.5].forEach(y=>h+=`<line x1="${X(y)}" x2="${X(y)}" y1="${T-10}" y2="${T+LH*4-20}" stroke="currentColor" style="color:var(--line)" stroke-dasharray="${y%1?'2 4':''}"/>${y%1?'':`<text x="${X(y)+4}" y="${T-14}">${y}</text>`}`);
+  LN.forEach((n,i)=>h+=`<text class="lbl" x="0" y="${T+i*LH+14}" style="fill:${LC[i]}">${n}</text>`);
+  const cnt={};POL.forEach((p,i)=>{const key=p.lane+'_'+Math.round(X(p.x)/12);cnt[key]=(cnt[key]||0)+1;const y=T+p.lane*LH+10+(cnt[key]-1)*12;
+    h+=`<g class="pol${i===tsel?' sel':''}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(p.p)}"><circle cx="${X(p.x)}" cy="${y}" r="${PH?11:7}" style="fill:${LC[p.lane]}"/></g>`});
+  s.setAttribute('viewBox',`0 0 900 ${T+LH*4}`);s.innerHTML=h;if(PH&&!$('#tlLeg')){const g=document.createElement('div');g.id='tlLeg';g.className='legend';g.innerHTML=LN.map((n,i)=>`<span><i style="background:${LC[i]}"></i>${n}</span>`).join('');s.closest('.scroll').before(g)}}
+function pickTL(i){tsel=i;drawTL();const p=POL[i];
+  $('#tlCard').innerHTML=`<span class="k" style="color:${LC[p.lane]}">${LN[p.lane]} · ${esc(p.d)}</span><b class="t">${esc(p.p)}</b><p>${esc(p.s)}</p>${p.q&&!/^\(no/.test(p.q)?`<blockquote>"${esc(p.q)}"</blockquote>`:''}${p.u?`<a href="${esc(p.u)}" target="_blank" rel="noopener">Source</a>`:''}`}
+$('#tlSvg').addEventListener('click',e=>{const t=e.target.closest('.pol');if(t)pickTL(+t.dataset.i)});
+$('#tlSvg').addEventListener('keydown',e=>{const t=e.target.closest('.pol');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickTL(+t.dataset.i)}});
+pickTL(tsel<0?0:tsel);
+
+// ---------- craft ----------
+let dsort='score';
+function docScore(p){const d=DOCS[p.r.toLowerCase()];if(!d)return 0;return DOCCOLS.reduce((a,[k])=>a+(d.docs[k]?1:0),0)+(d.discussions?1:0)}
+function renderDocGrid(){const rows=PROJ.slice().sort((a,b)=>dsort==='score'?docScore(b)-docScore(a)||b.st-a.st:Object.keys(COL).indexOf(a.c)-Object.keys(COL).indexOf(b.c)||docScore(b)-docScore(a));
+  const cols=[...DOCCOLS,['discussions','Discussions']];
+  const tot=cols.map(([k])=>PROJ.filter(p=>{const d=DOCS[p.r.toLowerCase()];return d&&(k==='discussions'?d.discussions:d.docs[k])}).length);
+  $('#docGrid').innerHTML=`<div class="drow h"><span>Project</span>${cols.map(([k,l],j)=>`<span title="${l}">${l}<em>${tot[j]}</em></span>`).join('')}<span>Score</span></div>`+rows.map(p=>{const d=DOCS[p.r.toLowerCase()]||{docs:{}};return `<div class="drow" data-proj="${p.r}"><span class="nm"><i style="background:${COL[p.c]}"></i>${esc(p.name)}</span>${cols.map(([k])=>{const v=k==='discussions'?d.discussions:d.docs[k];return `<span><b class="${v?'y':''}"></b></span>`}).join('')}<span class="sc">${docScore(p)}/11</span></div>`}).join('')}
+$('#docSort').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;dsort=b.dataset.s;$$('#docSort button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderDocGrid()};renderDocGrid();
+const ANAT=[
+ ['Who it serves, in one sentence','firstmate','"exists so that one person can run a crew of coding agents with the leverage of a team and the accountability of a single pair of hands."','A contributor can test any idea against one named person.'],
+ ['What it owns, and nothing else','firstmate','"It owns exactly one thing: the layer between the captain\'s intent and the agents that carry it out."','Out-of-scope requests get a no without an argument.'],
+ ['Priorities, in order','OpenClaw','Security and safe defaults first, then bug fixes and stability, then setup, then performance, before any new channel or feature.','Ordering settles trade-offs that a list of values cannot.'],
+ ['Rules with numbers','OpenClaw','"PRs over ~5,000 changed lines are reviewed only in exceptional circumstances." One PR, one topic.','A rule you can measure is a rule an agent can follow.'],
+ ['How it evolves','axi','"axi should evolve conservatively. We accept contributions that strengthen AXI without diluting its rigor."','Tells contributors which way the project leans before they start.'],
+ ['Where it came from','Kun Chen\'s /vision skill','Mines merged PRs and declined features, then stress-tests the draft with hard hypotheticals. Its question: "What does your project refuse to become?"','Values written from evidence, not aspiration.']];
+$('#anat').innerHTML=ANAT.map(([h,src,q,why])=>`<div><span class="k">${esc(src)}</span><b>${esc(h)}</b><blockquote>${esc(q)}</blockquote><p>${esc(why)}</p></div>`).join('');
+(function(){const rows=[];PROJ.forEach(p=>{const d=DOCS[p.r.toLowerCase()];if(!d)return;(d.discord||[]).forEach(x=>{if(x.members&&!rows.some(r=>r.code===x.code))rows.push({...x,proj:p.name,r:p.r,c:p.c})})});
+  rows.sort((a,b)=>b.members-a.members);const s=$('#discSvg'),L=PH?150:280,R=PH?450:880,T=30,RH=22,mx=Math.log10(rows[0].members);let h=`<text x="${L}" y="18" class="at">Members (log scale) →</text><text x="${R}" y="18" text-anchor="end" class="at">Online now</text>`;
+  rows.forEach((x,i)=>{const y=T+i*RH,w=Math.log10(x.members)/mx*(R-L-90),pct=x.online/x.members,sh=SHARED[x.code];
+    h+=`<g data-proj="${x.r}"><text class="lbl" x="${L-10}" y="${y+12}" text-anchor="end" style="${sh?'fill:var(--mute)':''}">${esc(PH&&x.name.length>17?x.name.slice(0,16)+'…':x.name)}${sh?' *':''}</text><rect x="${L}" y="${y+2}" width="${w}" height="${RH-8}" rx="3" style="fill:${COL[x.c]};opacity:${sh?.35:.8}"/><text x="${L+w+6}" y="${y+12}">${fmt(x.members)}</text><text x="${R}" y="${y+12}" text-anchor="end" style="fill:${pct>=.1?'var(--go)':'var(--mute)'};font-weight:${pct>=.1?700:400}">${Math.round(pct*100)}%</text></g>`});
+  s.setAttribute('viewBox',`0 0 ${PH?460:900} ${T+rows.length*RH+10}`);s.innerHTML=h+`<text x="${PH?4:L}" y="${T+rows.length*RH+8}">* company or multi-project server</text>`;})();
+
+// ---------- review diverging ----------
+(function(){const R=PROJ.filter(p=>p.pm!=null&&p.pu!=null&&p.name!=='curl').sort((a,b)=>(b.pu/(b.pm+b.pu))-(a.pu/(a.pm+a.pu)));
+  const s=$('#divSvg'),C=PH?235:380,W=PH?205:330,T=30,RH=PH?36:24,mx=Math.max(...R.map(p=>Math.max(p.pm,p.pu)));let h=`<text x="${C-10}" y="18" text-anchor="end" class="at">← Closed without merging</text><text x="${C+10}" y="18" class="at">Merged → · share closed</text>`;
+  R.forEach((p,i)=>{const y0=T+i*RH,y=PH?y0+15:y0,l=p.pu/mx*W,r=p.pm/mx*W,rej=p.pu>p.pm;
+    const cu=p.r==='curl/curl';h+=`<g data-proj="${p.r}"><rect x="${C-l}" y="${y}" width="${l}" height="${PH?14:RH-8}" rx="2" style="fill:${cu?'var(--mute)':rej?'var(--stop)':'var(--mute)'};opacity:${cu?.25:rej?.85:.4}"><title>${p.pu.toLocaleString()} closed unmerged</title></rect><rect x="${C}" y="${y}" width="${r}" height="${PH?14:RH-8}" rx="2" style="fill:var(--go);opacity:.8"><title>${p.pm.toLocaleString()} merged</title></rect>${PH?`<text class="lbl" x="4" y="${y0+11}">${esc(p.name)}</text>`:`<text class="lbl" x="${C-l-8}" y="${y+12}" text-anchor="end">${esc(p.name)}</text>`}<text x="${C+r+6}" y="${y+12}">${p.r==='curl/curl'?(PH?'by hand':'merged by hand, so GitHub shows closed'):Math.round(p.pu/(p.pm+p.pu)*100)+'%'}</text></g>`});
+  h+=`<line x1="${C}" x2="${C}" y1="${T-6}" y2="${T+R.length*RH}" stroke="currentColor" style="color:var(--ink)"/>`;
+  s.setAttribute('viewBox',`0 0 ${PH?470:900} ${T+R.length*RH+10}`);s.innerHTML=h;})();
+
+// ---------- factory ----------
+const FLOWS={
+ old:[['out','Outsider','Writes the code','Often with an agent now, in minutes.'],['out','Outsider','Opens a pull request','25% of these are low-quality AI, maintainers estimate.'],['mnt','Maintainer','Reads every line','The bottleneck: reviews got longer for 64% of large projects.',1],['mnt','Maintainer','Merges or rejects','opencode rejects more than it merges.']],
+ new:[['out','Outsider','Sends a problem','An issue, a reproduction, a spec, a vote. Flue converts every PR into one.'],['agt','Maintainer\'s agents','Triage and reproduce','Astro\'s bots reproduce the bug and ask the reporter to confirm the fix.'],['agt','Maintainer\'s agents','Write the fix','Vercel\'s AI SDK agents author 25 to 35% of merged PRs.'],['mnt','Maintainer','Reviews their own agents','Code they trust, rules they wrote, one accountable person.']]};
+const TAKES={old:'Code arrives faster than anyone can read it. Every outside PR costs the scarcest thing a project has.',new:'The outsider\'s value is knowing the problem. The project spends its own inference, under its own rules, and reviews work it already trusts.'};
+let fm='new';
+function renderFlow(){$$('#flowMode .pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===fm));
+  $('#flow').innerHTML=FLOWS[fm].map(([c,w,t,d,hot],i)=>`${i?'<span class="farr">→</span>':''}<div class="fstep ${c}${hot?' hot':''}"><span class="who">${esc(w)}</span><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');$('#flowTake').textContent=TAKES[fm]}
+$('#flowMode').onclick=e=>{const b=e.target.closest('[data-m]');if(b){fm=b.dataset.m;renderFlow()}};renderFlow();
+const MODELS=[
+ ['Vercel AI SDK','Issues','A "software factory" of agents reproduces, fixes and reviews.','Agents author 25 to 35% of merged PRs and close 70 to 80% of issues (Latent Space, Sep 2026).'],
+ ['Astro','Bug reports','Agents triage and reproduce, then the reporter verifies the suggested fix before a maintainer looks.','Maintainers see only confirmed fixes.'],
+ ['Flue','Issues and discussions','Every external PR is closed and rewritten as an issue or discussion; the team\'s agents implement.','"No hard feelings": the code is not the contribution.'],
+ ['tldraw','Reports and discussion','External PRs auto-close since Jan 2026.','Community effort goes to "reporting, discussion, perspective, and care."'],
+ ['Ghostty','Code, from vouched people','Unvouched contributors\' PRs auto-close since Feb 2026.','Trust is granted per person, not per patch.'],
+ ['Godot','Permission first','New contributors (three or fewer merged PRs) must get approval before features or big refactors; autonomous agents banned (Jun 2026).','Gate the scope, not the tool.'],
+ ['ESLint','Code, unpaid','Ended its paid contributor pool on 13 Nov 2026 as AI-generated volume rose.','Paying per contribution stopped making sense when contributions became cheap.'],
+ ['GitHub Spec Kit','Specs','A toolkit for spec-driven development: write the spec, agents build to it. 151k stars.','The spec becomes the reviewable artifact.'],
+ ['cmux','Issues, to the founders’ own agents','Two people and their agents ship about a thousand commits a day into a NEXT branch. 9,616 of the 12,037 PRs merged 1 to 22 Nov came from one founder’s account.','The project is mostly its own contributor; outsiders’ best lever is a clear issue.','https://claude.ai/artifact/KSSj5qCfZjjYjGjkdpgPsG'],
+ ['GitHub Agentic Workflows','Rules','Maintainers run their own agents inside Actions to enforce project rules (research project, 5.7k stars).','The project\'s inference, on the project\'s terms.']];
+$('#models').innerHTML=MODELS.map(([n,send,how,res,u])=>`<div class="model"><b>${esc(n)}</b><span class="send">Outsiders send: ${esc(send)}</span><p>${esc(how)}</p><p class="res">${esc(res)}${u?` <a href="${u}" target="_blank" rel="noopener">Taken apart &#8599;</a>`:''}</p></div>`).join('');
+const DDH=[['manaflow-ai','cmux, Taken Apart','https://claude.ai/artifact/KSSj5qCfZjjYjGjkdpgPsG','The Mac terminal for coding agents. Usage is already written up, so this covers the build instead.',[['53,504','commits on its NEXT branch, not in main'],['78','patches to Ghostty’s engine'],['19','agents hooked in']]],
+ ['cjpais','Handy, Taken Apart','https://claude.ai/artifact/Veg8QmPqMbFLG8GtFkcdq2','A one-person, open speech-to-text app: how it was built, the hard fixes, its forks and what to copy.',[['73','speech models benchmarked'],['189','outside contributors'],['69','releases']]]];
+$('#ddHere').innerHTML=DDH.map(([o,n,u,d,st])=>`<a class="ddh" href="${u}" target="_blank" rel="noopener"><span class="ddt"><img src="${LOGO['oss-'+o]}" alt="" width="44" height="44"><span><b>${n}</b><em>${d}</em></span></span><span class="ddn">${st.map(([b,t])=>`<span><b>${b}</b>${t}</span>`).join('')}</span><span class="ddgo">Open the teardown &#8594;</span></a>`).join('');
+const DDL=[
+ ['openclaw','OpenClaw','The creator tells it himself, and the gateway is mapped',[['lexfridman.com','Podcast','Lex Fridman #491 with Peter Steinberger','https://lexfridman.com/peter-steinberger/'],['substack.com','Essay','OpenClaw architecture, explained','https://ppaolo.substack.com/p/openclaw-system-architecture-overview'],['docs.openclaw.ai','Docs','Official architecture page','https://docs.openclaw.ai/concepts/architecture']]],
+ ['earendil-works','pi','Both authors explain the design themselves',[['mariozechner.at','Essay','Mario Zechner: building a minimal coding agent','https://www.mariozechner.at/posts/2025-11-30-pi-coding-agent/'],['lucumr.pocoo.org','Essay','Armin Ronacher on pi','https://lucumr.pocoo.org/2026/1/31/pi/']]],
+ ['juliusbrussee','Caveman','An outside A/B test answers the one question: 8.5% saved, not 65%',[['blog.jetbrains.com','Benchmark','JetBrains: do caveman prompts save 65%?','https://blog.jetbrains.com/ai/2026/07/speak-to-ai-agents-like-cavemen-tosave-tokens/']]],
+ ['mattpocock','Matt Pocock’s skills','The author teaches it at length',[['aihero.dev','Course','AI Hero: the skills, explained','https://aihero.dev/skills']]],
+ ['obra','Superpowers','Its author has blogged every step since launch',[['blog.fsck.com','Essay','Jesse Vincent: how I use coding agents','https://blog.fsck.com/2025/10/09/superpowers/']]],
+ ['herdrdev','herdr','A long hands-on review already exists',[['flaviocopes.com','Guide','Flavio Copes: a deep dive into herdr','https://flaviocopes.com/herdr/']]]];
+$('#ddLib').innerHTML=DDL.map(([o,n,why,src])=>`<div class="ddc"><div class="ddt"><img src="${LOGO['oss-'+o]}" alt="" width="32" height="32"><span><b>${esc(n)}</b><em>${esc(why)}</em></span></div>${src.map(([d,k,t,u])=>`<a href="${u}" target="_blank" rel="noopener"><img src="${LOGO['src-'+d]}" alt="" width="18" height="18"><small>${k}</small><span>${esc(t)}</span></a>`).join('')}</div>`).join('');
+const DDG=[['stablyai','Orca','132.8k stars in eight months, and nothing independent beyond its YC page. How does it run 10 to 100 agents, and who uses it? Its stars grew faster than any outside coverage.','Needs a teardown'],
+ ['capsoftware','Cap','25.4k stars. A Rust and Tauri screen-capture pipeline that uploads while you record, with no architecture write-up anywhere.','Needs a teardown'],
+ ['debpalash','VoiceStudio','The question is not how it is built but whether it sounds as good as ElevenLabs. That needs a listening test.','Needs a hands-on test'],
+ ['leonxlnx','taste-skill','Claims to give agents design taste. Only a blind before-and-after comparison would show it.','Needs a hands-on test']];
+$('#ddGap').innerHTML=DDG.map(([o,n,d,k])=>`<div class="ddc gap"><div class="ddt"><img src="${LOGO['oss-'+o]}" alt="" width="32" height="32"><span><b>${esc(n)}</b><small>${k}</small></span></div><p>${esc(d)}</p></div>`).join('');
+const FQA=[
+ ['Is writing code now the cheap part?','Yes, for most projects. Agents write it in minutes; reading it is what costs. The projects above all moved outsider effort to problems, specs and verification.','Projects still taking any PR from anyone, at agent volume.'],
+ ['Can people contribute tokens instead of PRs?','Not as raw tokens: we found no common way to hand a project inference for its own agents to spend. Money still goes through sponsors, and ESLint stopped paying contributors in Nov 2026. But structured compute contributions are real (next row).','A project asking for your API key.'],
+ ['What does contributing compute look like today?','Running a benchmark or eval on your own hardware and submitting the result (LocalScore keeps a public database of these; Handy picks models from measured results). Running the maintainer\'s spec with their own gate before you push (Kun Chen\'s no-mistakes runs an AI validation pipeline in a throwaway worktree first). Reviewing an agent\'s output on a real machine and confirming the fix, as Astro asks reporters to.','Unverified results, or agent code that skipped the project\'s own checks.'],
+ ['What is the contribution now?','A sharp issue with a reproduction, a spec someone can build to, a vote on priority, a review of the agent\'s output, and domain knowledge the maintainers lack.','A large PR with no issue and no discussion.'],
+ ['Who gets to write code directly?','People the project already trusts: vouched (Ghostty), proven by past merges (Godot), or collaborators only (GitHub\'s Feb 2026 setting).','Strangers with agents.'],
+ ['Can you tell from the commits how much an agent wrote?','No. The trailer is opt-in. WeKan made 20,808 commits in 90 days, 90% under the maintainer’s name; its agent rules have AI commit locally with no Co-Authored-By trailer, then he pushes. The AI is credited only in a separate acknowledgement. cmux’s NEXT branch is the opposite: 57% of its commits name Claude or Codex.','Commit counts read as human effort.'],
+ ['What does this mean for a solo builder?','Write specs and AGENTS.md rules your own agents can build to, ask users for reproductions instead of patches, and keep review as your job.','Accepting outside code you would not have written yourself.']];
+$('#factoryQA').innerHTML='<div class="lrow h"><span>Question</span><span>Answer</span><span>Red flag</span></div>'+FQA.map(([q,a,c])=>`<div class="lrow"><b>${esc(q)}</b><span class="w" data-l="Answer">${esc(a)}</span><span class="c" data-l="Red flag">${esc(c)}</span></div>`).join('');
+
+// ---------- iceberg ----------
+const ICE=[
+ ['Projects started on Lovable',50000000,'Self-reported by Lovable. Counts every app workspace, including one-prompt experiments.'],
+ ['Pushed to a public GitHub repo',321326,'Repos still carrying Lovable\'s starter README. Private repos are not visible.'],
+ ['Got at least one star',11810,'Even one star means someone other than the author noticed, or the author starred it.'],
+ ['Still pushed to in the last 30 days',9404,'Activity, not necessarily anyone else using it.'],
+ ['Older than six months and still pushed',5463,'The ones someone came back to.'],
+ ['Ten stars or more',75,'Most were created and last pushed on the same day.'],
+ ['A hundred stars or more',1,'One repo: a Japanese learning app, 103 stars, five days of commits in May 2025, nothing since.']];
+let isel=4;
+function drawIce(){const s=$('#iceSvg'),L=230,R=600,T=20,RH=56;const X=v=>Math.max(4,(Math.log10(v)/Math.log10(5e7))*(R-L));let h='';
+  ICE.forEach(([l,v],i)=>{const y=T+i*RH,w=X(v);const under=i>0;h+=`<g class="dot${i===isel?' sel':''}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(l)}" style="cursor:pointer"><rect x="${L}" y="${y}" width="${R-L}" height="${RH-14}" rx="6" style="fill:var(--sunk);opacity:.5"/><rect x="${L}" y="${y}" width="${w}" height="${RH-14}" rx="6" style="fill:${i===0?'var(--accent-soft)':i<5?'var(--accent)':'var(--warn)'};stroke:${i===isel?'var(--ink)':'none'};stroke-width:2"/><text class="lbl" x="${L-10}" y="${y+18}" text-anchor="end">${esc(l)}</text><text x="${L-10}" y="${y+34}" text-anchor="end">${v.toLocaleString()}</text></g>`});
+  h+=`<text x="${L}" y="${T+ICE.length*RH+4}">bar length on a log scale</text>`;s.innerHTML=h;}
+function pickIce(i){isel=i;drawIce();const [l,v,d]=ICE[i];const prev=i>0?ICE[i-1][1]:null;
+  $('#iceCard').innerHTML=`<span class="k">Layer ${i+1} of ${ICE.length}</span><b class="t">${v.toLocaleString()}</b><p style="font-weight:600">${esc(l)}</p><p>${esc(d)}</p>${i>=1?`<p class="k" style="text-transform:none;letter-spacing:0">${i===1?(v/ICE[0][1]*100).toFixed(2)+'% of projects':(v/ICE[1][1]*100).toFixed(v/ICE[1][1]<.01?2:1)+'% of public repos'}. Layers below the repo count overlap; each is measured on its own.</p>`:''}`}
+$('#iceSvg').addEventListener('click',e=>{const t=e.target.closest('.dot');if(t)pickIce(+t.dataset.i)});
+pickIce(isel);drawIce();
+const V0=[['Public repos synced from v0',14897],['Pushed in the last 30 days',337],['Ten stars or more',8]];
+$('#v0Bars').innerHTML=V0.map(([l,n])=>`<div class="mbar"><span>${l}</span><i style="width:${Math.max(1,Math.log10(n+1)/Math.log10(14898)*100)}%"></i><b>${n.toLocaleString()}</b></div>`).join('');
+const CASES=[
+ ['nihongo-blocks','Lovable · 103 stars','The only Lovable export past 100 stars. A Japanese learning app, live on its lovable.app address. Five days of commits in May 2025, nothing since. A useful app, not a project anyone maintains.'],
+ ['A twice-pushed expense app','Lovable · 70 and 57 stars','The same app pushed twice by one author, months apart, each in a single day. Stars arrived without a second commit.'],
+ ['image-magnifier','v0 · 63 stars','The top v0 export, by a Vercel engineer: two weeks of commits, then done. Polished, small and finished on purpose.'],
+ ['Beads','Not an app-builder export · 28.9k stars','A command-line tool by Steve Yegge, about half agent-written, 937 commits a quarter, tests at the root. Where vibe-coded success actually shows up.']];
+$('#iceCases').innerHTML=CASES.map(([t,m,d])=>`<div><span class="k">${esc(m)}</span><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('');
+
+// ---------- viral ----------
+
+// ---------- paid to free board ----------
+const P2F=__P2F__;
+const P2C={Work:['Notion','Confluence','Evernote','Google Keep','Roam','Obsidian','Calendly','Slack','Zoom','Microsoft 365','Doodle','Loom','Jira','Linear','Miro','Figma','DocuSign','Adobe Acrobat','Evernote Scannable','Superhuman','Wispr Flow','Otter.ai','Typeform','Dropbox','TeamViewer','Termius','Typora','Lucidchart','Trello','Todoist','Feedly','Raindrop','Rewind','WeTransfer','Magnet','Bartender','iStat Menus','Parallels'],
+ Build:['Firebase','Airtable','Zapier','Vercel','Heroku','Retool','Datadog','Auth0','Postman','Contentful','Algolia','Doppler','Inngest','Courier','Google Analytics','Mixpanel','Bitly','Apify','Chargebee','ngrok','UptimeRobot','GitHub','DataGrip','Snowflake','Tableau','Power BI','Tailscale','Snyk','Fivetran','Unity','Okta'],
+ AI:['ChatGPT','Midjourney','GitHub Copilot','Cursor','Devin','Perplexity','NotebookLM','OpenAI API','ElevenLabs','Lovable','Claude Code','Operator','Manus','Copilot Studio','ChatGPT Agent','Codex cloud','Claude Managed Agents','Together AI','Voiceflow','Browserbase','LangSmith','Pinecone'],
+ Business:['Intercom','HubSpot','Mailchimp','Shopify','Salesforce','NetSuite','FreshBooks','Substack','Circle','X','Monarch','YNAB','Buffer'],
+ Home:['Google Photos','1Password','Plex','SmartThings','Ring','Photoshop','Maya','Adobe Audition','Streamlabs','NextDNS','iCloud Photos','Spotify']};
+const catOf=n=>Object.keys(P2C).find(k=>P2C[k].includes(n))||'Build';
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const health=x=>x.arch?['Archived','n']:x.c90<5?['Quiet','w']:x.top>=.6?['One person','w']:(x.cr>'2025-11'&&x.st>20000)?['Under a year','u']:['Healthy','y'];
+const PROJBY=Object.fromEntries(PROJ.map(p=>[p.r.toLowerCase(),p]));P2F.forEach(x=>{const q=PROJBY[x.r.toLowerCase()];if(q){x.ct=q.ct;x.st=q.st;x.c90=q.c90}x.cat=catOf(x.c);x.h=health(x)});
+let pcat='All',psort='st',pall=false,popen=null;
+const SORTS=[['st','Stars'],['c90','Active now'],['ct','People']];
+const nH=k=>P2F.filter(x=>x.h[1]===k).length;
+$('#p2fLede').textContent=`${P2F.length} open-source replacements for paid apps, measured on GitHub on 22 Nov 2026. Bars are stars; the chip says whether anyone is still building it.`;
+$('#p2fSum').innerHTML=[['y','Healthy','busy, work shared'],['w','Quiet or solo','stalled, or one person writes 60%+'],['u','Under a year','20k+ stars, too new to judge'],['n','Archived','read-only']].filter(([k])=>nH(k)||k!=='n').map(([k,t,d])=>`<div class="hs ${k}"><b>${nH(k)}</b><span><i>${t}</i>${d}</span></div>`).join('');
+function renderP2F(){
+  const cats=['All',...Object.keys(P2C)];
+  $('#p2fCat').innerHTML=cats.map(c=>`<button class="pill" data-pc="${c}" aria-pressed="${c===pcat}">${c} <small>${c==='All'?P2F.length:P2F.filter(x=>x.cat===c).length}</small></button>`).join('');
+  $('#p2fSort').innerHTML='<span class="chiphint">Sort</span>'+SORTS.map(([k,t])=>`<button class="pill" data-ps="${k}" aria-pressed="${k===psort}">${t}</button>`).join('');
+  const rows=P2F.filter(x=>pcat==='All'||x.cat===pcat).sort((a,b)=>(b[psort]||0)-(a[psort]||0));
+  const shown=pall?rows:rows.slice(0,15);
+  const mx=Math.max(...rows.map(x=>x[psort]||0))||1;
+  const logo=k=>LOGO[k]?`<img src="${LOGO[k]}" alt="" width="28" height="28">`:'<span class="mono sm"></span>';
+  $('#p2fList').innerHTML=shown.map((x,i)=>{const o=x.r.split('/')[0].toLowerCase();const open=popen===x.r;const v=x[psort]||0;
+    return `<div class="qrow${open?' open':''}" role="listitem"><button class="pmain" data-pr="${esc(x.r)}" aria-expanded="${open}">
+      <span class="rk">${i+1}</span>
+      <span class="pp">${logo('paid-'+slug(x.c))}<span>${esc(x.c)}</span></span><span class="arr">&rarr;</span>
+      <span class="pp oss">${logo('oss-'+o)}<b>${esc(x.n)}</b>${awardBadge(x.r,1)}</span>
+      <span class="pbar"><i style="width:${Math.max(2,v/mx*100)}%"></i><em>${fmt(v)}${psort==='st'?'':psort==='c90'?' commits':' people'}</em></span>
+      <span class="vchip ${x.h[1]}">${x.h[0]}</span></button>
+      ${open?`<div class="pdet"><p>${esc(x.desc||'')}</p><div class="pm"><div><span>Stars</span><b>${fmt(x.st)}</b></div><div><span>Since</span><b>${x.cr.slice(0,7)}</b></div><div><span>People</span><b>${fmt(x.ct)}</b></div><div><span>Top person</span><b>${x.top==null?'–':Math.round(x.top*100)+'%'}</b></div><div><span>90d commits</span><b>${fmt(x.c90)}</b></div><div><span>Licence</span><b>${esc(x.lic&&x.lic!=='NOASSERTION'?x.lic:'custom')}</b></div></div>${awardBadge(x.r)}${toolsRow(x.r,[['openalt','OpenAlternative','More open alternatives to '+x.c,'https://openalternative.co/alternatives/'+slug(x.c)]])}</div>`:''}</div>`}).join('');
+  const mb=$('#p2fMore');mb.hidden=rows.length<=15;mb.textContent=pall?'Show top 15':`Show all ${rows.length}`;
+}
+$('#viral').addEventListener('click',e=>{const c=e.target.closest('[data-pc]'),so=e.target.closest('[data-ps]'),r=e.target.closest('[data-pr]');
+  if(c){pcat=c.dataset.pc;popen=null}else if(so){psort=so.dataset.ps}else if(r){popen=popen===r.dataset.pr?null:r.dataset.pr}else if(e.target.id==='p2fMore'){pall=!pall}else return;renderP2F()});
+renderP2F();
+
+// ---------- traction test ----------
+// One rule sorts every repo on the page (projects + paid-to-free). Researched reasons override the generated note where we have them.
+const TT_NOW=new Date('2026-11-22');
+const TT_REASON=__TTREASON__;
+const TTV=[
+ ['rocket','Too new to judge','var(--vio)','Under 18 months old and collecting 5,000+ stars a month.','Check who is writing it and whether outsiders use it. Star counts alone don\'t show who uses it, and nobody has had time to depend on it yet.'],
+ ['quiet','Famous, repo quiet','var(--warn)','20,000+ stars, but under 40 commits on the main branch in 90 days.','Find out where the work went. Some products are alive but built in private, some moved repos, and some were bought.'],
+ ['stopped','Stopped','var(--stop)','Archived, or no commits for two quarters running.','Look for a maintained fork or a successor before building on it.'],
+ ['healthy','Built to last','var(--go)','3+ years old, 150+ commits a quarter, 50+ releases, no one over 35%.','The safe default. What to check is the licence and who pays the maintainers.']];
+const TTC=Object.fromEntries(TTV.map(v=>[v[0],v[2]]));
+const ttSeen=new Set(),TT=[];
+P2F.forEach(x=>{const k=x.r.toLowerCase();if(ttSeen.has(k))return;ttSeen.add(k);TT.push({...x,paid:x.c})});
+PROJ.forEach(x=>{const k=x.r.toLowerCase();if(ttSeen.has(k))return;ttSeen.add(k);TT.push({...x,paid:null})});
+TT.forEach(x=>{x.age=Math.max(1,(TT_NOW-new Date(x.cr.slice(0,10)))/864e5/30.44);x.spm=x.st/x.age;const pv=x.prev??null;
+  x.v=(x.arch||(x.c90===0&&(pv===0||pv===null)))?'stopped':(x.st>=20000&&x.c90<40)?'quiet':(x.spm>=5000&&x.age<18)?'rocket':(x.c90>=150&&(x.top??1)<.35&&x.age>=36&&x.rel>=50)?'healthy':'between';
+  x.why=TT_REASON[x.r.toLowerCase()]||null});
+const ttMed=k=>{const a=TT.filter(x=>x.v===k).map(x=>x.spm).sort((a,b)=>a-b);return a[Math.floor(a.length/2)]||0};
+const TT_HMED=ttMed('healthy');
+let ttSel='rocket',ttPick=null,ttAll=false;
+$('#ttLede').textContent=`All ${TT.length} repos on this page, sorted by one rule: how fast stars arrived, against whether anyone is still committing. Four outcomes keep recurring. Pick one to see every case, with what actually happened where we could find it.`;
+const ttYrs=x=>x.age>=24?Math.round(x.age/12)+' years':Math.round(x.age)+' months';
+function ttNote(x){const pc=x.top==null?null:Math.round(x.top*100);
+  if(x.v==='rocket')return `${fmt(x.st)} stars in ${Math.round(x.age)} months, about ${fmt(Math.round(x.spm))} a month: ${Math.round(x.spm/TT_HMED)}× the pace of the typical built-to-last project here. ${fmt(x.c90)} commits last quarter${pc!=null?`, ${pc}% by one person`:''}.`;
+  if(x.v==='quiet')return `${fmt(x.st)} stars, but ${x.c90} commit${x.c90===1?'':'s'} on the main branch in the last 90 days${x.prev!=null?` (${x.prev} the quarter before)`:''}.`;
+  if(x.v==='stopped')return x.arch?`Archived: read-only on GitHub. ${fmt(x.st)} stars and ${fmt(x.ct)} contributors before it stopped.`:`No commits on the main branch for two quarters. ${fmt(x.st)} stars${pc!=null?`; ${pc}% of the work was one person`:''}.`;
+  if(x.v==='healthy')return `${fmt(x.c90)} commits last quarter across ${fmt(x.ct)} contributors, no one over ${pc}%. ${ttYrs(x)} old, ${fmt(x.rel)} releases.`;
+  return `${fmt(x.st)} stars, ${fmt(x.c90)} commits last quarter${pc!=null?`, top person ${pc}%`:''}.`}
+const ttLogo=(k,sz)=>LOGO[k]?`<img src="${LOGO[k]}" alt="" width="${sz}" height="${sz}">`:`<span class="mono${sz<40?' sm':''}"></span>`;
+function ttCard(x){const o=x.r.split('/')[0].toLowerCase();const c=TTC[x.v]||'var(--mute)';const lab=(TTV.find(v=>v[0]===x.v)||[,'In between'])[1];
+  const head=x.paid?`<span class="repl">${ttLogo('paid-'+slug(x.paid),16)}Free alternative to ${esc(x.paid)}</span>`:'';
+  return `<div class="pair${ttPick===x.r?' sel':''}" style="--c:${c}" id="tt-${slug(x.r)}"><div class="ph"><div class="lg">${ttLogo('oss-'+o,40)}<div><b>${esc(x.n||x.r.split('/')[1])}</b><span class="rp">${esc(x.r)}</span></div></div></div>${head}
+  <span class="vchip" style="background:color-mix(in srgb,${c} 16%,transparent);color:${c}">${lab}</span>
+  <div class="pm"><div><span>Stars</span><b>${fmt(x.st)}</b></div><div><span>Per month</span><b>${fmt(Math.round(x.spm))}</b></div><div><span>People</span><b>${fmt(x.ct)}</b></div><div><span>Top person</span><b>${x.top==null?'–':Math.round(x.top*100)+'%'}</b></div><div><span>90d commits</span><b>${fmt(x.c90)}</b></div><div><span>Since</span><b>${x.cr.slice(0,7)}</b></div></div>
+  <p>${esc(ttNote(x))}</p>${x.why?`<div class="why"><small>${esc(x.why.k)}</small><p>${esc(x.why.t)}</p>${x.why.u?`<a href="${esc(x.why.u)}" target="_blank" rel="noopener">Source ↗</a>`:''}</div>`:''}${awardBadge(x.r)}${toolsRow(x.r)}</div>`}
+function ttDraw(){const s=$('#ttSvg'),L=70,R=975,T=34,B=400,Z=440;
+  const xs=v=>L+(Math.log10(Math.max(v,10))-1)/(Math.log10(60000)-1)*(R-L);
+  const ys=c=>c<=0?Z:B-(Math.log10(c))/Math.log10(80000)*(B-T);
+  let g='';
+  // zone bands
+  g+=`<rect x="${L}" y="${B+12}" width="${R-L}" height="${Z-B+10}" fill="var(--stop)" opacity=".06" rx="6"/><text class="zl" x="${L+8}" y="${Z+26}" fill="var(--stop)">No commits in 90 days</text>`;
+  g+=`<rect x="${xs(5000)}" y="${T-14}" width="${R-xs(5000)}" height="${B-T+14}" fill="var(--vio)" opacity=".05" rx="6"/><text class="zl" x="${R-8}" y="${B-8}" text-anchor="end" fill="var(--vio)">5,000+ stars a month</text>`;
+  g+=`<line x1="${L}" x2="${R}" y1="${ys(40)}" y2="${ys(40)}" stroke="var(--warn)" stroke-dasharray="4 4" opacity=".7"/><text class="zl" x="${L+8}" y="${ys(40)-6}" fill="var(--warn)">40 commits a quarter</text>`;
+  [10,100,1000,10000].forEach(v=>{g+=`<line x1="${xs(v)}" x2="${xs(v)}" y1="${T}" y2="${B}" stroke="var(--line)"/><text class="ax" x="${xs(v)}" y="${Z+46}" text-anchor="middle">${fmt(v)}</text>`});
+  [1,10,100,1000,10000].forEach(v=>{g+=`<line x1="${L}" x2="${R}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)" opacity=".6"/><text class="ax" x="${L-8}" y="${ys(v)+4}" text-anchor="end">${fmt(v)}</text>`});
+  g+=`<text class="ax" x="${L-8}" y="${Z+4}" text-anchor="end">0</text><text class="at" x="${(L+R)/2}" y="${Z+64}" text-anchor="middle">Stars per month since it was created →</text><text class="at" transform="translate(16 ${(T+B)/2}) rotate(-90)" text-anchor="middle">Commits in the last 90 days →</text>`;
+  const pts=TT.map(x=>({x,cx:xs(x.spm),cy:ys(x.c90)+(x.c90<=0?((x.r.length*7)%18)-9:0),r:Math.max(3.5,Math.min(13,Math.sqrt(x.ct)/3.2))})).sort((a,b)=>b.r-a.r);
+  pts.forEach(p=>{const on=ttSel==='all'||p.x.v===ttSel;const c=TTC[p.x.v]||'var(--mute)';
+    g+=`<g class="td${on?'':' dim'}${ttPick===p.x.r?' sel':''}" data-tt="${esc(p.x.r)}" tabindex="${on?0:-1}" role="button" aria-label="${esc(p.x.n||p.x.r)}"><circle cx="${p.cx.toFixed(1)}" cy="${p.cy.toFixed(1)}" r="${p.r.toFixed(1)}" fill="${c}" fill-opacity="${p.x.v==='between'?.35:.8}"/><title>${esc(p.x.n||p.x.r)}: ${fmt(p.x.st)} stars, ${fmt(p.x.c90)} commits in 90 days</title></g>`});
+  // labels: biggest stars in the selected outcome, greedy no-overlap
+  const boxes=[];const lab=pts.filter(p=>ttSel==='all'?p.x.v!=='between':p.x.v===ttSel).sort((a,b)=>b.x.st-a.x.st);
+  let n=0;for(const p of lab){if(n>=14)break;const t=p.x.n||p.x.r.split('/')[1];const w=t.length*7.4+4;let bx=p.cx+p.r+7,anchor='start';if(bx+w>R){bx=p.cx-p.r-7-w;anchor='end'}
+    const bb=[bx,p.cy-8,bx+w,p.cy+6];if(boxes.some(o=>!(bb[2]<o[0]||bb[0]>o[2]||bb[3]<o[1]||bb[1]>o[3])))continue;boxes.push(bb);n++;
+    g+=`<text class="nm" x="${(anchor==='start'?p.cx+p.r+7:p.cx-p.r-7).toFixed(1)}" y="${(p.cy+4).toFixed(1)}" text-anchor="${anchor}">${esc(t)}</text>`}
+  s.innerHTML=g}
+function ttRender(){const cnt=k=>TT.filter(x=>x.v===k).length;
+  $('#ttTiles').innerHTML=TTV.map(([k,t,c,rule])=>`<button class="ttt" style="--c:${c}" data-tv="${k}" aria-pressed="${ttSel===k}"><span class="n">${cnt(k)}</span><b>${t}</b><span>${rule}</span></button>`).join('');
+  $('#ttKey').innerHTML=TTV.map(([k,t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')+`<span><i style="background:var(--mute);opacity:.4"></i>In between (${cnt('between')})</span><span class="chiphint">Dot size is contributors. Click a dot or a tile.</span>`;
+  const v=TTV.find(x=>x[0]===ttSel);const rows=TT.filter(x=>x.v===ttSel).sort((a,b)=>(b.why?1:0)-(a.why?1:0)||b.st-a.st);
+  $('#ttCaseT').textContent=`${v[1]}: ${rows.length} repos`;$('#ttCheck').textContent=v[4];
+  const wc={};rows.forEach(x=>{const k=x.why?x.why.k:'Not traced yet';wc[k]=(wc[k]||0)+1});
+  $('#ttWhy').innerHTML=Object.entries(wc).sort((a,b)=>(a[0]==='Not traced yet')-(b[0]==='Not traced yet')||b[1]-a[1]).map(([k,n])=>`<span class="${k==='Not traced yet'?'nt':''}"><b>${n}</b> ${esc(k)}</span>`).join('');
+  let shown=ttAll?rows:rows.slice(0,6);if(ttPick&&!shown.some(x=>x.r===ttPick)){const pk=rows.find(x=>x.r===ttPick);if(pk)shown=[pk,...shown.slice(0,5)]}
+  $('#ttCases').innerHTML=shown.map(ttCard).join('');
+  const mb=$('#ttMore');mb.hidden=rows.length<=6;mb.textContent=ttAll?'Show fewer':`Show all ${rows.length}`;
+  ttDraw()}
+$('#traction').addEventListener('click',e=>{const t=e.target.closest('[data-tv]'),d=e.target.closest('[data-tt]');
+  if(t){ttSel=t.dataset.tv;ttPick=null;ttAll=false}else if(d){const x=TT.find(x=>x.r===d.dataset.tt);if(x.v==='between')return;ttSel=x.v;ttPick=x.r}else if(e.target.id==='ttMore'){ttAll=!ttAll}else return;
+  ttRender();if(d){const el=document.getElementById('tt-'+slug(ttPick));el&&el.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}});
+$('#ttSvg').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-tt]')){e.preventDefault();e.target.closest('[data-tt]').dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+ttRender();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-phmore]');if(!b)return;const t=document.getElementById(b.dataset.phmore);t.classList.toggle('all');b.textContent=t.classList.contains('all')?'Show fewer':(b.dataset.phmore==='models'?'Show all':'Show every logo')});
+setTimeout(()=>{const pos={gHist:1,ttSvg:.8,mapSvg:.55,tlSvg:1,docGrid:0};
+  Object.entries(pos).forEach(([id,f])=>{const sv=document.getElementById(id),sc=sv&&sv.closest('.scroll');if(!sc||sc.scrollWidth<=sc.clientWidth+4)return;sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)*f;
+    if(!sc.nextElementSibling||!sc.nextElementSibling.classList.contains('swipe')){const h=document.createElement('p');h.className='swipe';h.textContent='Drag the chart sideways to see the rest.';sc.after(h)}})},400);
+
+// ---------- what open source is: the 222 on this page, kind x audience ----------
+(function(){const K2=__KIND222__;
+const KORD=['AI agent or harness','Agent multiplexer or orchestrator','Developer tool','Agent skills and prompts','Library or framework','AI model or inference','Web app or self-hosted service','Infrastructure and primitives','Desktop app','Mobile app','Game or creative tool','Data or content'];
+const AUD=['Developers','Teams and enterprise','Consumers'];
+const seen=new Set(),R=[];
+[...P2F,...PROJ].forEach(x=>{const k=x.r.toLowerCase();if(seen.has(k)||!K2[k])return;seen.add(k);R.push({...x,...K2[k]})});
+let knew=false;
+const isNew=x=>x.cr.slice(0,4)>='2025';
+function draw(){const kinds=KORD.filter(k=>R.some(x=>x.k===k));const nNew=R.filter(isNew).length;
+  $('#kindTabs').innerHTML=[[false,`All ${R.length}`],[true,`Started 2025 or later (${nNew})`]].map(([v,t])=>`<button class="pill" data-kn="${v}" aria-pressed="${knew===v}">${t}</button>`).join('');
+  let h=`<div class="kmx"><div class="kh"></div>${AUD.map(a=>`<div class="kh">${a}<em>${R.filter(x=>x.a===a&&(!knew||isNew(x))).length}</em></div>`).join('')}`;
+  kinds.forEach(k=>{const row=R.filter(x=>x.k===k);const rn=row.filter(x=>!knew||isNew(x)).length;
+    h+=`<div class="kk"><b>${esc(k)}</b><em>${rn}${knew?` of ${row.length}`:''}</em></div>`;
+    AUD.forEach(a=>{const cell=row.filter(x=>x.a===a).sort((p,q)=>q.st-p.st);
+      h+=`<div class="kc" data-aud="${a}">${cell.map(x=>{const o=x.r.split('/')[0].toLowerCase(),on=!knew||isNew(x),inP=PROJ.some(p=>p.r.toLowerCase()===x.r.toLowerCase());
+        const im=LOGO['oss-'+o]?`<img src="${LOGO['oss-'+o]}" alt="" width="26" height="26" loading="lazy">`:`<span class="mono sm">${esc((x.n||x.r.split('/')[1])[0].toUpperCase())}</span>`;
+        return `<a class="kl${on?'':' off'}" href="https://github.com/${esc(x.r)}" target="_blank" rel="noopener"${inP?` data-proj="${esc(x.r)}"`:''} title="${esc((x.n||x.r)+' · '+fmt(x.st)+' stars · since '+x.cr.slice(0,4)+(x.replaces||x.paid?'':''))}">${im}</a>`}).join('')}</div>`})});
+  $('#kindMx').innerHTML=h+'</div>';
+  const pc={};R.filter(x=>!knew||isNew(x)).forEach(x=>pc[x.p]=(pc[x.p]||0)+1);
+  $('#kindPlat').innerHTML='<span class="chiphint">Runs on</span>'+Object.entries(pc).sort((a,b)=>b[1]-a[1]).map(([p,n])=>`<span class="kp"><b>${n}</b> ${esc(p)}</span>`).join('');
+  const ag=R.filter(x=>x.k==='AI agent or harness'||x.k==='Agent multiplexer or orchestrator'),agN=ag.filter(isNew).length,dv=R.filter(x=>x.k==='Developer tool'),dvN=dv.filter(isNew).length,sk=R.filter(x=>x.k==='Agent skills and prompts');
+  const cons=R.filter(x=>x.a==='Consumers');
+  $('#kindNote').textContent=`${agN} of ${ag.length} agents, harnesses and multiplexers on this page started in 2025 or later, as did ${dvN} of ${dv.length} developer tools and ${sk.filter(isNew).length} of ${sk.length} skills libraries. Agent tooling for developers is where the 2026 crowding is. Consumer apps (${cons.length}) are mostly free alternatives to paid products, and older. Kinds and audiences were assigned by a model from each repo's description and checked by hand; hover a logo for its name, click to open it.`}
+$('#kindTabs').addEventListener('click',e=>{const b=e.target.closest('[data-kn]');if(!b)return;knew=b.dataset.kn==='true';draw()});
+draw()})();
+
+// ---------- ground: git and github ----------
+(function(){const G=__GIT__,PL=__PLATFORM__;
+const yrs=Object.keys(PL.years).map(Number).sort((a,b)=>a-b),vals=yrs.map(y=>PL.years[y]);
+const y26=PL.years[2026],y25=PL.years[2025],y24=PL.years[2024];
+$('#gFacts').innerHTML=[[fmtM(y26),'new public repos in 2026, to 21 Nov (measured)'],...G.facts.map(f=>[f[0],f[1]])].slice(0,4).map(([b,t])=>`<div><b>${b}</b><span>${esc(t)}</span></div>`).join('');
+function fmtM(v){return v>=1e9?(v/1e9).toFixed(1)+'B':v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?Math.round(v/1e3)+'k':String(v)}
+const KC={git:'var(--ink)',github:'var(--accent)',ai:'var(--vio)',eco:'var(--go)'};
+let gsel=G.timeline.length-5;
+function drawHist(){const s=$('#gHist'),L=56,R=880,T=118,B=320,x0=2004.6,x1=2026.6,X=v=>L+(v-x0)/(x1-x0)*(R-L),mx=Math.max(...vals),Y=v=>B-v/mx*(B-T),bw=(R-L)/(x1-x0)*.72;
+  let h=`<line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="currentColor" style="color:var(--line)"/>`;
+  [20e6,40e6,60e6,80e6].forEach(v=>{h+=`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" style="color:var(--line)" stroke-dasharray="2 4"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" class="ax">${v/1e6}M</text>`});
+  yrs.forEach((y,i)=>{const v=vals[i],cx=X(y+.5);h+=`<rect x="${cx-bw/2}" y="${Y(v)}" width="${bw}" height="${B-Y(v)}" rx="2" fill="currentColor" style="color:${y===2026?'var(--warn)':'var(--accent)'};opacity:${y===2026?1:.55}"><title>${y}: ${fmt(v)} new public repos${y===2026?' (to 21 Nov)':''}</title></rect>`;if(y%2===0||y===2026)h+=`<text x="${cx}" y="${B+16}" text-anchor="middle" class="ax">${y===2026?'2026':"'"+String(y).slice(2)}</text>`});
+  h+=`<text x="${X(2026.5)}" y="${Y(y26)-8}" text-anchor="end" class="lab">${fmtM(y26)}</text><text x="${X(2025.5)-bw/2-4}" y="${Y(y25)+12}" text-anchor="end" class="ax">${fmtM(y25)}</text>`;
+  
+  const lanes={};G.timeline.forEach((e,i)=>{const cx=X(e.y+(e.m-.5)/12);let lane=0;while((lanes[lane]||-99)>cx-30)lane++;lanes[lane]=cx;const cy=24+lane*22;
+    h+=`<g class="gpin" data-g="${i}" tabindex="0" role="button" aria-label="${esc(e.y+': '+e.t)}"><line x1="${cx}" x2="${cx}" y1="${cy}" y2="${B}" stroke="currentColor" style="color:${KC[e.k]};opacity:${i===gsel?.9:.18}" stroke-dasharray="${i===gsel?'0':'2 3'}"/><circle cx="${cx}" cy="${cy}" r="${PH?(i===gsel?13:10):(i===gsel?8:6)}" fill="${i===gsel?'currentColor':'var(--panel)'}" stroke="currentColor" stroke-width="2" style="color:${KC[e.k]}"/></g>`});
+  s.innerHTML=h;const e=G.timeline[gsel];
+  $('#gEv').innerHTML=`<span class="k" style="color:${KC[e.k]}">${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][e.m-1]} ${e.y}</span><b>${esc(e.t)}</b><p>${esc(e.d)} <a href="${e.u}" target="_blank" rel="noopener">Source</a></p>`}
+$('#gHist').addEventListener('click',e=>{const g=e.target.closest('.gpin');if(g){gsel=+g.dataset.g;drawHist()}});
+$('#gHist').addEventListener('keydown',e=>{const g=e.target.closest('.gpin');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();gsel=+g.dataset.g;drawHist()}});
+drawHist();
+
+// platform map
+const FAM=[['Web',['JavaScript','TypeScript','HTML','CSS','PHP','Vue','Svelte','MDX'],'var(--accent)'],['Data and AI',['Python','Jupyter Notebook','R'],'var(--vio)'],['Systems',['C','C++','Rust','Go','Zig'],'var(--warn)'],['Enterprise',['Java','C#','Scala'],'var(--go)'],['Mobile',['Swift','Kotlin','Dart','Objective-C'],'var(--pink)'],['Scripting and other',['Shell','Ruby','Lua','Elixir','Haskell','Nix','Solidity'],'var(--mute)']];
+const FT=__FEATURES__;
+const FFAM=[['Collaboration',['Issues','Discussions','Issue templates','PR template','Wiki'],'var(--accent)'],['Automation',['Actions workflows','Releases','Dependabot','Renovate'],'var(--warn)'],['Governance',['CONTRIBUTING','SECURITY policy','Code of conduct','CODEOWNERS'],'var(--go)'],['Agents and tooling',['Agent rules file','Dev container'],'var(--vio)'],['Reach and money',['Topics','Pages','Sponsors (FUNDING)'],'var(--pink)']];
+const ACT=[['Automation','var(--warn)',[['Actions jobs',45e9,'jobs run by GitHub Actions']]],['Code','var(--accent)',[['Commits',34.3e9,'commits, public and private'],['Pushes',17.9e9,'pushes, more than 2024 and 2025 combined']]],['Collaboration','var(--go)',[['Public contributions',2.5e9,'contributions to public repos'],['Merged PRs',1.3e9,'pull requests merged']]]];
+const DG='https://docs.github.com/en/',OCT='https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/';
+const FDOC={'Issues':DG+'issues/tracking-your-work-with-issues/about-issues','Discussions':DG+'discussions/collaborating-with-your-community-using-discussions/about-discussions','Issue templates':DG+'communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates','PR template':DG+'communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates','Wiki':DG+'communities/documenting-your-project-with-wikis/about-wikis','Actions workflows':DG+'actions/about-github-actions/understanding-github-actions','Releases':DG+'repositories/releasing-projects-on-github/about-releases','Dependabot':DG+'code-security/dependabot/dependabot-version-updates/about-dependabot-version-updates','Renovate':'https://docs.renovatebot.com/','CONTRIBUTING':DG+'communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors','SECURITY policy':DG+'code-security/getting-started/adding-a-security-policy-to-your-repository','Code of conduct':DG+'communities/setting-up-your-project-for-healthy-contributions/adding-a-code-of-conduct-to-your-project','CODEOWNERS':DG+'repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners','Agent rules file':'https://agents.md/','Dev container':DG+'codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers','Topics':DG+'repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics','Pages':DG+'pages/getting-started-with-github-pages/what-is-github-pages','Sponsors (FUNDING)':DG+'repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository','Actions jobs':DG+'actions/about-github-actions/understanding-github-actions'};
+const SHORT={'Sponsors (FUNDING)':'Sponsors','Actions workflows':'Actions','Agent rules file':'Agent rules','SECURITY policy':'Security','Issue templates':'Issue forms','Code of conduct':'Conduct','CONTRIBUTING':'Contributing','Dev container':'Devcontainer','Jupyter Notebook':'Jupyter','Objective-C':'Obj-C','Public contributions':'Public contribs','Merged PRs':'Merged PRs'};
+const docOf=n=>FDOC[n]||(glens==='kind'?'https://github.com/topics/'+encodeURIComponent(n):glens==='act'?OCT:`https://github.com/search?q=${encodeURIComponent('language:"'+n+'"')}&type=repositories`);
+const fitL=(n,w,px)=>{const cw=px*.6;if(n.length*cw<=w-12)return n;const sh=SHORT[n];return sh&&sh.length*cw<=w-12?sh:''};
+let gview='tree',gmeas='lang_2026',glens='kind',gzoom=null,gpick=null;
+const KD=__KINDS__;const KG=KD.kinds.flatMap(f=>f.topics.filter(t=>t.y2025>=200).map(t=>t.y2026/t.y2025)).sort((a,b)=>a-b),KMED=KG[Math.floor(KG.length/2)];const gx=g=>g>=20?Math.round(g)+'×':g.toFixed(1)+'×';const KCOL=['var(--accent)','var(--vio)','var(--pink)','var(--warn)','var(--go)','var(--stop)','#1A9A9A','#8A7357','#5A72D8','#6E9A2E','#C0862A'];
+function famData(){
+  if(glens==='kind')return KD.kinds.map((f,i)=>({n:f.kind,c:KCOL[i%KCOL.length],kids:f.topics.filter(t=>t.y2026).map(t=>{const g=t.y2025?t.y2026/t.y2025:9;return {n:t.t,v:t.y2026,g,sh:Math.max(0,Math.min(1,Math.log2(g/KMED)/2.5+.4)),lab:fmtM(t.y2026)+' · '+gx(g),tip:`topic:${t.t}: ${fmt(t.y2026)} new public repos 1 Jan to 21 Nov 2026, against ${fmt(t.y2025)} in the same weeks of 2025 (${gx(g)}). All time: ${fmt(t.all)}.`}}).sort((a,b)=>b.v-a.v)})).map(f=>({...f,v:f.kids.reduce((a,k)=>a+k.v,0)})).sort((a,b)=>b.v-a.v);
+  if(glens==='act')return ACT.map(([n,c,ks])=>({n,c,kids:ks.map(([k,v,d])=>({n:k,v,sh:.7,lab:fmtM(v),tip:`${k}: ${fmtM(v)} ${d}, Oct 2025 to Sep 2026 (Octoverse 2026).`}))})).map(f=>({...f,v:f.kids.reduce((a,k)=>a+k.v,0)})).sort((a,b)=>b.v-a.v);
+  if(glens==='feat'){const N=FT.n,cnt=k=>FT.rows.filter(r=>r.f[k]).length;
+    return FFAM.map(([n,ks,c])=>({n,c,kids:ks.map(k=>{const v=cnt(k);return {n:k,v,sh:v/N,lab:Math.round(v/N*100)+'%',tip:`${k}: used by ${v} of ${N} measured projects (${Math.round(v/N*100)}%).`}}).filter(k=>k.v).sort((a,b)=>b.v-a.v)})).map(f=>({...f,v:f.kids.reduce((a,k)=>a+k.v,0)})).sort((a,b)=>b.v-a.v)}
+  return FAM.map(([n,ls,c])=>({n,c,kids:ls.filter(l=>PL[gmeas][l]).map(l=>{const v=PL[gmeas][l],fr=PL.lang_2026[l]/PL.lang_all[l];return {n:l,v,sh:Math.min(1,fr*2.4),lab:fmtM(v),tip:`${l}: ${fmt(v)} repos. ${Math.round(fr*100)}% of all ${l} repos ever were created in 2026.`}}).sort((a,b)=>b.v-a.v)})).map(f=>({...f,v:f.kids.reduce((a,k)=>a+k.v,0)})).sort((a,b)=>b.v-a.v)}
+function squarify(items,x,y,w,h){const out=[];const tot=items.reduce((a,i)=>a+i.v,0);let rest=items.slice(),X=x,Y=y,W=w,H=h,T=tot;
+  while(rest.length){const short=Math.min(W,H),area=W*H;let row=[],best=Infinity;
+    for(const it of rest){const r=[...row,it],s=r.reduce((a,i)=>a+i.v,0)/T*area,worst=Math.max(...r.map(i=>{const a=i.v/T*area;return Math.max(short*short*a/(s*s),s*s/(short*short*a))}));if(worst>best)break;best=worst;row=r}
+    const rs=row.reduce((a,i)=>a+i.v,0),frac=rs/T;
+    if(W>=H){const rw=W*frac;let yy=Y;row.forEach(i=>{const hh=H*i.v/rs;out.push({...i,x:X,y:yy,w:rw,h:hh});yy+=hh});X+=rw;W-=rw}
+    else{const rh=H*frac;let xx=X;row.forEach(i=>{const ww=W*i.v/rs;out.push({...i,x:xx,y:Y,w:ww,h:rh});xx+=ww});Y+=rh;H-=rh}
+    rest=rest.slice(row.length);T-=rs}
+  return out}
+const LENS=[['kind','What it is'],['lang','Written in'],['act','What runs on it'],['feat','Features projects use']];
+function drawMap(){const F=famData(),tot=F.reduce((a,f)=>a+f.v,0),op=k=>(.25+k.sh*.75).toFixed(2);
+  $('#gMapT').textContent=glens==='kind'?'What 2026’s new public repos are, by the topics owners tag them with':glens==='act'?'What GitHub does in a year':glens==='feat'?`Which GitHub features the ${FT.n} projects on this page use`:gmeas==='lang_2026'?'What 2026’s new public repos are written in':'What every public repo is written in';
+  $('#gMapTabs').innerHTML=`<div class="ftabs">${LENS.map(([k,t])=>`<button class="pill" data-gl="${k}" aria-pressed="${glens===k}">${t}</button>`).join('')}</div><div class="ftabs">${[['tree','Treemap'],['sun','Sunburst']].map(([k,t])=>`<button class="pill" data-gv="${k}" aria-pressed="${gview===k}">${t}</button>`).join('')}${glens==='lang'?'<span class="chiphint"></span>'+[['lang_2026','New in 2026'],['lang_all','All time']].map(([k,t])=>`<button class="pill" data-gm="${k}" aria-pressed="${gmeas===k}">${t}</button>`).join(''):''}</div>`;
+  let h;
+  if(gview==='tree'){const W=PH?420:900,H=PH?600:420;const fam=squarify(gzoom?F.filter(f=>f.n===gzoom):F,0,0,W,H);h=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Treemap"${gzoom?' class="z"':''}>`;
+    fam.forEach(f=>{const kids=squarify(f.kids,f.x+2,f.y+18,f.w-4,f.h-20);h+=`<rect x="${f.x+1}" y="${f.y+1}" width="${f.w-2}" height="${f.h-2}" rx="6" fill="none" stroke="currentColor" style="color:${f.c}" stroke-width="1.5"/>${(()=>{const t=f.n+(glens==='lang'?' '+Math.round(f.v/tot*100)+'%':'');const ft=t.length*6.4<=f.w-14?t:(f.n.split(' ')[0].length*6.4<=f.w-14?f.n.split(' ')[0]:'');return ft?`<text x="${f.x+8}" y="${f.y+13}" class="fam" style="fill:${f.c}">${esc(ft)}</text>`:''})()}`;
+      kids.forEach(k=>{const nm=k.h>=20?fitL(k.n,k.w,PH?15:12):'',two=nm&&k.h>=36&&k.lab.length*6.6<=k.w-12;h+=`<g class="gtile${gpick===k.n?' on':''}" tabindex="0" role="button" data-href="${docOf(k.n)}" data-fam="${esc(f.n)}" data-tip="${esc(k.n+'|'+k.lab+'|'+k.tip)}" aria-label="${esc(k.tip)}"><rect x="${k.x+1}" y="${k.y+1}" width="${Math.max(0,k.w-2)}" height="${Math.max(0,k.h-2)}" rx="4" fill="currentColor" style="color:${f.c};opacity:${op(k)}"/>${nm?`<text x="${k.x+7}" y="${k.y+(two?18:Math.min(18,k.h/2+4))}" class="tl">${esc(nm)}</text>`:''}${two?`<text x="${k.x+7}" y="${k.y+33}" class="tv">${k.lab}</text>`:''}</g>`})});
+    h+='</svg>'}
+  else{const W=900,H=440,cx=W/2,cy=H/2,r0=70,r1=135,r2=205;h=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sunburst">`;
+    const arc=(a0,a1,ri,ro)=>{const p=(a,r)=>[cx+r*Math.sin(a),cy-r*Math.cos(a)],[x0,y0]=p(a0,ro),[x1,y1]=p(a1,ro),[x2,y2]=p(a1,ri),[x3,y3]=p(a0,ri),lg=a1-a0>Math.PI?1:0;return `M${x0},${y0}A${ro},${ro} 0 ${lg} 1 ${x1},${y1}L${x2},${y2}A${ri},${ri} 0 ${lg} 0 ${x3},${y3}Z`};
+    let a=0;F.forEach(f=>{const fa=f.v/tot*Math.PI*2,mid=a+fa/2;h+=`<path d="${arc(a,a+fa,r0,r1)}" fill="currentColor" style="color:${f.c};opacity:.85" stroke="var(--panel)" stroke-width="2"><title>${esc(f.n)}</title></path>`;
+      if(fa>.32&&glens!=='act')h+=`<text x="${cx+(r0+r1)/2*Math.sin(mid)}" y="${cy-(r0+r1)/2*Math.cos(mid)+4}" text-anchor="middle" class="sl">${glens==='feat'?esc(f.n.split(' ')[0]):Math.round(f.v/tot*100)+'%'}</text>`;
+      let b=a;f.kids.forEach(k=>{const ka=k.v/tot*Math.PI*2,m=b+ka/2;h+=`<g class="gtile${gpick===k.n?' on':''}" tabindex="0" role="button" data-href="${docOf(k.n)}" data-fam="${esc(f.n)}" data-tip="${esc(k.n+'|'+k.lab+'|'+k.tip)}" aria-label="${esc(k.tip)}"><path d="${arc(b,b+ka,r1+2,r2)}" fill="currentColor" style="color:${f.c};opacity:${op(k)}" stroke="var(--panel)" stroke-width="1.5"/></g>`;
+        if(ka>.1){const lx=cx+(r2+10)*Math.sin(m),ly=cy-(r2+10)*Math.cos(m);h+=`<text x="${lx}" y="${ly+4}" text-anchor="${Math.sin(m)>0?'start':'end'}" class="tl2">${esc(k.n)} ${k.lab}</text>`}
+        b+=ka});a+=fa});
+    const ctr=glens==='kind'?[fmtM(tot),'topic tags, 2026']:glens==='act'?['1 year','Oct 2025 to Sep 2026']:glens==='feat'?[FT.n,'projects measured']:[fmtM(tot),'repos with a language'];
+    h+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" class="lab">${ctr[0]}</text><text x="${cx}" y="${cy+14}" text-anchor="middle" class="ax">${ctr[1]}</text></svg>`}
+  const pk=gpick&&F.flatMap(f=>f.kids.map(k=>({...k,fam:f.n,c:f.c}))).find(k=>k.n===gpick);
+  const dest=FDOC[gpick]?'Read the GitHub docs':glens==='kind'?'Open the GitHub topic':glens==='act'?'Open the Octoverse report':'Search GitHub';
+  $('#gMap').innerHTML=`<div class="gcrumb">${gzoom?`<button class="pill" data-gz="1">← All groups</button><b>${esc(gzoom)}</b><span>Click a tile for its details.</span>`:gview==='tree'?'<span>Click a group to zoom in, then a tile for its details. Hover anything for its numbers.</span>':'<span>Hover a segment for its numbers; click it for details.</span>'}</div>`+h+(pk?`<div class="gpick" style="--c:${pk.c}"><div><small>${esc(pk.fam)}</small><b>${esc(pk.n)}</b><em>${esc(pk.lab)}</em></div><p>${esc(pk.tip)}</p><a class="pill" href="${docOf(pk.n)}" target="_blank" rel="noopener">${dest} ↗</a><button class="pnav" data-gp="" aria-label="Close details">×</button></div>`:'')+'<div class="gtip" id="gTip" hidden></div>';
+  $('#gMapList').innerHTML=F.map(f=>`<div class="gll"><b style="color:${f.c}">${esc(f.n)}</b>${f.kids.map(k=>`<a href="${docOf(k.n)}" target="_blank" rel="noopener"><span>${esc(k.n)}</span><em>${k.lab}</em></a>`).join('')}${f.kids.length>3?`<button class="gmore" data-more>All ${f.kids.length}</button>`:''}</div>`).join('');
+  const key={kind:['Size: new public repos in 2026 carrying that topic','Darker: grew faster than the median tag; label shows growth since 2025'],lang:[gmeas==='lang_2026'?'Size: repos created in 2026':'Size: all public repos','Darker: more of that language’s repos are new this year'],act:['Size: how many times it happened, Oct 2025 to Sep 2026',''],feat:['Size: how many projects use it','Darker: a larger share of projects use it']}[glens];
+  $('#gMapKey').innerHTML=`<span>${key[0]}</span>${key[1]?`<span class="gk"><i style="opacity:.3"></i><i style="opacity:.6"></i><i style="opacity:1"></i> ${key[1]}</span>`:''}`;
+  if(glens==='kind'){const all=KD.kinds.flatMap(f=>f.topics.filter(t=>t.y2025>=200).map(t=>({...t,g:t.y2026/t.y2025})));const up=all.slice().sort((a,b)=>b.g-a.g).slice(0,5),dn=all.slice().sort((a,b)=>a.g-b.g).slice(0,4);
+    $('#gMapNote').textContent=`Fastest-growing tags since 2025: ${up.map(t=>`${t.t} ${gx(t.g)}`).join(', ')}. Slowest: ${dn.map(t=>`${t.t} ${gx(t.g)}`).join(', ')}. Agents build tools, desktop apps and self-hosted services, not libraries. Tagging itself rose too: the median tag grew ${gx(KMED)}, against about 1.5× for new public repos overall, so compare tags with each other, not with zero. Topics are tags owners add themselves, so most repos have none and one repo can carry several: read these as relative sizes, not a census. Counted with GitHub search, 1 Jan to 21 Nov of each year, on 22 Nov 2026; each tile opens its GitHub topic page.`}
+  else if(glens==='lang'){const ts=PL.lang_2026.TypeScript/PL.lang_all.TypeScript,py=PL.lang_2026.Python/PL.lang_all.Python,rb=PL.lang_2026.Ruby/PL.lang_all.Ruby;
+    $('#gMapNote').textContent=`${Math.round(ts*100)}% of all public TypeScript repos and ${Math.round(py*100)}% of Python ones were created this year; Ruby's figure is ${Math.round(rb*100)}%. The agent era writes TypeScript, Python and HTML. Counts are public repos by primary language from GitHub search, 21 Nov 2026; repos with no detected language are left out.`}
+  else if(glens==='act'){$('#gMapNote').textContent=`Automation is the bulk of GitHub's work: 45B Actions jobs against 1.3B merged PRs, about 35 machine runs per merged change. Public PRs opened this year to 21 Nov: ${fmtM(PL.prs_2026)}, up from ${fmtM(PL.prs_2025)} over the same weeks of 2025; public issues ${fmtM(PL.issues_2026)}, from ${fmtM(PL.issues_2025)} (measured by GitHub search). Volumes are GitHub's Octoverse 2026, which counts public and private activity.`}
+  else{const N=FT.n,p=k=>Math.round(FT.rows.filter(r=>r.f[k]).length/N*100);
+    $('#gMapNote').textContent=`The core is near-universal: Actions ${p('Actions workflows')}%, Issues ${p('Issues')}%, Releases ${p('Releases')}%. Agent rules files (AGENTS.md, CLAUDE.md and the like) already reach ${p('Agent rules file')}%, ahead of Discussions (${p('Discussions')}%) and security policies (${p('SECURITY policy')}%). Named ownership and money stay rare: CODEOWNERS ${p('CODEOWNERS')}%, Sponsors ${p('Sponsors (FUNDING)')}%. Worktrees can't appear: they are a local Git feature GitHub never sees, though the agent tools on this page run on them. Measured 22 Nov 2026 across ${N} repos: this page's projects plus the paid-to-free alternatives.`}}
+$('#gMapList').addEventListener('click',e=>{const b=e.target.closest('[data-more]');if(b){const g=b.parentElement;g.classList.toggle('open');b.textContent=g.classList.contains('open')?'Fewer':'All '+g.querySelectorAll('a').length}});
+$('#gMapTabs').addEventListener('click',e=>{const l=e.target.closest('[data-gl]'),v=e.target.closest('[data-gv]'),m=e.target.closest('[data-gm]');if(l){glens=l.dataset.gl;gzoom=null;gpick=null}else if(v){gview=v.dataset.gv;gzoom=null;gpick=null}else if(m){gmeas=m.dataset.gm;gzoom=null;gpick=null}else return;drawMap()});
+drawMap();
+function gTipAt(t,cx,cy){const tip=$('#gTip');if(!tip)return;const [n,l,d]=t.dataset.tip.split('|');tip.innerHTML=`<b>${esc(n)}</b><em>${esc(l)}</em><span>${esc(d)}</span><small>${gview==='tree'&&!gzoom?'Click to zoom into '+esc(t.dataset.fam):'Click for details'}</small>`;tip.hidden=false;
+  const r=$('#gMap').getBoundingClientRect(),w=tip.offsetWidth,hh=tip.offsetHeight;let x=cx-r.left+14,y=cy-r.top+16;if(x+w>r.width)x=cx-r.left-w-14;if(y+hh>r.height)y=cy-r.top-hh-12;tip.style.left=Math.max(0,x)+'px';tip.style.top=Math.max(0,y)+'px'}
+$('#gMap').addEventListener('pointermove',e=>{const t=e.target.closest('.gtile');if(t)gTipAt(t,e.clientX,e.clientY);else{const tip=$('#gTip');if(tip)tip.hidden=true}});
+$('#gMap').addEventListener('pointerleave',()=>{const tip=$('#gTip');if(tip)tip.hidden=true});
+$('#gMap').addEventListener('focusin',e=>{const t=e.target.closest('.gtile');if(t){const b=t.getBoundingClientRect();gTipAt(t,b.left+b.width/2,b.top+b.height/2)}});
+function gAct(t){if(gview==='tree'&&!gzoom){gzoom=t.dataset.fam;gpick=null}else{const n=t.dataset.tip.split('|')[0];gpick=gpick===n?null:n}drawMap()}
+$('#gMap').addEventListener('click',e=>{if(e.target.closest('[data-gz]')){gzoom=null;gpick=null;drawMap();return}if(e.target.closest('[data-gp]')){gpick=null;drawMap();return}const t=e.target.closest('.gtile');if(t){e.preventDefault();gAct(t)}});
+$('#gMap').addEventListener('keydown',e=>{const t=e.target.closest('.gtile');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();gAct(t)}});
+$('#gForge').innerHTML=G.forges.map(([k,n,v])=>`<div class="fg"><span class="fl"><img src="${LOGO['eco-'+k]}" alt="" width="22" height="22">${esc(n)}</span><span class="fb"><i style="width:${v}%"></i></span><b>${v}%</b></div>`).join('');
+$('#gOthers').innerHTML=G.others.map(([k,n,d,u])=>`<a href="${u}" target="_blank" rel="noopener"><img src="${LOGO['eco-'+k]}" alt="" width="26" height="26"><span><b>${esc(n)}</b>${esc(d)}</span></a>`).join('');
+const LIVE=[['trendshift','Trendshift','https://trendshift.io','Daily, weekly and monthly trending ranks, with the badges projects wear'],['ossinsight','OSS Insight','https://ossinsight.io','Every public GitHub event, queryable; per-repo and per-person analytics'],['starhistory','Star History','https://www.star-history.com','Star curves for any repo, side by side'],['github','GitHub Trending','https://github.com/trending','GitHub’s own daily list'],['openalt','OpenAlternative','https://openalternative.co','Open-source alternatives to paid apps, ranked by stars'],['ecosystems','Ecosyste.ms','https://ecosyste.ms','Packages, dependents and funding across registries'],['scorecard','OpenSSF Scorecard','https://scorecard.dev','Automated security checks for any repo'],['deepwiki','DeepWiki','https://deepwiki.com','An AI-written guide to any public repo']];
+$('#gLive').innerHTML=LIVE.map(([k,n,u,d])=>`<a href="${u}" target="_blank" rel="noopener"><img src="${LOGO['tool-'+k]}" alt="" width="28" height="28"><span><b>${n}</b>${d}</span></a>`).join('');
+const RS={Shipped:'y','Rolling out':'y',Underway:'u',Announced:'w',Planned:'w'};
+$('#gRoad').innerHTML=G.roadmap.map(([t,st,d,u])=>`<a class="rd" href="${u}" target="_blank" rel="noopener"><span class="vchip ${RS[st]||'w'}">${st}</span><span><b>${esc(t)}</b><em>${esc(d)}</em></span></a>`).join('');
+})();
+
+// ---------- ledger ----------
+const LG=[
+ ['The owner stays','Beads: 937 commits in 90 days, about half agent-written','llm-council: "99% vibe coded", 26.8k stars, nothing since day one'],
+ ['The work is shared','opencode: no one over 14% of commits, 5,530 commits a quarter','Aider: one person 97%, zero commits in 90 days'],
+ ['It ships on a rhythm','Codex: 1,313 releases; ruflo: 1,752','Gas Town: 14 releases, 360 commits fell to 13'],
+ ['Tests gate the agents','workers-oauth-provider, Beads, OpenClaw: tests at the root','VibeTunnel: no root tests, quiet since its creator moved on'],
+ ['It says no at scale','opencode rejected 16k PRs; Ghostty vouches people in','Footer PRs merged 94% of the time, mostly by their own authors'],
+ ['A human is accountable','llama.cpp: agents may not open PRs without a person','Disclosure tags alone: the kernel dropped Assisted-by at 10% use']];
+$('#ledger').innerHTML='<div class="lrow h"><span>Signal</span><span>Wheat</span><span>Chaff</span></div>'+LG.map(([s,w,c])=>`<div class="lrow"><b>${esc(s)}</b><span class="w" data-l="Wheat">${esc(w)}</span><span class="c" data-l="Chaff">${esc(c)}</span></div>`).join('');
+})();
+</script>

@@ -1,0 +1,1112 @@
+{
+"openclaw/openclaw": {
+"k": "AI agent or harness",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"nousresearch/hermes-agent": {
+"k": "AI agent or harness",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"anomalyco/opencode": {
+"k": "AI agent or harness",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"n8n-io/n8n": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"firecrawl/firecrawl": {
+"k": "Infrastructure and primitives",
+"a": "Developers",
+"p": "Linux/server"
+},
+"significant-gravitas/autogpt": {
+"k": "AI agent or harness",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"ollama/ollama": {
+"k": "AI model or inference",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"automatic1111/stable-diffusion-webui": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"langgenius/dify": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"open-webui/open-webui": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"langflow-ai/langflow": {
+"k": "Web app or self-hosted service",
+"a": "Developers",
+"p": "Web"
+},
+"comfy-org/comfyui": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"openai/codex": {
+"k": "AI agent or harness",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"excalidraw/excalidraw": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"ggml-org/llama.cpp": {
+"k": "AI model or inference",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"stablyai/orca": {
+"k": "Agent multiplexer or orchestrator",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"rustdesk/rustdesk": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"earendil-works/pi": {
+"k": "AI agent or harness",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"browser-use/browser-use": {
+"k": "Library or framework",
+"a": "Developers",
+"p": "Not applicable"
+},
+"godotengine/godot": {
+"k": "Game or creative tool",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"immich-app/immich": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"debpalash/voicestudio": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"paperclipai/paperclip": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"supabase/supabase": {
+"k": "Infrastructure and primitives",
+"a": "Developers",
+"p": "Linux/server"
+},
+"fatedier/frp": {
+"k": "Infrastructure and primitives",
+"a": "Developers",
+"p": "Linux/server"
+},
+"localsend/localsend": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"vllm-project/vllm": {
+"k": "AI model or inference",
+"a": "Developers",
+"p": "Linux/server"
+},
+"stirling-tools/stirling-pdf": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"zed-industries/zed": {
+"k": "Developer tool",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"louislam/uptime-kuma": {
+"k": "Web app or self-hosted service",
+"a": "Developers",
+"p": "Web"
+},
+"openhands/openhands": {
+"k": "AI agent or harness",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"home-assistant/core": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Linux/server"
+},
+"syncthing/syncthing": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"lobehub/lobehub": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"netdata/netdata": {
+"k": "Infrastructure and primitives",
+"a": "Teams and enterprise",
+"p": "Linux/server"
+},
+"hoppscotch/hoppscotch": {
+"k": "Developer tool",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"obsproject/obs-studio": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"appflowy-io/appflowy": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"grafana/grafana": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"toeverything/affine": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"apache/superset": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"eugeny/tabby": {
+"k": "Developer tool",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"strapi/strapi": {
+"k": "Infrastructure and primitives",
+"a": "Developers",
+"p": "Linux/server"
+},
+"cline/cline": {
+"k": "AI agent or harness",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"dani-garcia/vaultwarden": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Linux/server"
+},
+"mintplex-labs/anything-llm": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"coollabsio/coolify": {
+"k": "Web app or self-hosted service",
+"a": "Developers",
+"p": "Linux/server"
+},
+"nocodb/nocodb": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"usememos/memos": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"marktext/marktext": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"jgraph/drawio-desktop": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"makeplane/plane": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"penpot/penpot": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"pi-hole/pi-hole": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Linux/server"
+},
+"pocketbase/pocketbase": {
+"k": "Infrastructure and primitives",
+"a": "Developers",
+"p": "Linux/server"
+},
+"twentyhq/twenty": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"meilisearch/meilisearch": {
+"k": "Infrastructure and primitives",
+"a": "Developers",
+"p": "Linux/server"
+},
+"jellyfin/jellyfin": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Linux/server"
+},
+"go-gitea/gitea": {
+"k": "Web app or self-hosted service",
+"a": "Developers",
+"p": "Linux/server"
+},
+"foundationagents/openmanus": {
+"k": "AI agent or harness",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"appwrite/appwrite": {
+"k": "Infrastructure and primitives",
+"a": "Developers",
+"p": "Linux/server"
+},
+"laurent22/joplin": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"aaif-goose/goose": {
+"k": "AI agent or harness",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"odoo/odoo": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"tryghost/ghost": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"flowiseai/flowise": {
+"k": "Web app or self-hosted service",
+"a": "Developers",
+"p": "Web"
+},
+"maybe-finance/maybe": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"dbeaver/dbeaver": {
+"k": "Developer tool",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"tldraw/tldraw": {
+"k": "Library or framework",
+"a": "Developers",
+"p": "Not applicable"
+},
+"clickhouse/clickhouse": {
+"k": "Infrastructure and primitives",
+"a": "Teams and enterprise",
+"p": "Linux/server"
+},
+"mastodon/mastodon": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"metabase/metabase": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"calcom/cal.diy": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"aider-ai/aider": {
+"k": "AI agent or harness",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"usebruno/bruno": {
+"k": "Developer tool",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"paperless-ngx/paperless-ngx": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"discourse/discourse": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"librechat-ai/librechat": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"siyuan-note/siyuan": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"milvus-io/milvus": {
+"k": "Infrastructure and primitives",
+"a": "Developers",
+"p": "Linux/server"
+},
+"rocketchat/rocket.chat": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"coqui-ai/tts": {
+"k": "AI model or inference",
+"a": "Developers",
+"p": "Not applicable"
+},
+"janhq/jan": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"juanfont/headscale": {
+"k": "Infrastructure and primitives",
+"a": "Developers",
+"p": "Linux/server"
+},
+"payloadcms/payload": {
+"k": "Library or framework",
+"a": "Developers",
+"p": "Not applicable"
+},
+"logseq/logseq": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"exelban/stats": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "macOS only"
+},
+"gitroomhq/postiz-app": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"lfnovo/open-notebook": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"frappe/erpnext": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"outline/outline": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"appsmithorg/appsmith": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"tooljet/tooljet": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"posthog/posthog": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"photoprism/photoprism": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"novuhq/novu": {
+"k": "Infrastructure and primitives",
+"a": "Developers",
+"p": "Linux/server"
+},
+"chatwoot/chatwoot": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"umami-software/umami": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"kong/insomnia": {
+"k": "Developer tool",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"mattermost/mattermost": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"aquasecurity/trivy": {
+"k": "Developer tool",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"cjpais/handy": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"rssnext/folo": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"triliumnext/trilium": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"dokploy/dokploy": {
+"k": "Web app or self-hosted service",
+"a": "Developers",
+"p": "Linux/server"
+},
+"directus/directus": {
+"k": "Infrastructure and primitives",
+"a": "Developers",
+"p": "Linux/server"
+},
+"itzcrazykns/vane": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"keycloak/keycloak": {
+"k": "Infrastructure and primitives",
+"a": "Teams and enterprise",
+"p": "Linux/server"
+},
+"blakeblackshear/frigate": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Linux/server"
+},
+"langfuse/langfuse": {
+"k": "Web app or self-hosted service",
+"a": "Developers",
+"p": "Web"
+},
+"nextcloud/server": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"medusajs/medusa": {
+"k": "Library or framework",
+"a": "Developers",
+"p": "Not applicable"
+},
+"utmapp/utm": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "macOS only"
+},
+"continuedev/continue": {
+"k": "AI agent or harness",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"qdrant/qdrant": {
+"k": "Infrastructure and primitives",
+"a": "Developers",
+"p": "Linux/server"
+},
+"zackriya-solutions/meetily": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"signoz/signoz": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"dokku/dokku": {
+"k": "Infrastructure and primitives",
+"a": "Developers",
+"p": "Linux/server"
+},
+"netbirdio/netbird": {
+"k": "Infrastructure and primitives",
+"a": "Teams and enterprise",
+"p": "Cross-platform"
+},
+"karakeep-app/karakeep": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"infisical/infisical": {
+"k": "Infrastructure and primitives",
+"a": "Teams and enterprise",
+"p": "Linux/server"
+},
+"actualbudget/actual": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"ente/ente": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"rxhanson/rectangle": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "macOS only"
+},
+"jitsi/jitsi-meet": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"keepassxreboot/keepassxc": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"jordanbaird/ice": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "macOS only"
+},
+"plausible/analytics": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"budibase/budibase": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"hcengineering/platform": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"resemble-ai/chatterbox": {
+"k": "AI model or inference",
+"a": "Developers",
+"p": "Not applicable"
+},
+"typesense/typesense": {
+"k": "Infrastructure and primitives",
+"a": "Developers",
+"p": "Linux/server"
+},
+"goauthentik/authentik": {
+"k": "Infrastructure and primitives",
+"a": "Teams and enterprise",
+"p": "Linux/server"
+},
+"zulip/zulip": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"activepieces/activepieces": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"capsoftware/cap": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"firefly-iii/firefly-iii": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"dubinc/dub.link": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"navidrome/navidrome": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Linux/server"
+},
+"knadh/listmonk": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"super-productivity/super-productivity": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"saleor/saleor": {
+"k": "Infrastructure and primitives",
+"a": "Developers",
+"p": "Linux/server"
+},
+"screenpipe/screenpipe": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"airbytehq/airbyte": {
+"k": "Infrastructure and primitives",
+"a": "Teams and enterprise",
+"p": "Linux/server"
+},
+"docmost/docmost": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"dyad-sh/dyad": {
+"k": "Desktop app",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"blender/blender": {
+"k": "Game or creative tool",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"teableio/teable": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"wekan/wekan": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"bitwarden/server": {
+"k": "Infrastructure and primitives",
+"a": "Teams and enterprise",
+"p": "Linux/server"
+},
+"stackblitz-labs/bolt.diy": {
+"k": "Web app or self-hosted service",
+"a": "Developers",
+"p": "Web"
+},
+"audacity/audacity": {
+"k": "Game or creative tool",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"triggerdotdev/trigger.dev": {
+"k": "Infrastructure and primitives",
+"a": "Developers",
+"p": "Linux/server"
+},
+"documenso/documenso": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"zitadel/zitadel": {
+"k": "Infrastructure and primitives",
+"a": "Teams and enterprise",
+"p": "Linux/server"
+},
+"logto-io/logto": {
+"k": "Infrastructure and primitives",
+"a": "Developers",
+"p": "Linux/server"
+},
+"formbricks/formbricks": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"elie222/inbox-zero": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"mautic/mautic": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"getlago/lago": {
+"k": "Infrastructure and primitives",
+"a": "Teams and enterprise",
+"p": "Linux/server"
+},
+"kde/krita": {
+"k": "Game or creative tool",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"invoiceninja/invoiceninja": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"onlyoffice/documentserver": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"gnome/gimp": {
+"k": "Game or creative tool",
+"a": "Consumers",
+"p": "Cross-platform"
+},
+"baserow/baserow": {
+"k": "Web app or self-hosted service",
+"a": "Teams and enterprise",
+"p": "Web"
+},
+"lukevella/rallly": {
+"k": "Web app or self-hosted service",
+"a": "Consumers",
+"p": "Web"
+},
+"curl/curl": {
+"k": "Developer tool",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"sqlite/sqlite": {
+"k": "Infrastructure and primitives",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"burntsushi/ripgrep": {
+"k": "Developer tool",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"redis/redis": {
+"k": "Infrastructure and primitives",
+"a": "Developers",
+"p": "Linux/server"
+},
+"django/django": {
+"k": "Library or framework",
+"a": "Developers",
+"p": "Not applicable"
+},
+"neovim/neovim": {
+"k": "Developer tool",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"astral-sh/uv": {
+"k": "Developer tool",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"shadcn-ui/ui": {
+"k": "Library or framework",
+"a": "Developers",
+"p": "Not applicable"
+},
+"google-gemini/gemini-cli": {
+"k": "AI agent or harness",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"cloudflare/workers-oauth-provider": {
+"k": "Library or framework",
+"a": "Developers",
+"p": "Not applicable"
+},
+"gastownhall/beads": {
+"k": "Developer tool",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"gastownhall/gastown": {
+"k": "Agent multiplexer or orchestrator",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"amantus-ai/vibetunnel": {
+"k": "Developer tool",
+"a": "Developers",
+"p": "macOS only"
+},
+"simonw/tools": {
+"k": "Web app or self-hosted service",
+"a": "Developers",
+"p": "Web"
+},
+"bloopai/vibe-kanban": {
+"k": "Agent multiplexer or orchestrator",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"ruvnet/ruflo": {
+"k": "Agent multiplexer or orchestrator",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"karpathy/llm-council": {
+"k": "Web app or self-hosted service",
+"a": "Developers",
+"p": "Web"
+},
+"karpathy/reader3": {
+"k": "Web app or self-hosted service",
+"a": "Developers",
+"p": "Web"
+},
+"cloudflare/vibesdk": {
+"k": "Web app or self-hosted service",
+"a": "Developers",
+"p": "Web"
+},
+"ccusage/ccusage": {
+"k": "Developer tool",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"charmbracelet/crush": {
+"k": "AI agent or harness",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"opencode-ai/opencode": {
+"k": "AI agent or harness",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"smol-ai/developer": {
+"k": "Library or framework",
+"a": "Developers",
+"p": "Not applicable"
+},
+"roocodeinc/roo-code": {
+"k": "AI agent or harness",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"kilo-org/kilocode": {
+"k": "AI agent or harness",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"stackblitz/bolt.new": {
+"k": "Web app or self-hosted service",
+"a": "Developers",
+"p": "Web"
+},
+"herdrdev/herdr": {
+"k": "Agent multiplexer or orchestrator",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"manaflow-ai/cmux": {
+"k": "Agent multiplexer or orchestrator",
+"a": "Developers",
+"p": "macOS only"
+},
+"paradevai/paradev": {
+"k": "Agent multiplexer or orchestrator",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"smtg-ai/claude-squad": {
+"k": "Agent multiplexer or orchestrator",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"kunchenguid/firstmate": {
+"k": "AI agent or harness",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"kunchenguid/no-mistakes": {
+"k": "Developer tool",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"kunchenguid/lavish-axi": {
+"k": "Developer tool",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"kunchenguid/gnhf": {
+"k": "AI agent or harness",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"kunchenguid/treehouse": {
+"k": "Agent multiplexer or orchestrator",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"kunchenguid/axi": {
+"k": "Agent skills and prompts",
+"a": "Developers",
+"p": "Not applicable"
+},
+"standardagents/dmux": {
+"k": "Agent multiplexer or orchestrator",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"johannesjo/parallel-code": {
+"k": "Agent multiplexer or orchestrator",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"stravu/crystal": {
+"k": "Agent multiplexer or orchestrator",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"wainmann/agent-manager": {
+"k": "Agent multiplexer or orchestrator",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"craigsc/cmux": {
+"k": "Agent multiplexer or orchestrator",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"mattpocock/skills": {
+"k": "Agent skills and prompts",
+"a": "Developers",
+"p": "Not applicable"
+},
+"obra/superpowers": {
+"k": "Agent skills and prompts",
+"a": "Developers",
+"p": "Not applicable"
+},
+"affaan-m/ecc": {
+"k": "Agent skills and prompts",
+"a": "Developers",
+"p": "Not applicable"
+},
+"anthropics/skills": {
+"k": "Agent skills and prompts",
+"a": "Developers",
+"p": "Not applicable"
+},
+"juliusbrussee/caveman": {
+"k": "Agent skills and prompts",
+"a": "Developers",
+"p": "Not applicable"
+},
+"leonxlnx/taste-skill": {
+"k": "Agent skills and prompts",
+"a": "Developers",
+"p": "Not applicable"
+},
+"addyosmani/agent-skills": {
+"k": "Agent skills and prompts",
+"a": "Developers",
+"p": "Not applicable"
+},
+"composiohq/awesome-claude-skills": {
+"k": "Data or content",
+"a": "Developers",
+"p": "Not applicable"
+},
+"alirezarezvani/claude-skills": {
+"k": "Agent skills and prompts",
+"a": "Developers",
+"p": "Not applicable"
+},
+"react/react": {
+"k": "Library or framework",
+"a": "Developers",
+"p": "Not applicable"
+},
+"kubernetes/kubernetes": {
+"k": "Infrastructure and primitives",
+"a": "Teams and enterprise",
+"p": "Linux/server"
+},
+"microsoft/vscode": {
+"k": "Developer tool",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"python/cpython": {
+"k": "Infrastructure and primitives",
+"a": "Developers",
+"p": "Cross-platform"
+},
+"garrytan/gstack": {
+"k": "Agent skills and prompts",
+"a": "Developers",
+"p": "Not applicable"
+},
+"garrytan/gbrain": {
+"k": "Agent skills and prompts",
+"a": "Developers",
+"p": "Not applicable"
+}
+}
