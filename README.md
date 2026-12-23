@@ -2,7 +2,7 @@
 
 A data explainer on what happened to open source when agents started writing most of the code. Public pull requests on GitHub quadrupled in a year; review, not code, became the scarce thing. The page measures 222 repos the same way to show who still earns trust.
 
-**Read it:** https://claude.ai/artifact/PAVhBvS92KuvC1cH9oLupG
+**Read it:** https://claude.ai/artifact/LYG17WfBwn4z4sgZxH6oAs
 
 Four parts plus an appendix:
 1. **What changed:** the flood of agent PRs, GitHub's growth, and what new repos are (by language, topic and kind).
